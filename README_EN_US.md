@@ -1,4 +1,6 @@
 # Zalith Launcher 2 Plus
+
+> **Unofficial** modified version, not affiliated with the official ZalithLauncher project.
 ![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
 [![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)
 

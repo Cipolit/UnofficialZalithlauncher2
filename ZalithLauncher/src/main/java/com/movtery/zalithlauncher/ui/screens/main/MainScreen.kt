@@ -366,12 +366,6 @@ private fun <E: TitledNavKey> TopBar(
                             style = MaterialTheme.typography.titleSmall,
                             maxLines = 1
                         )
-                        Text(
-                            modifier = Modifier.alpha(0.7f),
-                            text = stringResource(R.string.launcher_brand_unofficial),
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 1
-                        )
                     }
                     if (festivals.isNotEmpty()) {
                         FestivalTitleText(

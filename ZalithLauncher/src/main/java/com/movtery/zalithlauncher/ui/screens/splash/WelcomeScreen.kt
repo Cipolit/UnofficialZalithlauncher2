@@ -620,7 +620,7 @@ private fun ProductBanner(
         )
 
         Text(
-            text = BuildKeys.LAUNCHER_NAME,
+            text = "${BuildKeys.LAUNCHER_NAME} (${stringResource(R.string.launcher_brand_unofficial)})",
             style = if (compact) {
                 MaterialTheme.typography.titleSmall
             } else {

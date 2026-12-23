@@ -2,7 +2,7 @@
 
 ### New
 - Seasonal themes: Christmas, Ramadan, winter and summer, with their own background and effects
-- Distant Horizons can load its compression library on Android (no ZSTD plugin needed)
+- Distant Horizons can load its compression and database libraries on Android (no extra plugin needed)
 - Small popup when a check finds updates
 - Screen recording reworked: pause, resolution, FPS, show controls
 

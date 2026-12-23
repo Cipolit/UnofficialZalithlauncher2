@@ -173,3 +173,16 @@ LOCAL_SRC_FILES := flite_cmu_us_kal16.c
 include $(BUILD_SHARED_LIBRARY)
 
 LOCAL_PATH := $(HERE_PATH)
+
+# zstd-jni for Distant Horizons: its bundled library is glibc-only and cannot load on Android
+LOCAL_PATH := $(HERE_PATH)/zstd_dh
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := zstd-jni_dh
+LOCAL_C_INCLUDES := $(LOCAL_PATH) $(LOCAL_PATH)/common $(LOCAL_PATH)/compress $(LOCAL_PATH)/decompress $(LOCAL_PATH)/dictBuilder
+LOCAL_SRC_FILES := $(patsubst $(LOCAL_PATH)/%,%,$(wildcard $(LOCAL_PATH)/*.c $(LOCAL_PATH)/*/*.c $(LOCAL_PATH)/decompress/*.S))
+LOCAL_CFLAGS := -O3 -DZSTD_MULTITHREAD=1
+LOCAL_LDFLAGS := -Wl,-z,max-page-size=16384
+include $(BUILD_SHARED_LIBRARY)
+
+LOCAL_PATH := $(HERE_PATH)

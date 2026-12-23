@@ -313,9 +313,20 @@ class GameLauncher(
 
     override fun getRuntimeLibraryPath(): String {
         val parent = super.getRuntimeLibraryPath()
-        return jnaDir?.absolutePath?.let { dirPath ->
-            "$parent:$dirPath"
-        } ?: parent
+        return listOfNotNull(parent, jnaDir?.absolutePath, distantHorizonsDir?.absolutePath)
+            .joinToString(":")
+    }
+
+    private val distantHorizonsDir: File? by lazy {
+        runCatching {
+            prepareDistantHorizonsNatives(
+                modsDir = File(version.getGameDir(), "mods"),
+                androidLib = File(PathManager.DIR_NATIVE_LIB, "libzstd-jni_dh.so"),
+                outDir = File(PathManager.DIR_CACHE, "dh_natives")
+            )
+        }.onFailure {
+            Logger.warning(TAG, "Failed to prepare Distant Horizons natives", it)
+        }.getOrNull()
     }
 
     private fun tryStartTouchProxy() {

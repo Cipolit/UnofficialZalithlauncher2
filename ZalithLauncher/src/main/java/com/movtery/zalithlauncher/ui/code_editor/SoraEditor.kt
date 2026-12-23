@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.code_editor
 
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsets
 import com.movtery.zalithlauncher.ui.components.pressScale
 import android.graphics.Typeface
 import androidx.compose.foundation.layout.Box
@@ -85,6 +87,7 @@ fun SoraEditor(
     containerColor: Color = Color.Transparent,
     contentColor: Color = onBackgroundColor(),
     content: (@Composable BoxScope.() -> Unit)? = null,
+    contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
 ) {
     Scaffold(
         modifier = modifier
@@ -111,6 +114,7 @@ fun SoraEditor(
             }
         },
         floatingActionButtonPosition = floatingActionButtonPosition,
+        contentWindowInsets = contentWindowInsets,
     ) { paddingValues ->
         var view by remember {
             mutableStateOf<CodeEditor?>(null)

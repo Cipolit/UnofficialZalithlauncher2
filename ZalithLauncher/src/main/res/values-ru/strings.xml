@@ -1242,4 +1242,20 @@
     <string name="generic_help">Справка</string>
     <string name="duration_format">%s дн. %s ч %s мин</string>
     <string name="error_request_timeout">(%s) Истекло время ожидания запроса сервером</string>
+    <string name="crash_cause_title">Вероятная причина</string>
+    <string name="crash_cause_unknown">Известная причина не найдена. Посмотрите красные строки в журнале ниже.</string>
+    <string name="crash_cause_out_of_memory">Не хватает памяти. Немного увеличьте ОЗУ или удалите тяжёлые моды и пакеты ресурсов.</string>
+    <string name="crash_cause_storage_full">Память устройства заполнена. Освободите место.</string>
+    <string name="crash_cause_wrong_java">Неподходящая версия Java. Выберите более новую Java в настройках версии.</string>
+    <string name="crash_cause_bad_jvm_args">Java отклонила аргумент или не запустилась. Проверьте аргументы JVM и выделенную память.</string>
+    <string name="crash_cause_duplicate_mods">Один и тот же мод установлен несколько раз. Оставьте одну копию.</string>
+    <string name="crash_cause_mod_dependency">Мод несовместим или не хватает нужного мода. Его название — в строке ниже.</string>
+    <string name="crash_cause_mixin">Мод не смог изменить игру (mixin). Обновите или удалите мод, указанный ниже.</string>
+    <string name="crash_cause_renderer">Сбой рендерера или графического драйвера. Попробуйте другой рендерер.</string>
+    <string name="crash_cause_native_library">Не удалось загрузить нативную библиотеку. Возможно, мод не поддерживает Android.</string>
+    <string name="crash_cause_corrupt_file">Файл повреждён. Скачайте мод или версию игры заново.</string>
+    <string name="crash_cause_missing_class">Не найден класс или метод: обычно мод сделан для другой версии игры или загрузчика.</string>
+    <string name="crash_cause_killed">Android остановил игру, чаще всего чтобы освободить память. Уменьшите ОЗУ и закройте другие приложения.</string>
+    <string name="crash_cause_native_crash">Нативный сбой, часто из-за рендерера или драйвера. Попробуйте другой рендерер или Java.</string>
+    <string name="crash_log_title">Последние строки журнала: %d</string>
 </resources>

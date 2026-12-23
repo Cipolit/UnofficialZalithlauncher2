@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import androidx.compose.ui.platform.LocalContext
 import com.movtery.zalithlauncher.ui.components.LenisFling
 import androidx.compose.foundation.background
 import androidx.compose.animation.core.animateIntOffsetAsState
@@ -66,11 +67,10 @@ import com.movtery.zalithlauncher.ui.components.MarkdownView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-private const val CHANGELOG_URL = "https://raw.githubusercontent.com/Star1xr/ZalithLauncher2Plus/refs/heads/main/CHANGELOGS_UPDATE.md"
+private const val CHANGELOG_ASSET = "CHANGELOG.md"
 
 private const val ORDER_KEY = "home_card_order"
 
@@ -284,12 +284,11 @@ private fun PlusChangelogCard(modifier: Modifier, shape: Shape) {
     var loading by remember { mutableStateOf(true) }
     var showDialog by remember { mutableStateOf(false) }
 
+    val context = LocalContext.current
     LaunchedEffect(Unit) {
         content = runCatching {
             withContext(Dispatchers.IO) {
-                //third-party file: bounded wait and size
-                URL(CHANGELOG_URL).openConnection().apply { connectTimeout = 8000; readTimeout = 8000 }
-                    .getInputStream().bufferedReader().use { it.readText().take(20_000) }
+                context.assets.open(CHANGELOG_ASSET).bufferedReader().use { it.readText() }
             }
         }.getOrNull()
         loading = false

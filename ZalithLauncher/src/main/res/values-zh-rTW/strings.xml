@@ -1656,4 +1656,20 @@
     <string name="note_weaver_wet">濕度</string>
     <string name="note_weaver_room_size">房間大小</string>
     <string name="note_weaver_damping">阻尼</string>
+    <string name="crash_cause_title">可能的原因</string>
+    <string name="crash_cause_unknown">未辨識出已知原因。請查看下方日誌中的紅色行。</string>
+    <string name="crash_cause_out_of_memory">記憶體不足。適度提高記憶體分配，或移除佔用大的模組和資源包。</string>
+    <string name="crash_cause_storage_full">裝置儲存空間已滿，請清出空間。</string>
+    <string name="crash_cause_wrong_java">Java 版本不符。請在版本設定中選擇較新的 Java。</string>
+    <string name="crash_cause_bad_jvm_args">Java 拒絕了啟動參數或無法啟動。請檢查 JVM 參數和記憶體分配。</string>
+    <string name="crash_cause_duplicate_mods">同一個模組安裝了多次，只保留一份。</string>
+    <string name="crash_cause_mod_dependency">有模組不相容或缺少前置模組。請查看下面一行中的名稱。</string>
+    <string name="crash_cause_mixin">模組修改遊戲失敗（mixin）。請更新或移除下面提到的模組。</string>
+    <string name="crash_cause_renderer">繪圖器或顯示驅動出錯。請換一個繪圖器。</string>
+    <string name="crash_cause_native_library">無法載入原生函式庫。某個模組可能不支援 Android。</string>
+    <string name="crash_cause_corrupt_file">檔案已損壞。請重新下載相關模組或遊戲版本。</string>
+    <string name="crash_cause_missing_class">缺少類別或方法，通常是模組對應了其他遊戲或載入器版本。</string>
+    <string name="crash_cause_killed">Android 結束了遊戲，通常是為了回收記憶體。請降低記憶體分配並關閉其他應用程式。</string>
+    <string name="crash_cause_native_crash">原生當機，多由繪圖器或顯示驅動引起。請換一個繪圖器或 Java。</string>
+    <string name="crash_log_title">最後 %d 行日誌</string>
 </resources>

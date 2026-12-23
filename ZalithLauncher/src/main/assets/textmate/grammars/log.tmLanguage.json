@@ -5,6 +5,9 @@
 	],
 	"name": "Log file",
 	"patterns": [
+		{"match": "^.*(?:[/\\[](?:ERROR|FATAL)\\]|\\[STDERR\\]|\\b[\\w.]*(?:Exception|Error):).*$", "name": "log.line.error"},
+		{"match": "^\\s*at [\\w.$/<>]+\\(.*$|^\\s*Caused by:.*$", "name": "log.line.error"},
+		{"match": "^.*[/\\[](?:WARN|WARNING)\\].*$", "name": "log.line.warning"},
 		{
 			"match": "\\b([Tt]race|TRACE)\\b:?",
 			"name": "comment log.verbose"

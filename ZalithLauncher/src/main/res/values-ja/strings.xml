@@ -1190,4 +1190,20 @@
     <string name="guide_joystick_events_lock_text4">ボタンをタップしてトリガーイベントを編集してください</string>
     <string name="guide_joystick_events_events_text1">トリガーできるイベントは通常のボタンと同じで、自由度がとても高いです</string>
     <string name="guide_joystick_events_events_text2">ゲームの操作だけに使いたい場合は、「キー」セクションで実際のキーバインドを編集してください</string>
+    <string name="crash_cause_title">考えられる原因</string>
+    <string name="crash_cause_unknown">既知の原因は見つかりませんでした。下のログの赤い行を確認してください。</string>
+    <string name="crash_cause_out_of_memory">メモリ不足です。割り当てRAMを少し増やすか、重いModやリソースパックを削除してください。</string>
+    <string name="crash_cause_storage_full">端末の空き容量がありません。空きを作ってください。</string>
+    <string name="crash_cause_wrong_java">Javaのバージョンが違います。バージョン設定で新しいJavaを選んでください。</string>
+    <string name="crash_cause_bad_jvm_args">Javaが引数を拒否したか起動できませんでした。JVM引数と割り当てRAMを確認してください。</string>
+    <string name="crash_cause_duplicate_mods">同じModが複数入っています。1つだけ残してください。</string>
+    <string name="crash_cause_mod_dependency">非対応のModがあるか、必要なModがありません。下の行で名前を確認してください。</string>
+    <string name="crash_cause_mixin">Modがゲームの改変に失敗しました（mixin）。下に示されたModを更新か削除してください。</string>
+    <string name="crash_cause_renderer">レンダラーかグラフィックドライバーが失敗しました。別のレンダラーを試してください。</string>
+    <string name="crash_cause_native_library">ネイティブライブラリを読み込めません。ModがAndroidに未対応の可能性があります。</string>
+    <string name="crash_cause_corrupt_file">ファイルが壊れています。該当のModかゲームを再ダウンロードしてください。</string>
+    <string name="crash_cause_missing_class">クラスかメソッドがありません。多くは別のゲームやローダー向けのModです。</string>
+    <string name="crash_cause_killed">Androidがゲームを停止しました。主にメモリ確保のためです。RAMを減らし他のアプリを閉じてください。</string>
+    <string name="crash_cause_native_crash">ネイティブクラッシュです。レンダラーやドライバーが原因のことが多いです。別のレンダラーやJavaを試してください。</string>
+    <string name="crash_log_title">ログの最後の%d行</string>
 </resources>

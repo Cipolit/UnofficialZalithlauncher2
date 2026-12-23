@@ -187,7 +187,8 @@ fun MainScreen(
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            TopBar(
+            //the log viewer takes the whole screen and has its own back button
+            if (mainScreenKey !is NormalNavKey.LogView) TopBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     //44dp pill + 4dp above and below
@@ -346,14 +347,16 @@ private fun <E: TitledNavKey> TopBar(
                 }
             }
             val parentRes = mainScreenKey?.title
-            //home screen with the menu at the end: the pill spans the same width as the cards below it
-            val fillPill = parentRes == null && menuSide == ActionMenuSide.END
+            //menu at the end: the pill is as wide as the cards on the home screen, on every screen
+            val fillPill = menuSide == ActionMenuSide.END
             val childRes = (mainScreenKey as? BackStackNavKey<*>)?.currentKey?.title
 
             Crossfade(
                 modifier = Modifier.constrainAs(title) {
                     centerVerticallyTo(parent)
                     start.linkTo(backCenter.end, margin = 16.dp)
+                    end.linkTo(endButtons.start, margin = 8.dp)
+                    width = Dimension.fillToConstraints
                 },
                 targetState = parentRes to childRes
             ) { (parent, child) ->
@@ -368,13 +371,13 @@ private fun <E: TitledNavKey> TopBar(
                             style = MaterialTheme.typography.titleSmall,
                             maxLines = 1
                         )
-                    }
-                    if (festivals.isNotEmpty()) {
-                        FestivalTitleText(
-                            festivals = festivals,
-                            style = style,
-                            maxLines = maxLines
-                        )
+                        if (festivals.isNotEmpty()) {
+                            FestivalTitleText(
+                                festivals = festivals,
+                                style = style,
+                                maxLines = maxLines
+                            )
+                        }
                     }
                 } else {
                     val titleText = if (child != null) {
@@ -398,24 +401,20 @@ private fun <E: TitledNavKey> TopBar(
                     .constrainAs(endButtons) {
                         top.linkTo(parent.top)
                         bottom.linkTo(parent.bottom)
-                        if (parentRes == null) {
-                            //home screen: the four buttons sit above the player model, on the side the action menu is docked
-                            when (menuSide) {
-                                ActionMenuSide.END -> {
-                                    //same 18dp inset as the cards below
-                                    start.linkTo(contentEdge, margin = 18.dp)
-                                    end.linkTo(parent.end, margin = 18.dp)
-                                    width = Dimension.fillToConstraints
-                                }
-                                //the title occupies the top-left corner, so the buttons start after it instead of centering over the column
-                                ActionMenuSide.START -> start.linkTo(parent.start, margin = 200.dp)
-                                ActionMenuSide.CENTER -> {
-                                    start.linkTo(parent.start)
-                                    end.linkTo(parent.end)
-                                }
+                        //the same place on every screen
+                        when (menuSide) {
+                            ActionMenuSide.END -> {
+                                //same 18dp inset as the cards below
+                                start.linkTo(contentEdge, margin = 18.dp)
+                                end.linkTo(parent.end, margin = 18.dp)
+                                width = Dimension.fillToConstraints
                             }
-                        } else {
-                            end.linkTo(parent.end, margin = 12.dp)
+                            //the title occupies the top-left corner, so the buttons start after it instead of centering over the column
+                            ActionMenuSide.START -> start.linkTo(parent.start, margin = 200.dp)
+                            ActionMenuSide.CENTER -> {
+                                start.linkTo(parent.start)
+                                end.linkTo(parent.end)
+                            }
                         }
                     },
                 verticalAlignment = Alignment.CenterVertically,

@@ -1076,4 +1076,20 @@
     <string name="servers_list">Servidores</string>
     <string name="renderer_config_mg_fsr1_quality">Calidad</string>
     <string name="game_vulkan_check_dep_optional">Opcional:</string>
+    <string name="crash_cause_title">Causa probable</string>
+    <string name="crash_cause_unknown">No se reconoció ninguna causa conocida. Revisa las líneas rojas del registro de abajo.</string>
+    <string name="crash_cause_out_of_memory">Sin memoria. Sube un poco la RAM asignada o quita mods y paquetes de recursos pesados.</string>
+    <string name="crash_cause_storage_full">El almacenamiento del dispositivo está lleno. Libera espacio.</string>
+    <string name="crash_cause_wrong_java">Versión de Java incorrecta. Elige un Java más nuevo en los ajustes de la versión.</string>
+    <string name="crash_cause_bad_jvm_args">Java rechazó un argumento o no pudo iniciarse. Revisa los argumentos JVM y la RAM asignada.</string>
+    <string name="crash_cause_duplicate_mods">El mismo mod está instalado más de una vez. Deja solo una copia.</string>
+    <string name="crash_cause_mod_dependency">Un mod es incompatible o falta un mod requerido. Lee su nombre en la línea de abajo.</string>
+    <string name="crash_cause_mixin">Un mod no pudo modificar el juego (mixin). Actualiza o quita el mod indicado abajo.</string>
+    <string name="crash_cause_renderer">Falló el renderizador o el controlador gráfico. Prueba otro renderizador.</string>
+    <string name="crash_cause_native_library">No se pudo cargar una biblioteca nativa. Puede que un mod no sea compatible con Android.</string>
+    <string name="crash_cause_corrupt_file">Un archivo está dañado. Descarga de nuevo el mod o la versión afectada.</string>
+    <string name="crash_cause_missing_class">Falta una clase o método; suele ser un mod hecho para otra versión del juego o del cargador.</string>
+    <string name="crash_cause_killed">Android detuvo el juego, normalmente para liberar memoria. Baja la RAM asignada y cierra otras apps.</string>
+    <string name="crash_cause_native_crash">Fallo nativo, a menudo del renderizador o el controlador gráfico. Prueba otro renderizador u otro Java.</string>
+    <string name="crash_log_title">Últimas %d líneas del registro</string>
 </resources>

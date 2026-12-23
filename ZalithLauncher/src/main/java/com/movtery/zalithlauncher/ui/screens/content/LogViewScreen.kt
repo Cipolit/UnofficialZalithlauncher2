@@ -18,6 +18,12 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import com.movtery.zalithlauncher.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SmallFloatingActionButton
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -131,7 +137,19 @@ fun LogViewScreen(
                 scheme = scheme ?: fallbackScheme,
                 language = language,
                 isReadOnly = true,
-                onSaveClick = {}
+                onSaveClick = {},
+                //edge to edge, also next to a display cutout
+                contentWindowInsets = WindowInsets(0),
+                floatingActionButton = {
+                    SmallFloatingActionButton(
+                        onClick = { backStackViewModel.mainScreen.backStack.removeLastOrNull() }
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_arrow_back),
+                            contentDescription = stringResource(R.string.generic_back)
+                        )
+                    }
+                }
             )
         }
     }

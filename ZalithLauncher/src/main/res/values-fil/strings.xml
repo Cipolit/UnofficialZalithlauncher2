@@ -310,4 +310,20 @@
     <string name="guide_joystick_events_events_text1">Ang mga event na maaaring i-trigger ay pareho lang ng sa mga ordinaryong button, napakalaya nito</string>
     <string name="guide_joystick_events_events_text2">Kung gusto mo lang kontrolin ang laro, i-edit lang ang mga aktwal na key binding sa section na “Key”</string>
     <string name="about_acknowledgements_modrinth_text">%s nag-port ng mga preset ng animation ng player model mula sa Modrinth</string>
+    <string name="crash_cause_title">Posibleng sanhi</string>
+    <string name="crash_cause_unknown">Walang nakilalang sanhi. Tingnan ang mga pulang linya sa log sa ibaba.</string>
+    <string name="crash_cause_out_of_memory">Kulang ang memory. Dagdagan nang kaunti ang RAM o alisin ang mabibigat na mod at resource pack.</string>
+    <string name="crash_cause_storage_full">Puno na ang storage ng device. Magbakante ng espasyo.</string>
+    <string name="crash_cause_wrong_java">Maling bersyon ng Java. Pumili ng mas bagong Java sa settings ng bersyon.</string>
+    <string name="crash_cause_bad_jvm_args">Tinanggihan ng Java ang isang argument o hindi ito nagsimula. Tingnan ang JVM arguments at RAM.</string>
+    <string name="crash_cause_duplicate_mods">Higit sa isa ang kopya ng parehong mod. Isa lang ang itira.</string>
+    <string name="crash_cause_mod_dependency">May mod na hindi tugma o may kulang na kailangang mod. Basahin ang pangalan sa linya sa ibaba.</string>
+    <string name="crash_cause_mixin">Hindi nabago ng isang mod ang laro (mixin). I-update o alisin ang mod na nakapangalan sa ibaba.</string>
+    <string name="crash_cause_renderer">Pumalya ang renderer o graphics driver. Sumubok ng ibang renderer.</string>
+    <string name="crash_cause_native_library">Hindi ma-load ang isang native library. Maaaring hindi suportado ng mod ang Android.</string>
+    <string name="crash_cause_corrupt_file">May sirang file. I-download ulit ang apektadong mod o bersyon ng laro.</string>
+    <string name="crash_cause_missing_class">May kulang na class o method, kadalasang mod para sa ibang bersyon ng laro o loader.</string>
+    <string name="crash_cause_killed">Isinara ng Android ang laro, kadalasan para makatipid ng memory. Bawasan ang RAM at isara ang ibang app.</string>
+    <string name="crash_cause_native_crash">Native crash, kadalasan mula sa renderer o graphics driver. Sumubok ng ibang renderer o Java.</string>
+    <string name="crash_log_title">Huling %d na linya ng log</string>
 </resources>

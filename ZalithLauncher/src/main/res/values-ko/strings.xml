@@ -1030,4 +1030,20 @@
     <string name="guide_joystick_events_events_text1">트리거할 수 있는 이벤트는 일반 버튼과 동일하며 자유도가 매우 높습니다</string>
     <string name="guide_joystick_events_events_text2">게임 조작만 하려는 경우라면 “키” 섹션에서 실제 키 바인딩만 편집하면 됩니다</string>
     <string name="generic_retry">재시도</string>
+    <string name="crash_cause_title">추정 원인</string>
+    <string name="crash_cause_unknown">알려진 원인을 찾지 못했습니다. 아래 로그의 빨간 줄을 확인하세요.</string>
+    <string name="crash_cause_out_of_memory">메모리가 부족합니다. RAM을 조금 늘리거나 무거운 모드와 리소스 팩을 제거하세요.</string>
+    <string name="crash_cause_storage_full">기기 저장 공간이 가득 찼습니다. 공간을 확보하세요.</string>
+    <string name="crash_cause_wrong_java">Java 버전이 맞지 않습니다. 버전 설정에서 더 새로운 Java를 선택하세요.</string>
+    <string name="crash_cause_bad_jvm_args">Java가 인수를 거부했거나 시작하지 못했습니다. JVM 인수와 RAM 할당을 확인하세요.</string>
+    <string name="crash_cause_duplicate_mods">같은 모드가 두 번 이상 설치되어 있습니다. 하나만 남기세요.</string>
+    <string name="crash_cause_mod_dependency">호환되지 않는 모드가 있거나 필요한 모드가 없습니다. 아래 줄에서 이름을 확인하세요.</string>
+    <string name="crash_cause_mixin">모드가 게임을 패치하지 못했습니다(mixin). 아래 모드를 업데이트하거나 제거하세요.</string>
+    <string name="crash_cause_renderer">렌더러 또는 그래픽 드라이버 오류입니다. 다른 렌더러를 사용해 보세요.</string>
+    <string name="crash_cause_native_library">네이티브 라이브러리를 불러오지 못했습니다. 모드가 Android를 지원하지 않을 수 있습니다.</string>
+    <string name="crash_cause_corrupt_file">손상된 파일이 있습니다. 해당 모드나 게임 버전을 다시 내려받으세요.</string>
+    <string name="crash_cause_missing_class">클래스나 메서드가 없습니다. 보통 다른 게임/로더 버전용 모드입니다.</string>
+    <string name="crash_cause_killed">Android가 게임을 종료했습니다. 주로 메모리 확보 때문입니다. RAM을 줄이고 다른 앱을 닫으세요.</string>
+    <string name="crash_cause_native_crash">네이티브 충돌입니다. 주로 렌더러나 드라이버가 원인입니다. 다른 렌더러나 Java를 사용해 보세요.</string>
+    <string name="crash_log_title">로그의 마지막 %d줄</string>
 </resources>

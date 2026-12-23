@@ -1231,4 +1231,20 @@
     <string name="guide_joystick_events_lock_text4">Tetikleme etkinliklerini düzenlemek için düğmeye dokunun</string>
     <string name="guide_joystick_events_events_text1">Tetiklenebilen etkinlikler normal düğmelerle aynıdır, özgürlük çok yüksektir</string>
     <string name="guide_joystick_events_events_text2">Sadece oyunu kontrol etmek istiyorsanız “Tuş” bölümündeki gerçek tuş atamalarını düzenlemeniz yeterlidir</string>
+    <string name="crash_cause_title">Olası neden</string>
+    <string name="crash_cause_unknown">Bilinen bir neden bulunamadı. Aşağıdaki günlükte kırmızı satırlara bakın.</string>
+    <string name="crash_cause_out_of_memory">Bellek yetersiz. Ayrılan RAM\'i biraz artırın veya ağır modları ve kaynak paketlerini kaldırın.</string>
+    <string name="crash_cause_storage_full">Cihaz depolaması dolu. Yer açın.</string>
+    <string name="crash_cause_wrong_java">Yanlış Java sürümü. Sürüm ayarlarından daha yeni bir Java seçin.</string>
+    <string name="crash_cause_bad_jvm_args">Java bir argümanı reddetti veya başlatılamadı. JVM argümanlarını ve ayrılan RAM\'i kontrol edin.</string>
+    <string name="crash_cause_duplicate_mods">Aynı mod birden fazla kez yüklü. Yalnızca bir kopya bırakın.</string>
+    <string name="crash_cause_mod_dependency">Bir mod uyumsuz veya gerekli bir mod eksik. Adını aşağıdaki satırdan okuyun.</string>
+    <string name="crash_cause_mixin">Bir mod oyunu yamalayamadı (mixin). Aşağıda adı geçen modu güncelleyin veya kaldırın.</string>
+    <string name="crash_cause_renderer">Görüntü oluşturucu veya grafik sürücüsü hata verdi. Başka bir oluşturucu deneyin.</string>
+    <string name="crash_cause_native_library">Yerel bir kütüphane yüklenemedi. Bir mod Android\'i desteklemiyor olabilir.</string>
+    <string name="crash_cause_corrupt_file">Bir dosya bozuk. Etkilenen modu veya oyun sürümünü yeniden indirin.</string>
+    <string name="crash_cause_missing_class">Bir sınıf veya yöntem eksik; genelde başka bir oyun ya da yükleyici sürümü için yapılmış bir mod.</string>
+    <string name="crash_cause_killed">Android oyunu durdurdu, genelde bellek açmak için. Ayrılan RAM\'i azaltın ve diğer uygulamaları kapatın.</string>
+    <string name="crash_cause_native_crash">Yerel çökme, çoğunlukla oluşturucu veya grafik sürücüsünden. Başka bir oluşturucu veya Java deneyin.</string>
+    <string name="crash_log_title">Günlüğün son %d satırı</string>
 </resources>

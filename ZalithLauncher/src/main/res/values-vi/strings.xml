@@ -1454,4 +1454,20 @@
     <string name="fm_editor_non_printable">Ký tự ẩn</string>
     <string name="fm_nav_back">Quay lại</string>
     <string name="fm_nav_forward">Tiến lên</string>
+    <string name="crash_cause_title">Nguyên nhân có thể</string>
+    <string name="crash_cause_unknown">Không nhận ra nguyên nhân nào. Hãy xem các dòng màu đỏ trong nhật ký bên dưới.</string>
+    <string name="crash_cause_out_of_memory">Hết bộ nhớ. Tăng thêm một chút RAM hoặc gỡ các mod và gói tài nguyên nặng.</string>
+    <string name="crash_cause_storage_full">Bộ nhớ thiết bị đã đầy. Hãy giải phóng dung lượng.</string>
+    <string name="crash_cause_wrong_java">Sai phiên bản Java. Chọn Java mới hơn trong cài đặt phiên bản.</string>
+    <string name="crash_cause_bad_jvm_args">Java từ chối một tham số hoặc không khởi động được. Kiểm tra tham số JVM và RAM được cấp.</string>
+    <string name="crash_cause_duplicate_mods">Một mod bị cài nhiều lần. Chỉ giữ lại một bản.</string>
+    <string name="crash_cause_mod_dependency">Có mod không tương thích hoặc thiếu mod bắt buộc. Xem tên ở dòng bên dưới.</string>
+    <string name="crash_cause_mixin">Một mod không vá được trò chơi (mixin). Cập nhật hoặc gỡ mod được nêu bên dưới.</string>
+    <string name="crash_cause_renderer">Trình kết xuất hoặc trình điều khiển đồ họa bị lỗi. Hãy thử trình kết xuất khác.</string>
+    <string name="crash_cause_native_library">Không tải được thư viện gốc. Có thể mod không hỗ trợ Android.</string>
+    <string name="crash_cause_corrupt_file">Một tệp bị hỏng. Tải lại mod hoặc phiên bản bị ảnh hưởng.</string>
+    <string name="crash_cause_missing_class">Thiếu lớp hoặc phương thức, thường do mod dành cho phiên bản trò chơi hoặc loader khác.</string>
+    <string name="crash_cause_killed">Android đã dừng trò chơi, thường để lấy lại bộ nhớ. Giảm RAM được cấp và đóng ứng dụng khác.</string>
+    <string name="crash_cause_native_crash">Lỗi gốc, thường do trình kết xuất hoặc trình điều khiển đồ họa. Thử trình kết xuất hoặc Java khác.</string>
+    <string name="crash_log_title">%d dòng nhật ký cuối</string>
 </resources>

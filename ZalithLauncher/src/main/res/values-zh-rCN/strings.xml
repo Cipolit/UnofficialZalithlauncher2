@@ -1680,4 +1680,20 @@
     <string name="settings_launcher_gui_scale_title">界面缩放</string>
     <string name="settings_launcher_gui_scale_controls_title">界面缩放影响控制布局</string>
     <string name="settings_launcher_gui_scale_controls_summary">将界面缩放应用到游戏内的屏幕控制。关闭后保持原始大小。</string>
+    <string name="crash_cause_title">可能的原因</string>
+    <string name="crash_cause_unknown">未识别到已知原因。请查看下方日志中的红色行。</string>
+    <string name="crash_cause_out_of_memory">内存不足。适当提高内存分配，或移除占用大的模组和资源包。</string>
+    <string name="crash_cause_storage_full">设备存储空间已满，请清理空间。</string>
+    <string name="crash_cause_wrong_java">Java 版本不对。请在版本设置中选择更新的 Java。</string>
+    <string name="crash_cause_bad_jvm_args">Java 拒绝了启动参数或无法启动。请检查 JVM 参数和内存分配。</string>
+    <string name="crash_cause_duplicate_mods">同一个模组安装了多次，只保留一份。</string>
+    <string name="crash_cause_mod_dependency">有模组不兼容或缺少前置模组。请查看下面一行中的名称。</string>
+    <string name="crash_cause_mixin">模组修改游戏失败（mixin）。请更新或移除下面提到的模组。</string>
+    <string name="crash_cause_renderer">渲染器或显卡驱动出错。请换一个渲染器。</string>
+    <string name="crash_cause_native_library">无法加载本地库。某个模组可能不支持 Android。</string>
+    <string name="crash_cause_corrupt_file">文件已损坏。请重新下载相关模组或游戏版本。</string>
+    <string name="crash_cause_missing_class">缺少类或方法，通常是模组对应了其他游戏或加载器版本。</string>
+    <string name="crash_cause_killed">Android 结束了游戏，通常是为了回收内存。请降低内存分配并关闭其他应用。</string>
+    <string name="crash_cause_native_crash">本地崩溃，多由渲染器或显卡驱动引起。请换一个渲染器或 Java。</string>
+    <string name="crash_log_title">最后 %d 行日志</string>
 </resources>

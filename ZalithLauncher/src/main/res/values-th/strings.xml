@@ -436,4 +436,20 @@
     <string name="guide_joystick_events_events_text1">อีเวนต์ที่ทริกเกอร์ได้จะเหมือนกับปุ่มปกติ ยืดหยุ่นสูงมาก</string>
     <string name="guide_joystick_events_events_text2">หากต้องการเพียงควบคุมเกม แค่แก้ไขการผูกปุ่มจริงในส่วน “ปุ่ม” ก็พอ</string>
     <string name="about_acknowledgements_modrinth_text">%s พอร์ตพรีเซ็ตภาพเคลื่อนไหวโมเดลผู้เล่นจาก Modrinth</string>
+    <string name="crash_cause_title">สาเหตุที่เป็นไปได้</string>
+    <string name="crash_cause_unknown">ไม่พบสาเหตุที่รู้จัก ให้ดูบรรทัดสีแดงในบันทึกด้านล่าง</string>
+    <string name="crash_cause_out_of_memory">หน่วยความจำไม่พอ เพิ่ม RAM อีกเล็กน้อย หรือลบมอดและรีซอร์สแพ็กที่หนัก</string>
+    <string name="crash_cause_storage_full">พื้นที่เก็บข้อมูลเต็ม กรุณาเพิ่มพื้นที่ว่าง</string>
+    <string name="crash_cause_wrong_java">เวอร์ชัน Java ไม่ถูกต้อง เลือก Java ที่ใหม่กว่าในการตั้งค่าเวอร์ชัน</string>
+    <string name="crash_cause_bad_jvm_args">Java ปฏิเสธอาร์กิวเมนต์หรือเริ่มไม่ได้ ตรวจสอบอาร์กิวเมนต์ JVM และ RAM</string>
+    <string name="crash_cause_duplicate_mods">มีมอดเดียวกันมากกว่าหนึ่งชุด ให้เหลือไว้ชุดเดียว</string>
+    <string name="crash_cause_mod_dependency">มีมอดที่เข้ากันไม่ได้หรือขาดมอดที่จำเป็น ดูชื่อในบรรทัดด้านล่าง</string>
+    <string name="crash_cause_mixin">มอดแก้ไขเกมไม่สำเร็จ (mixin) อัปเดตหรือลบมอดที่ระบุด้านล่าง</string>
+    <string name="crash_cause_renderer">ตัวเรนเดอร์หรือไดรเวอร์กราฟิกขัดข้อง ลองใช้ตัวเรนเดอร์อื่น</string>
+    <string name="crash_cause_native_library">โหลดไลบรารีเนทีฟไม่ได้ มอดอาจไม่รองรับ Android</string>
+    <string name="crash_cause_corrupt_file">มีไฟล์เสียหาย ดาวน์โหลดมอดหรือเวอร์ชันเกมนั้นใหม่</string>
+    <string name="crash_cause_missing_class">ขาดคลาสหรือเมธอด มักเป็นมอดสำหรับเกมหรือโหลดเดอร์เวอร์ชันอื่น</string>
+    <string name="crash_cause_killed">Android ปิดเกม ส่วนใหญ่เพื่อคืนหน่วยความจำ ลด RAM และปิดแอปอื่น</string>
+    <string name="crash_cause_native_crash">เนทีฟแครช มักเกิดจากตัวเรนเดอร์หรือไดรเวอร์ ลองตัวเรนเดอร์หรือ Java อื่น</string>
+    <string name="crash_log_title">บันทึก %d บรรทัดสุดท้าย</string>
 </resources>

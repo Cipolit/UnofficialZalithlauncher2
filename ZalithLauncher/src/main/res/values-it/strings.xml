@@ -233,4 +233,20 @@
     <string name="guide_joystick_events_events_text1">Gli eventi attivabili sono gli stessi dei pulsanti normali, c\'è molta libertà</string>
     <string name="guide_joystick_events_events_text2">Se vuoi solo controllare il gioco, modifica le associazioni dei tasti reali nella sezione “Tasto”</string>
     <string name="about_acknowledgements_modrinth_text">%s porta le preimpostazioni di animazione del modello del giocatore da Modrinth</string>
+    <string name="crash_cause_title">Causa probabile</string>
+    <string name="crash_cause_unknown">Nessuna causa nota riconosciuta. Controlla le righe rosse nel log qui sotto.</string>
+    <string name="crash_cause_out_of_memory">Memoria esaurita. Aumenta un po\' la RAM assegnata o rimuovi mod e pacchetti risorse pesanti.</string>
+    <string name="crash_cause_storage_full">La memoria del dispositivo è piena. Libera spazio.</string>
+    <string name="crash_cause_wrong_java">Versione di Java errata. Scegli un Java più recente nelle impostazioni della versione.</string>
+    <string name="crash_cause_bad_jvm_args">Java ha rifiutato un argomento o non si è avviato. Controlla gli argomenti JVM e la RAM assegnata.</string>
+    <string name="crash_cause_duplicate_mods">La stessa mod è installata più volte. Tienine una sola copia.</string>
+    <string name="crash_cause_mod_dependency">Una mod è incompatibile o manca una mod richiesta. Leggi il nome nella riga qui sotto.</string>
+    <string name="crash_cause_mixin">Una mod non è riuscita a modificare il gioco (mixin). Aggiorna o rimuovi la mod indicata sotto.</string>
+    <string name="crash_cause_renderer">Il renderer o il driver grafico ha avuto un errore. Prova un altro renderer.</string>
+    <string name="crash_cause_native_library">Impossibile caricare una libreria nativa. Una mod potrebbe non supportare Android.</string>
+    <string name="crash_cause_corrupt_file">Un file è danneggiato. Scarica di nuovo la mod o la versione interessata.</string>
+    <string name="crash_cause_missing_class">Manca una classe o un metodo, di solito una mod per un\'altra versione del gioco o del loader.</string>
+    <string name="crash_cause_killed">Android ha chiuso il gioco, di solito per liberare memoria. Riduci la RAM e chiudi le altre app.</string>
+    <string name="crash_cause_native_crash">Crash nativo, spesso del renderer o del driver grafico. Prova un altro renderer o Java.</string>
+    <string name="crash_log_title">Ultime %d righe del log</string>
 </resources>

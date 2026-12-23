@@ -604,4 +604,20 @@
     <string name="fm_property_modified">تم تعديله</string>
     <string name="fm_property_size">الحجم</string>
     <string name="fm_property_type">النوع</string>
+    <string name="crash_cause_title">السبب المحتمل</string>
+    <string name="crash_cause_unknown">لم يتم التعرف على سبب معروف. راجع الأسطر الحمراء في السجل أدناه.</string>
+    <string name="crash_cause_out_of_memory">نفدت الذاكرة. زد الذاكرة المخصصة قليلاً أو احذف المودات وحزم الموارد الثقيلة.</string>
+    <string name="crash_cause_storage_full">مساحة تخزين الجهاز ممتلئة. أفرغ بعض المساحة.</string>
+    <string name="crash_cause_wrong_java">إصدار Java غير مناسب. اختر إصداراً أحدث من إعدادات الإصدار.</string>
+    <string name="crash_cause_bad_jvm_args">رفضت Java أحد المعاملات أو لم تبدأ. تحقق من معاملات JVM والذاكرة المخصصة.</string>
+    <string name="crash_cause_duplicate_mods">المود نفسه مثبت أكثر من مرة. أبقِ نسخة واحدة فقط.</string>
+    <string name="crash_cause_mod_dependency">يوجد مود غير متوافق أو ينقص مود مطلوب. اقرأ اسمه في السطر أدناه.</string>
+    <string name="crash_cause_mixin">فشل مود في تعديل اللعبة (mixin). حدّث المود المذكور أدناه أو احذفه.</string>
+    <string name="crash_cause_renderer">فشل العارض أو تعريف الرسوميات. جرّب عارضاً آخر.</string>
+    <string name="crash_cause_native_library">تعذر تحميل مكتبة أصلية. قد لا يدعم أحد المودات Android.</string>
+    <string name="crash_cause_corrupt_file">هناك ملف تالف. نزّل المود أو إصدار اللعبة المتأثر من جديد.</string>
+    <string name="crash_cause_missing_class">ينقص صنف أو دالة، وغالباً المود مصنوع لإصدار آخر من اللعبة أو المحمّل.</string>
+    <string name="crash_cause_killed">أوقف Android اللعبة، عادةً لاسترجاع الذاكرة. قلل الذاكرة المخصصة وأغلق التطبيقات الأخرى.</string>
+    <string name="crash_cause_native_crash">انهيار أصلي، غالباً بسبب العارض أو تعريف الرسوميات. جرّب عارضاً أو Java آخر.</string>
+    <string name="crash_log_title">آخر %d سطر من السجل</string>
 </resources>

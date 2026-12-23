@@ -41,6 +41,8 @@
 		"modernActivityBar.hoverBackground": "#1E1E1E66"
 	},
 	"tokenColors": [
+		{"scope": "log.line.error", "settings": {"foreground": "#FF6B6B"}},
+		{"scope": "log.line.warning", "settings": {"foreground": "#F2C55C"}},
 		{
 			"scope": [
 				"meta.embedded",

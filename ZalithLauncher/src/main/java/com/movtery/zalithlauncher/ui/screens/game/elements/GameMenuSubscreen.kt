@@ -594,6 +594,7 @@ private fun ControlOverview(
     onEditLayout: () -> Unit
 ) {
     val recording by com.movtery.zalithlauncher.game.recording.ScreenRecorder.isRecording.collectAsState()
+    val recordingPaused by com.movtery.zalithlauncher.game.recording.ScreenRecorder.isPaused.collectAsState()
     val listState = rememberLazyListState()
     val sdlEnabled by SdlBridge.enabled.collectAsState()
 
@@ -694,6 +695,54 @@ private fun ControlOverview(
                 },
                 color = color,
                 contentColor = contentColor,
+            )
+        }
+        if (recording) {
+            item {
+                MenuTextButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = stringResource(if (recordingPaused) R.string.recording_resume else R.string.recording_pause),
+                    onClick = {
+                        com.movtery.zalithlauncher.game.recording.ScreenRecorder.togglePause()
+                        closeScreen()
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                )
+            }
+        }
+        item {
+            MenuListLayout(
+                modifier = Modifier.fillMaxWidth(),
+                title = stringResource(R.string.recording_resolution),
+                items = com.movtery.zalithlauncher.game.recording.RecorderResolution.entries,
+                currentItem = GameUiSettings.recorderResolution.state,
+                onItemChange = { GameUiSettings.recorderResolution.save(it) },
+                getItemText = { it.label },
+                color = color,
+                contentColor = contentColor
+            )
+        }
+        item {
+            MenuListLayout(
+                modifier = Modifier.fillMaxWidth(),
+                title = stringResource(R.string.recording_fps),
+                items = com.movtery.zalithlauncher.game.recording.RecorderFrameRate.entries,
+                currentItem = GameUiSettings.recorderFrameRate.state,
+                onItemChange = { GameUiSettings.recorderFrameRate.save(it) },
+                getItemText = { it.label },
+                color = color,
+                contentColor = contentColor
+            )
+        }
+        item {
+            MenuSwitchButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(R.string.recording_show_controls),
+                switch = GameUiSettings.recorderShowControls.state,
+                onSwitch = { GameUiSettings.recorderShowControls.save(it) },
+                color = color,
+                contentColor = contentColor
             )
         }
         item {

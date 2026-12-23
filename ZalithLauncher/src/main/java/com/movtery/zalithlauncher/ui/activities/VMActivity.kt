@@ -922,6 +922,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     }
 
     override fun onDestroy() {
+        com.movtery.zalithlauncher.game.recording.ScreenRecorder.stop()
         cancelPendingSurfaceLaunch()
         availableSurfaceTexture = null
         surfaceGeneration++
@@ -1200,6 +1201,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                         }
                     }.also { texture ->
                         gameTextureView = texture
+                        com.movtery.zalithlauncher.game.recording.GameRecorder.gameView = java.lang.ref.WeakReference(texture)
                     }
                 }
             )

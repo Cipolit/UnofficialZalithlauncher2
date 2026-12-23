@@ -20,6 +20,8 @@ package com.movtery.zalithlauncher.setting
 
 import androidx.compose.ui.geometry.Offset
 import com.movtery.layer_controller.utils.snap.SnapMode
+import com.movtery.zalithlauncher.game.recording.RecorderFrameRate
+import com.movtery.zalithlauncher.game.recording.RecorderResolution
 import com.movtery.zalithlauncher.setting.enums.FpsDisplayMode
 import com.movtery.zalithlauncher.setting.enums.PowerProfile
 import com.movtery.zalithlauncher.ui.control.HotbarRule
@@ -34,6 +36,11 @@ object GameUiSettings : SettingsRegistry() {
      * 游戏内帧率的展示模式
      */
     val fpsDisplayMode = enumSetting("fpsDisplayMode", FpsDisplayMode.NUMBER)
+
+    /** Game recording output size, frame rate, and whether on-screen controls are captured */
+    val recorderResolution = enumSetting("recorderResolution", RecorderResolution.P720)
+    val recorderFrameRate = enumSetting("recorderFrameRate", RecorderFrameRate.FPS_30)
+    val recorderShowControls = boolSetting("recorderShowControls", false)
 
     /**
      * 在游戏菜单悬浮窗上显示内存

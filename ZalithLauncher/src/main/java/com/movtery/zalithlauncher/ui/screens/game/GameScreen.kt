@@ -653,11 +653,13 @@ fun GameScreen(
     ) { result ->
         com.movtery.zalithlauncher.game.recording.ScreenRecorder.onPermissionResult(recordContext, result.resultCode, result.data)
     }
-    //ask for the microphone first; a denial still records video only
+    //game sound needs the microphone permission and Android 10+; without them record video only
+    val canRecordAudio = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q
     val audioLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
-    ) {
-        recordLauncher.launch(com.movtery.zalithlauncher.game.recording.ScreenRecorder.permissionIntent(recordContext))
+    ) { granted ->
+        if (granted) recordLauncher.launch(com.movtery.zalithlauncher.game.recording.ScreenRecorder.permissionIntent(recordContext))
+        else com.movtery.zalithlauncher.game.recording.ScreenRecorder.start(recordContext)
     }
     if (showRecordings) {
         com.movtery.zalithlauncher.ui.screens.content.RecordingsDialog { showRecordings = false }
@@ -842,16 +844,13 @@ fun GameScreen(
             onReplacementControl = { viewModel.replacementControlState = ReplacementControlState.Show },
             onOpenContent = if (isGameRendering) ({ showContentDialog = true }) else null,
             onToggleRecording = {
-                if (com.movtery.zalithlauncher.game.recording.ScreenRecorder.isRecording.value) {
-                    com.movtery.zalithlauncher.game.recording.ScreenRecorder.stop(recordContext)
-                } else {
-                    if (androidx.core.content.ContextCompat.checkSelfPermission(recordContext, android.Manifest.permission.RECORD_AUDIO) ==
-                        android.content.pm.PackageManager.PERMISSION_GRANTED
-                    ) {
+                when {
+                    com.movtery.zalithlauncher.game.recording.ScreenRecorder.isRecording.value -> com.movtery.zalithlauncher.game.recording.ScreenRecorder.stop()
+                    !canRecordAudio -> com.movtery.zalithlauncher.game.recording.ScreenRecorder.start(recordContext)
+                    androidx.core.content.ContextCompat.checkSelfPermission(recordContext, android.Manifest.permission.RECORD_AUDIO) ==
+                            android.content.pm.PackageManager.PERMISSION_GRANTED ->
                         recordLauncher.launch(com.movtery.zalithlauncher.game.recording.ScreenRecorder.permissionIntent(recordContext))
-                    } else {
-                        audioLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
-                    }
+                    else -> audioLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
                 }
             },
             onOpenRecordings = { showRecordings = true },

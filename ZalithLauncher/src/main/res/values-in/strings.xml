@@ -1777,6 +1777,11 @@
     <string name="recordings_empty">Belum ada rekaman. Mulai dari menu di dalam game.</string>
     <string name="recording_start">Mulai rekam</string>
     <string name="recording_stop">Hentikan rekaman</string>
+    <string name="recording_pause">Jeda rekaman</string>
+    <string name="recording_resume">Lanjutkan rekaman</string>
+    <string name="recording_resolution">Resolusi rekaman</string>
+    <string name="recording_fps">FPS rekaman</string>
+    <string name="recording_show_controls">Rekam kontrol dan kursor</string>
     <string name="recording_notification">Merekam layar</string>
     <string name="settings_control_cursor_template_title">Template kursor</string>
     <string name="settings_control_cursor_template_summary">Ganti semua pointer kustom dengan set siap pakai. Menimpa pointer kustom kamu saat ini. Karya: capitaine-cursors (LGPL-3.0), phinger-cursors (CC BY-SA 4.0), Bibata (GPL-3.0)</string>

@@ -130,6 +130,7 @@ object ZLNativeInvoker {
         staticLauncher?.exit()
         staticLauncher?.onExit?.invoke(exitCode, isSignal)
         staticLauncher = null
+        com.movtery.zalithlauncher.game.recording.ScreenRecorder.stopAndWait()
         killProgress()
     }
 }

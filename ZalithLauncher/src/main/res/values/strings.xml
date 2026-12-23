@@ -3407,6 +3407,11 @@
     <string name="recordings_empty">No recordings yet. Start one from the in-game menu.</string>
     <string name="recording_start">Start recording</string>
     <string name="recording_stop">Stop recording</string>
+    <string name="recording_pause">Pause recording</string>
+    <string name="recording_resume">Resume recording</string>
+    <string name="recording_resolution">Recording resolution</string>
+    <string name="recording_fps">Recording FPS</string>
+    <string name="recording_show_controls">Record controls and cursor</string>
     <string name="recording_notification">Recording screen</string>
     <string name="settings_control_cursor_template_title">Cursor templates</string>
     <string name="settings_control_cursor_template_summary">Replace all custom pointers with a ready-made set. Overwrites your current custom pointers. Art: capitaine-cursors (LGPL-3.0), phinger-cursors (CC BY-SA 4.0), Bibata (GPL-3.0)</string>

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui.dialogs
 
+import com.movtery.zalithlauncher.ui.theme.GuiScaled
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -73,7 +74,7 @@ fun FmBulkActionsDialog(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState
-    ) {
+    ) { GuiScaled {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -128,6 +129,7 @@ fun FmBulkActionsDialog(
                     .height(32.dp)
                     .background(MaterialTheme.colorScheme.surface)
             )
+        }
         }
     }
 }

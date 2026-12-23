@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.GuiScaled
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -60,7 +61,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.movtery.zalithlauncher.ui.components.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.filemanager.ui.theme.fmCardColor
@@ -421,6 +422,7 @@ fun <T> ExposedDropdown(
             shape = MaterialTheme.shapes.large,
             shadowElevation = 3.dp
         ) {
+            GuiScaled {
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(optionLabel(option)) },
@@ -429,6 +431,7 @@ fun <T> ExposedDropdown(
                         onSelect(option)
                     }
                 )
+            }
             }
         }
     }

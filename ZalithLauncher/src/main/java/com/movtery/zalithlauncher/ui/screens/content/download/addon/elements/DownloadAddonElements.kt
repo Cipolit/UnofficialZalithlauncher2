@@ -520,7 +520,7 @@ private fun ChangelogDialog(version: PlatformVersion, onDismiss: () -> Unit) {
         }
         loading = false
     }
-    androidx.compose.material3.AlertDialog(
+    com.movtery.zalithlauncher.ui.components.AlertDialog(
         modifier = Modifier.fillMaxWidth(0.85f).zoomFadeIn(0.92f),
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         onDismissRequest = onDismiss,

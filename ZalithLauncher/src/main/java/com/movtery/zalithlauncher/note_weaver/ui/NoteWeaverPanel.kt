@@ -20,6 +20,7 @@ package com.movtery.zalithlauncher.note_weaver.ui
 
 import com.movtery.zalithlauncher.ui.components.LenisFling
 import com.movtery.zalithlauncher.ui.components.pressScale
+import com.movtery.zalithlauncher.ui.theme.GuiScaled
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -852,6 +853,7 @@ private fun VolumeControl(viewModel: NoteWeaverViewModel) {
                 onDismissRequest = ::dismiss,
                 properties = PopupProperties(focusable = true)
             ) {
+                GuiScaled {
                 Surface(
                     shape = MaterialTheme.shapes.extraLarge,
                     tonalElevation = 6.dp,
@@ -867,6 +869,7 @@ private fun VolumeControl(viewModel: NoteWeaverViewModel) {
                         onValueChange = viewModel::updateVolume,
                         onValueChangeFinished = viewModel::saveVolume
                     )
+                }
                 }
             }
         }

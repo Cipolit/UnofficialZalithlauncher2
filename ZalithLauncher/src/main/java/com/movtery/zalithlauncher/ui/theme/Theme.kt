@@ -142,6 +142,24 @@ fun GuiScaleForControls(content: @Composable () -> Unit) {
     }
 }
 
+/**
+ * Dialogs and popups are separate windows that reset [LocalDensity] to the system one;
+ * this puts the launcher GUI scale back.
+ */
+@Composable
+fun GuiScaled(content: @Composable () -> Unit) {
+    val base = LocalUnscaledDensity.current
+    if (base == null) {
+        content()
+    } else {
+        val factor = LauncherSettings.launcherGuiScale.state.factor
+        CompositionLocalProvider(
+            LocalDensity provides Density(base.density * factor, base.fontScale),
+            content = content
+        )
+    }
+}
+
 @Composable
 fun ZalithLauncherTheme(
     darkTheme: Boolean = isLauncherInDarkTheme(),

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.GuiScaled
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
@@ -72,7 +73,7 @@ fun DropdownMenu(
         tonalElevation = 3.dp,
         shadowElevation = shadowElevation,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-        content = content
+        content = { GuiScaled { content() } }
     )
 }
 

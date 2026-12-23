@@ -1,5 +1,9 @@
 package com.movtery.zalithlauncher.ui.screens.content.versions.elements
 
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import com.movtery.zalithlauncher.ui.components.AppAlertDialog
 import com.movtery.zalithlauncher.game.version.mod.update.isRealUpdate
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -155,6 +159,7 @@ fun UpdateCheckButton(
     onUpdateAll: () -> Unit
 ) {
     val found = checker.count ?: 0
+    UpdateFoundPopup(checker.checking, found, onUpdateAll)
     IconButton(
         onClick = onClick,
         enabled = enabled && !checker.checking && !checker.updating
@@ -191,6 +196,38 @@ fun UpdateCheckButton(
             }
         }
     }
+}
+
+/** Pops up once when a check the user started finds updates */
+@Composable
+fun UpdateFoundPopup(checking: Boolean, count: Int, onUpdate: (() -> Unit)?) {
+    var sawChecking by remember { mutableStateOf(false) }
+    var show by remember { mutableStateOf(false) }
+    LaunchedEffect(checking) {
+        if (checking) {
+            sawChecking = true
+        } else if (sawChecking) {
+            sawChecking = false
+            show = count > 0
+        }
+    }
+    if (!show) return
+
+    AppAlertDialog(
+        onDismissRequest = { show = false },
+        title = { Text(stringResource(R.string.mods_update_available)) },
+        text = { Text(stringResource(R.string.mods_update_found, count)) },
+        confirmButton = {
+            if (onUpdate != null) {
+                TextButton(onClick = { show = false; onUpdate() }) {
+                    Text(stringResource(R.string.content_update_all))
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { show = false }) { Text(stringResource(R.string.generic_close)) }
+        }
+    )
 }
 
 /** Small icon placed right next to a content name */

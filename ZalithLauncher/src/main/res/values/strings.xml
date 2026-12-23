@@ -1642,6 +1642,7 @@
     <string name="mods_issue_minecraft">%1$s needs Minecraft %2$s</string>
     <string name="mods_issue_loader">%1$s is a %2$s mod, but this version runs %3$s</string>
     <string name="mods_update_available">Update available</string>
+    <string name="mods_update_found">%1$d file(s) have a newer version.</string>
     <string name="mods_update_no_mods_update">All mods are already up to date, no update needed</string>
     <!-- Download progress during a mod update; %1$d done, %2$d total files, %3$s downloaded size -->
     <string name="mods_update_updating">Updating all mods (%1$d/%2$d, %3$s)</string>

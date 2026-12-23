@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.screens.content.versions.elements.UpdateFoundPopup
 import com.movtery.zalithlauncher.ui.components.RevealHeaderColumn
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
@@ -961,6 +962,11 @@ private fun ModsActionsHeader(
                             color = MaterialTheme.colorScheme.error
                         )
                     }
+                    UpdateFoundPopup(
+                        checking = checkingUpdates,
+                        count = updatesCount ?: 0,
+                        onUpdate = if (hasModLoader && canUpdate) onUpdateMods else null
+                    )
                     //check every mod for a newer version; shows how many were found
                     if (checkingUpdates) {
                         CircularProgressIndicator(modifier = Modifier.padding(12.dp).size(20.dp), strokeWidth = 2.dp)

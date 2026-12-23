@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.screens.content.versions.elements
 
+import com.movtery.zalithlauncher.game.version.mod.update.isRealUpdate
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
@@ -131,7 +132,13 @@ private suspend fun findNewerVersion(file: File, minecraft: String): PlatformVer
         val published = versions.firstOrNull { it.platformId() == current.platformId() }
             ?.platformDatePublished() ?: current.platformDatePublished()
         versions
-            .filter { minecraft in it.platformGameVersion() && it.platformDatePublished() > published }
+            .filter {
+                minecraft in it.platformGameVersion() && it.platformDatePublished() > published &&
+                        isRealUpdate(
+                            current.platformVersion(), current.platformReleaseType(),
+                            it.platformVersion(), it.platformReleaseType()
+                        )
+            }
             .maxByOrNull { it.platformDatePublished() }
     }.onFailure {
         if (it is CancellationException) throw it

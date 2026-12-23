@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.game.version.mod.update
 
+import com.movtery.zalithlauncher.game.download.addon.platform.PlatformReleaseType
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformVersion
 import com.movtery.zalithlauncher.game.download.addon.platform.getVersions
@@ -33,6 +34,17 @@ import org.jackhuang.hmcl.addon.AddonProjectInfo
 import java.io.File
 
 private const val TAG = "ModData"
+
+/**
+ * A later publish date alone is not an update: the same version is often uploaded again for another
+ * loader or game version, and a beta/alpha is not an update for someone on a more stable channel.
+ */
+fun isRealUpdate(
+    currentVersion: String,
+    currentType: PlatformReleaseType,
+    version: String,
+    type: PlatformReleaseType
+): Boolean = version != currentVersion && type.ordinal <= currentType.ordinal
 
 /**
  * 需要更新的模组的数据类，记录模组文件和模组所属的项目
@@ -115,11 +127,15 @@ data class ModData(
                     // 是否匹配目标加载器（当前加载器，或当前文件自身的加载器）
                     loaderNames.any { it in targetLoaders } &&
                     // 是否比当前版本更新
-                    version.platformDatePublished() > datePublished
+                    version.platformDatePublished() > datePublished &&
+                    (currentEntry == null || isRealUpdate(
+                        currentEntry.platformVersion(), currentEntry.platformReleaseType(),
+                        version.platformVersion(), version.platformReleaseType()
+                    ))
                 }
 
                 // 获取最新的版本
-                candidates.firstOrNull()?.also { version ->
+                candidates.maxByOrNull { it.platformDatePublished() }?.also { version ->
                     Logger.info(TAG, "Detected update for mod ${file.name}: $currentVersion -> ${version.platformVersion()}")
                 }
             }.onFailure { th ->

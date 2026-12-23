@@ -27,6 +27,7 @@ enum class FestivalEffectType {
     FIREWORKS,
     FIREWORKS_NATIONAL,
     FIREFLIES,
+    FIREFLIES_NO_MOON,
     BAT_SWARM,
     HEARTS;
 
@@ -40,7 +41,10 @@ enum class FestivalEffectType {
             Festival.MID_AUTUMN to listOf(FIREFLIES),
             Festival.HALLOWEEN to listOf(BAT_SWARM),
             Festival.VALENTINES to listOf(HEARTS),
-            Festival.QIXI to listOf(HEARTS)
+            Festival.QIXI to listOf(HEARTS),
+            Festival.RAMADAN to listOf(FIREFLIES_NO_MOON),
+            Festival.WINTER to listOf(SNOW),
+            Festival.SUMMER to listOf(FIREFLIES_NO_MOON)
         )
 
         fun of(festivals: List<Festival>): List<FestivalEffectType> {

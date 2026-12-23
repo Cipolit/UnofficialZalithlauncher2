@@ -67,7 +67,7 @@ fun createEffect(
         FestivalEffectType.SNOW -> SnowSimulator(random)
         FestivalEffectType.FIREWORKS -> FireworksSimulator(random)
         FestivalEffectType.FIREWORKS_NATIONAL -> FireworksSimulator(random, grand = true)
-        FestivalEffectType.FIREFLIES -> FirefliesSimulator(random)
+        FestivalEffectType.FIREFLIES, FestivalEffectType.FIREFLIES_NO_MOON -> FirefliesSimulator(random)
         FestivalEffectType.BAT_SWARM -> BatSwarmSimulator(random)
         FestivalEffectType.HEARTS -> HeartsSimulator(random)
     }
@@ -78,6 +78,7 @@ fun createEffect(
         FestivalEffectType.FIREWORKS -> FireworksDrawer(simulator as FireworksSimulator, national = false)
         FestivalEffectType.FIREWORKS_NATIONAL -> FireworksDrawer(simulator as FireworksSimulator, national = true)
         FestivalEffectType.FIREFLIES -> FirefliesDrawer(simulator as FirefliesSimulator)
+        FestivalEffectType.FIREFLIES_NO_MOON -> FirefliesDrawer(simulator as FirefliesSimulator, showMoon = false)
         FestivalEffectType.BAT_SWARM -> BatDrawer(simulator as BatSwarmSimulator)
         FestivalEffectType.HEARTS -> HeartDrawer(simulator as HeartsSimulator)
     }
@@ -327,7 +328,8 @@ private class FireworksDrawer(
 
 /** 流萤与满月 */
 private class FirefliesDrawer(
-    private val simulator: FirefliesSimulator
+    private val simulator: FirefliesSimulator,
+    private val showMoon: Boolean = true
 ) : EffectDrawer {
     private var coreBitmap: Bitmap? = null
     private var haloBitmap: Bitmap? = null
@@ -359,7 +361,7 @@ private class FirefliesDrawer(
         matrix.reset()
         matrix.setScale(moonScale, moonScale)
         matrix.postTranslate(simulator.moonX - moonSize / 2f, simulator.moonY - moonSize / 2f)
-        canvas.drawBitmap(moon, matrix, paint)
+        if (showMoon) canvas.drawBitmap(moon, matrix, paint)
 
         // 流萤：先晕后芯
         for (fly in simulator.flies) {

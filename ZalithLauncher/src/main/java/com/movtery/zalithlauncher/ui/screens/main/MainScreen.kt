@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main
 
+import com.movtery.zalithlauncher.ui.theme.festivals.SeasonScenery
 import androidx.constraintlayout.compose.Dimension
 import com.movtery.zalithlauncher.ui.components.maskReveal
 import androidx.compose.foundation.layout.widthIn
@@ -181,6 +182,7 @@ fun MainScreen(
         color = backgroundColor,
         contentColor = onBackgroundColor()
     ) {
+        SeasonScenery(LocalFestivals.current)
         Column(
             modifier = Modifier
                 .fillMaxSize()

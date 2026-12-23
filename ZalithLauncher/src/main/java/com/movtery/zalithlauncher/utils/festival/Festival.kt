@@ -25,6 +25,8 @@ import com.movtery.zalithlauncher.utils.checkDateRange
 import com.movtery.zalithlauncher.utils.festival.Festival.entries
 import com.xhinliang.lunarcalendar.LunarCalendar
 import java.time.LocalDate
+import java.time.chrono.HijrahDate
+import java.time.temporal.ChronoField
 
 enum class Festival(
     val isChinese: Boolean,
@@ -156,7 +158,7 @@ enum class Festival(
             date: LocalDate,
             lunarCalendar: LunarCalendar
         ): Boolean {
-            return date.checkDateRange(12, 24..25)
+            return date.monthValue == 12
         }
     },
 
@@ -205,6 +207,54 @@ enum class Festival(
             lunarCalendar: LunarCalendar
         ): Boolean {
             return lunarCalendar.checkDate(7, 7)
+        }
+    },
+
+    /**
+     * 斋月（伊斯兰历九月，按 Umm al-Qura 历法）
+     */
+    RAMADAN(
+        isChinese = true,
+        isInternational = true,
+        textRes = R.string.festivals_ramadan
+    ) {
+        override fun isToday(
+            date: LocalDate,
+            lunarCalendar: LunarCalendar
+        ): Boolean {
+            return HijrahDate.from(date).get(ChronoField.MONTH_OF_YEAR) == 9
+        }
+    },
+
+    /**
+     * 冬季
+     */
+    WINTER(
+        isChinese = true,
+        isInternational = true,
+        textRes = R.string.festivals_winter
+    ) {
+        override fun isToday(
+            date: LocalDate,
+            lunarCalendar: LunarCalendar
+        ): Boolean {
+            return date.monthValue == 12 || date.monthValue <= 2
+        }
+    },
+
+    /**
+     * 夏季
+     */
+    SUMMER(
+        isChinese = true,
+        isInternational = true,
+        textRes = R.string.festivals_summer
+    ) {
+        override fun isToday(
+            date: LocalDate,
+            lunarCalendar: LunarCalendar
+        ): Boolean {
+            return date.monthValue in 6..8
         }
     };
 

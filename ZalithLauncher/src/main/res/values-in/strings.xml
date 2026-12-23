@@ -1794,4 +1794,7 @@
     <string name="settings_control_cursor_template_bibata_modern_ice">Bibata Ice</string>
     <string name="settings_control_cursor_template_bibata_modern_amber">Bibata Amber</string>
     <string name="settings_control_cursor_template_bibata_original_classic">Bibata Original</string>
+    <string name="festivals_ramadan">Marhaban ya Ramadan!</string>
+    <string name="festivals_winter">Musim salju tiba!</string>
+    <string name="festivals_summer">Selamat musim panas!</string>
 </resources>

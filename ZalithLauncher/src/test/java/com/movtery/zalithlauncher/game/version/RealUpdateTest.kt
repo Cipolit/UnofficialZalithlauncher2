@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.game.version
 
+import com.movtery.zalithlauncher.game.version.mod.update.isInstalledFile
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformReleaseType.BETA
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformReleaseType.RELEASE
 import com.movtery.zalithlauncher.game.version.mod.update.isRealUpdate
@@ -32,5 +33,12 @@ class RealUpdateTest {
         assertTrue(isRealUpdate("1.1-beta", BETA, "1.1", RELEASE))
         assertFalse(isRealUpdate("1.0", RELEASE, "1.0", RELEASE))
         assertFalse(isRealUpdate("1.0", RELEASE, "1.1-beta", BETA))
+    }
+
+    @Test
+    fun theFileOnDiskIsRecognised() {
+        assertTrue(isInstalledFile("ab12", "old-name.jar", "AB12", "a.jar"))
+        assertTrue(isInstalledFile("ab12", "a.jar.disabled", null, "a.jar"))
+        assertFalse(isInstalledFile("ab12", "a-1.0.jar", "cd34", "a-1.1.jar"))
     }
 }

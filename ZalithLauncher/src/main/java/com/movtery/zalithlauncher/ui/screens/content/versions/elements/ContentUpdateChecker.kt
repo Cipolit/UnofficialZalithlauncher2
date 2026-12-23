@@ -1,5 +1,7 @@
 package com.movtery.zalithlauncher.ui.screens.content.versions.elements
 
+import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.initAll
+import com.movtery.zalithlauncher.game.version.mod.update.isInstalledFile
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -131,10 +133,15 @@ class ContentUpdateChecker {
 
 private suspend fun findNewerVersion(file: File, minecraft: String): PlatformVersion? = withContext(Dispatchers.IO) {
     runCatching {
-        val current = getVersionByLocalFile(file, calculateFileSha1(file)) ?: return@runCatching null
+        val sha1 = calculateFileSha1(file)
+        val current = getVersionByLocalFile(file, sha1) ?: return@runCatching null
         val versions = getVersions(current.platformProjectId(), current.platform())
-        val published = versions.firstOrNull { it.platformId() == current.platformId() }
-            ?.platformDatePublished() ?: current.platformDatePublished()
+            .initAll(current.platformProjectId())
+        val published = versions
+            .filter { isInstalledFile(sha1, file.name, it.platformSha1(), it.platformFileName()) }
+            .maxOfOrNull { it.platformDatePublished() }
+            ?: versions.firstOrNull { it.platformId() == current.platformId() }?.platformDatePublished()
+            ?: current.platformDatePublished()
         versions
             .filter {
                 minecraft in it.platformGameVersion() && it.platformDatePublished() > published &&

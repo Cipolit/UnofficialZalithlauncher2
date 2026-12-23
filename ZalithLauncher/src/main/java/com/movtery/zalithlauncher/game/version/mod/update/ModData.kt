@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.game.version.mod.update
 
+import com.movtery.zalithlauncher.utils.file.calculateFileSha1
+import com.movtery.zalithlauncher.game.version.mod.DISABLED_MOD_SUFFIX
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformReleaseType
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformVersion
@@ -45,6 +47,13 @@ fun isRealUpdate(
     version: String,
     type: PlatformReleaseType
 ): Boolean = version != currentVersion && type.ordinal <= currentType.ordinal
+
+/**
+ * Whether a platform entry is the file already on disk. The same jar is uploaded again for other game
+ * versions under a new id and date, so the id alone does not tell; a same-named file is not an update either.
+ */
+fun isInstalledFile(localSha1: String, localName: String, remoteSha1: String?, remoteName: String): Boolean =
+    localSha1.equals(remoteSha1, ignoreCase = true) || localName.removeSuffix(DISABLED_MOD_SUFFIX) == remoteName
 
 /**
  * 需要更新的模组的数据类，记录模组文件和模组所属的项目
@@ -105,7 +114,11 @@ data class ModData(
                 ).initAll(projectId)
 
                 // 基准日期优先取实时列表中当前版本自身的发布日期
-                val currentEntry = versions.firstOrNull { it.platformId() == modFile.id }
+                val localSha1 = calculateFileSha1(file)
+                val currentEntry = versions
+                    .filter { isInstalledFile(localSha1, file.name, it.platformSha1(), it.platformFileName()) }
+                    .maxByOrNull { it.platformDatePublished() }
+                    ?: versions.firstOrNull { it.platformId() == modFile.id }
                 if (currentEntry != null) {
                     // 当前版本，设置版本号
                     currentVersion = currentEntry.platformVersion()

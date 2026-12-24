@@ -34,9 +34,15 @@
 
 > 以下内容适用于希望参与开发或自行构建应用的用户。
 
-| Android Studio | 最低 API | 目标 API | JDK |
-|:-:|:-:|:-:|:-:|
-| Bumblebee 以上 | 26 | 35 | 11 |
+**环境要求**
+
+* Android Studio Bumblebee 以上
+* Android SDK：
+    * **最低 API**：26
+    * **目标 API**：35
+* JDK 11
+
+**构建步骤**
 
 ```bash
 git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
@@ -58,12 +64,12 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 
 3. 《用户协议》与《隐私政策》为本项目专有法律文件，**不属于 GPL-3.0 授权范围**：它们仅随官方构建分发，修改版本不得捆绑、复制或仿冒这些文件；未包含这些文件的构建将在启动时跳过协议同意页面。
 
-## 🧩 引用开源项目
+## 引用开源项目
 
 本软件使用以下开源库:
 
-<details>
-<summary><b>展开列表（43）</b></summary>
+<details open>
+<summary><b>开源库列表（43）</b></summary>
 
 | Library | Copyright | License |
 |---|---|---|

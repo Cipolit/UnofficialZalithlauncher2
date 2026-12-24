@@ -1,21 +1,29 @@
+<div align="center">
+
+<img src="ZalithLauncher/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="96" alt="icon">
+
 # Unofficial Zalith Launcher 2
 
-> **Unofficial** 修改版，与 ZalithLauncher 官方无关。
->
-> 基于 [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2)，原作者 MovTery 及其贡献者。Based on ZalithLauncher2 by MovTery and contributors (GPL-3.0).
+**Unofficial** 修改版，与 ZalithLauncher 官方无关。
 
 ![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
 [![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)
 
-[English](README_EN_US.md) | [繁體中文](README_ZH_TW.md)
+[English](README_EN_US.md) · [繁體中文](README_ZH_TW.md)
+
+</div>
+
+> 基于 [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2)，原作者 MovTery 及其贡献者。Based on ZalithLauncher2 by MovTery and contributors (GPL-3.0).
+
+**Zalith Launcher 2** 是一个全新设计、面向 **Android 设备** 的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器。项目使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心，采用 **Jetpack Compose** 与 **Material Design 3** 构建现代化 UI 体验。
 
 > [!IMPORTANT]
 > 该项目与 [ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher) 属于两个完全不同的项目
 
-**Zalith Launcher 2** 是一个全新设计、面向 **Android 设备** 的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器。项目使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心，采用 **Jetpack Compose** 与 **Material Design 3** 构建现代化 UI 体验。  
-我们目前正在搭建自己的官方网站 [zalithlauncher.cn](https://zalithlauncher.cn)  
-此外，我们已注意到有第三方使用“Zalith Launcher”名称搭建了一个看似官方的网站。请注意：**该网站并非我们创建**，其通过冒用名义并植入广告牟利。我们对此类行为**不参与、不认可、不信任**。  
-请务必提高警惕，**谨防个人隐私信息泄露**！
+> [!WARNING]
+> 我们目前正在搭建自己的官方网站 [zalithlauncher.cn](https://zalithlauncher.cn)<br>
+> 此外，我们已注意到有第三方使用“Zalith Launcher”名称搭建了一个看似官方的网站。请注意：**该网站并非我们创建**，其通过冒用名义并植入广告牟利。我们对此类行为**不参与、不认可、不信任**。<br>
+> 请务必提高警惕，**谨防个人隐私信息泄露**！
 
 ## 🌐 语言与翻译支持
 
@@ -26,13 +34,9 @@
 
 > 以下内容适用于希望参与开发或自行构建应用的用户。
 
-**环境要求**
-
-* Android Studio Bumblebee 以上
-* Android SDK：**最低 API** 26，**目标 API** 35
-* JDK 11
-
-**构建步骤**
+| Android Studio | 最低 API | 目标 API | JDK |
+|:-:|:-:|:-:|:-:|
+| Bumblebee 以上 | 26 | 35 | 11 |
 
 ```bash
 git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
@@ -54,12 +58,12 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 
 3. 《用户协议》与《隐私政策》为本项目专有法律文件，**不属于 GPL-3.0 授权范围**：它们仅随官方构建分发，修改版本不得捆绑、复制或仿冒这些文件；未包含这些文件的构建将在启动时跳过协议同意页面。
 
-## 引用开源项目
+## 🧩 引用开源项目
 
 本软件使用以下开源库:
 
-<details open>
-<summary>展开列表（43）</summary>
+<details>
+<summary><b>展开列表（43）</b></summary>
 
 | Library | Copyright | License |
 |---|---|---|

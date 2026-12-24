@@ -5,6 +5,7 @@ pub mod animation;
 mod android_gl;
 pub mod api;
 mod clip;
+pub mod files;
 mod gltf;
 mod model;
 pub mod lighting;
@@ -16,3 +17,5 @@ pub mod skin;
 
 #[cfg(target_os = "android")]
 mod jni;
+#[cfg(target_os = "android")]
+mod files_jni;

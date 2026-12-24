@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.game.version.mod
 
+import com.movtery.petlib.NativeFiles
 import com.movtery.zalithlauncher.utils.file.MurmurHash2Incremental
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -79,6 +80,13 @@ private object ModFingerprintMemoryCache {
  */
 suspend fun computeModFingerprints(file: File): ModFingerprints = withContext(Dispatchers.IO) {
     ModFingerprintMemoryCache.get(file)?.let { return@withContext it }
+
+    NativeFiles.fingerprints(file.absolutePath)?.let { result ->
+        val (sha1, murmur2) = result.split(':')
+        return@withContext ModFingerprints(sha1 = sha1, murmur2 = murmur2.toLong()).also {
+            ModFingerprintMemoryCache.put(file, it)
+        }
+    }
 
     val context = currentCoroutineContext()
     val digest = MessageDigest.getInstance("SHA-1")

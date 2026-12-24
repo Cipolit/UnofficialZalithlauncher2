@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.utils.file
 
+import com.movtery.petlib.NativeFiles
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -56,7 +57,7 @@ fun File.ifExists() = this.takeIf { it.exists() }
 fun compareSHA1(file: File, sourceSHA: String?, default: Boolean = false): Boolean {
     if (!file.exists()) return false //文件不存在
 
-    val computedSHA = runCatching {
+    val computedSHA = NativeFiles.sha1(file.absolutePath) ?: runCatching {
         FileInputStream(file).use { fis ->
             String(Hex.encodeHex(DigestUtils.sha1(fis)))
         }
@@ -71,6 +72,8 @@ fun compareSHA1(file: File, sourceSHA: String?, default: Boolean = false): Boole
 suspend fun calculateFileSha1(file: File): String = withContext(Dispatchers.IO) {
     require(file.exists()) { "File does not exist: ${file.absolutePath}" }
     require(file.isFile) { "Path is not a file: ${file.absolutePath}" }
+
+    NativeFiles.sha1(file.absolutePath)?.let { return@withContext it }
 
     val digest = MessageDigest.getInstance("SHA-1")
     file.inputStream().use { stream ->
@@ -272,6 +275,12 @@ fun ZipEntry.readText(
  * @throws SecurityException 如果检测到路径穿越攻击
  */
 suspend fun ZipFile.extractFromZip(internalPath: String, outputDir: File) {
+    // shortcut: the native call cannot be cancelled midway, pass a flag down if large packs need it
+    val extracted = withContext(Dispatchers.IO) {
+        NativeFiles.extract(name, internalPath, outputDir.absolutePath)
+    }
+    if (extracted) return
+
     val e = entries()
     val iterator = object : Iterator<JavaZipEntryAdapter> {
         override fun hasNext(): Boolean = e.hasMoreElements()

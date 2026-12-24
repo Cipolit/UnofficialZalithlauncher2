@@ -74,7 +74,9 @@ void dlsym_EGL() {
     eglQuerySurface_p = GLGetProcAddress(dl_handle, "eglQuerySurface");
 
     if (getenv("SFPEW_LAYER") != NULL) {
-        void* wrapper = dlopen("libSimpleFPEWrapper.so", RTLD_NOW | RTLD_LOCAL);
+        const char* wrapper_path = getenv("SFPEW_LIB");
+        void* wrapper = dlopen(wrapper_path != NULL ? wrapper_path : "libSimpleFPEWrapper.so",
+                               RTLD_NOW | RTLD_LOCAL);
         void* (*sfpew_get_proc)(const char*) =
                 wrapper != NULL ? (void* (*)(const char*)) dlsym(wrapper, "eglGetProcAddress") : NULL;
         if (sfpew_get_proc != NULL) {

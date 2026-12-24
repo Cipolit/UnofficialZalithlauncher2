@@ -175,7 +175,8 @@ static bool isMobileGluesEgl(void) {
     const char *egl = getenv("POJAVEXEC_EGL");
     if (egl == NULL) return false;
     const char *base = strrchr(egl, '/');
-    return strcmp(base != NULL ? base + 1 : egl, "libmobileglues.so") == 0;
+    const char *name = base != NULL ? base + 1 : egl;
+    return strcmp(name, "libmobileglues.so") == 0 || strcmp(name, "libmobileglues_towo.so") == 0;
 }
 
 // GLES 兼容仅用于移动 ES 渲染器，桌面 GL 和 OSMesa 保持原始请求

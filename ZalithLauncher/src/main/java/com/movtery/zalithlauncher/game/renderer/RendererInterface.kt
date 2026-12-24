@@ -118,4 +118,9 @@ interface RendererInterface {
      * 获取EGL名称
      */
     fun getRendererEGL(): String? = null
+
+    /**
+     * @return file name of the SimpleFPEWrapper library used with this renderer
+     */
+    fun getSfpewLibraryName(): String = "libSimpleFPEWrapper.so"
 }

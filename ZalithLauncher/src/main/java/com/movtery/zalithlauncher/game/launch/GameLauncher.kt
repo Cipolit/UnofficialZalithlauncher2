@@ -539,7 +539,8 @@ private fun setRendererEnv(
         if (version.isSfpewRelaxedContextEnabled()) {
             envMap["SFPEW_RELAXED_CONTEXT"] = "1"
         }
-        val sfpewLibraryPath = getSfpewLibraryPath()
+        val sfpewLibraryPath = getSfpewLibraryPath(renderer)
+        envMap["SFPEW_LIB"] = sfpewLibraryPath
         envMap["SDL_OPENGL_LIBRARY"] = sfpewLibraryPath
         envMap["SDL_EGL_LIBRARY"] = sfpewLibraryPath
     }
@@ -587,7 +588,7 @@ private fun getGameRendererLibrary(version: Version, configuredRenderer: Rendere
     if (!Renderers.isCurrentRendererValid()) return null
     val renderer = Renderers.getCurrentRenderer()
     return if (isSfpewEnabledFor(renderer, version, configuredRenderer)) {
-        getSfpewLibraryPath()
+        getSfpewLibraryPath(renderer)
     } else {
         renderer.getRendererLibrary()
     }

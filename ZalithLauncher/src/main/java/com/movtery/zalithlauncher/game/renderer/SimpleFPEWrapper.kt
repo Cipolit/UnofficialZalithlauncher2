@@ -30,7 +30,8 @@ private const val TAG = "SimpleFPEWrapper"
 /**
  * @return 获取 SimpleFPEWrapper 原生库的绝对路径
  */
-fun getSfpewLibraryPath(): String = "${PathManager.DIR_NATIVE_LIB}/libSimpleFPEWrapper.so"
+fun getSfpewLibraryPath(renderer: RendererInterface): String =
+    "${PathManager.DIR_NATIVE_LIB}/${renderer.getSfpewLibraryName()}"
 
 /**
  * @return 判断启动 [version] 时是否已为 [renderer] 配置 SFPEW

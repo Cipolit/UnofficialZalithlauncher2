@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.game.renderer
 
 import com.movtery.zalithlauncher.game.renderer.renderers.MobileGluesRenderer
+import com.movtery.zalithlauncher.game.renderer.renderers.MobileGluesTowoRenderer
 import com.movtery.zalithlauncher.utils.logging.Logger
 
 private const val TAG = "Renderers"
@@ -42,8 +43,8 @@ object Renderers {
             currentRenderer = null
         }
 
-        //only MobileGlues is built in; the rest comes from renderer plugins
-        addRenderers(MobileGluesRenderer)
+        //only MobileGlues and its TOWO fork are built in; the rest comes from renderer plugins
+        addRenderers(MobileGluesRenderer, MobileGluesTowoRenderer)
     }
 
     /**

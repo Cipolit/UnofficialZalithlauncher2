@@ -29,7 +29,7 @@ import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeVersion
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeVersions
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.isApproved
-import com.movtery.zalithlauncher.utils.file.MurmurHash2Incremental
+import com.movtery.zalithlauncher.game.version.mod.computeModFingerprints
 import com.movtery.zalithlauncher.utils.network.httpGetJson
 import com.movtery.zalithlauncher.utils.network.httpPostJson
 import io.ktor.http.*
@@ -158,7 +158,7 @@ class CurseForgeSearcher(
         file: File,
         sha1: String
     ): CurseForgeFile? {
-        val hash = MurmurHash2Incremental.computeHash(file, byteToSkip = listOf(0x9, 0xa, 0xd, 0x20))
+        val hash = computeModFingerprints(file).murmur2
         return httpPostJson<CurseForgeFingerprintsMatches>(
             url = "$api/fingerprints",
             body = mapOf("fingerprints" to listOf(hash))

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.logic.extract
 
+import com.movtery.petlib.NativeFiles
 import com.movtery.zalithlauncher.filemanager.logic.entry.ArchiveType
 import com.movtery.zalithlauncher.filemanager.logic.ops.FilePermissions
 import com.movtery.zalithlauncher.filemanager.os.FmLog
@@ -333,6 +334,33 @@ object Extractor {
         onBytesN: (Int) -> Unit
     ) {
         var completed = 0
+        val listener = object : NativeFiles.Listener {
+            override fun onEntry(name: String): Boolean = !checkCancel() && runCatching {
+                val relative = safeRelative(name) ?: return@runCatching
+                val target = outputDir.resolve(relative)
+                FilePermissions.apply(target)
+                if (!Files.isDirectory(target)) {
+                    setCompleted(++completed)
+                    report(name)
+                }
+            }.isSuccess
+
+            override fun onBytes(count: Int): Boolean {
+                onBytesN(count)
+                return !checkCancel()
+            }
+        }
+        val error = withContext(Dispatchers.IO) {
+            NativeFiles.extract7z(
+                archive.toString(), outputDir.toString(), options.password, listener
+            )
+        }
+        if (error == null) return
+        //anything but a cancel is retried by the JVM reader, which also reports password errors
+        if (checkCancel()) throw CancellationException()
+        FmLog.info(TAG, "Native 7z extraction failed, using the JVM reader: $error")
+        completed = 0
+
         val sevenZ = try {
             SevenZFile.builder()
                 .setFile(archive.toFile())

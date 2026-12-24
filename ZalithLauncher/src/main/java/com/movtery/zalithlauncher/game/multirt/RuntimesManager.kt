@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.game.multirt
 
+import com.movtery.petlib.NativeFiles
 import android.system.Os
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.components.jre.Jre
@@ -29,6 +30,8 @@ import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.math.findNearestPositive
 import com.movtery.zalithlauncher.utils.string.compareVersion
 import com.movtery.zalithlauncher.utils.string.extractUntilCharacter
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -314,6 +317,23 @@ object RuntimesManager {
         updateProgress: (Int, Array<Any>) -> Unit = { _, _ -> }
     ) = withContext(Dispatchers.IO) {
         dest.ensureDirectory()
+
+        if (NativeFiles.isAvailable()) {
+            val context = coroutineContext
+            val listener = object : NativeFiles.Listener {
+                override fun onEntry(name: String): Boolean {
+                    updateProgress(R.string.generic_unpacking, arrayOf(name))
+                    return context.isActive
+                }
+
+                override fun onBytes(count: Int): Boolean = context.isActive
+            }
+            val error = inputStream.use { NativeFiles.untarXz(it, dest.absolutePath, listener) }
+            ensureActive()
+            if (error != null) throw IOException("Failed to unpack the runtime: $error")
+            return@withContext
+        }
+
         val buffer = ByteArray(8192)
 
         TarArchiveInputStream(XZCompressorInputStream(inputStream)).use { tarIn ->

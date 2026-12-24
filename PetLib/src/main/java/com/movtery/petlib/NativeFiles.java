@@ -33,6 +33,45 @@ public final class NativeFiles {
         return available && nativeExtract(zipPath, prefix, outputDir);
     }
 
+    /** Progress and cancellation: returning false stops the work. */
+    public interface Listener {
+        boolean onEntry(String name);
+
+        boolean onBytes(int count);
+    }
+
+    public static boolean isAvailable() {
+        return available;
+    }
+
+    /** Only when {@link #isAvailable()}. @return null on success, else the error */
+    public static String untarXz(java.io.InputStream input, String outputDir, Listener listener) {
+        return nativeUntarXz(input, outputDir, listener);
+    }
+
+    /** @return null on success, else the error */
+    public static String extract7z(String path, String outputDir, String password, Listener listener) {
+        return available ? nativeExtract7z(path, outputDir, password, listener) : "unavailable";
+    }
+
+    /**
+     * Only when {@link #isAvailable()}.
+     *
+     * @param items pairs of disk path (empty for a directory) and entry name
+     * @return null on success, else the error
+     */
+    public static String compress7z(String output, String[] items, String password,
+                                    boolean bzip2, int level, Listener listener) {
+        return nativeCompress7z(output, items, password, bzip2, level, listener);
+    }
+
+    private static native String nativeUntarXz(java.io.InputStream input, String outputDir, Listener listener);
+
+    private static native String nativeExtract7z(String path, String outputDir, String password, Listener listener);
+
+    private static native String nativeCompress7z(String output, String[] items, String password,
+                                                  boolean bzip2, int level, Listener listener);
+
     private static native String nativeSha1(String path);
 
     private static native String nativeFingerprints(String path);

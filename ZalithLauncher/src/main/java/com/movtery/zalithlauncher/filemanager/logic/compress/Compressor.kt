@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.logic.compress
 
+import com.movtery.petlib.NativeFiles
 import com.movtery.zalithlauncher.filemanager.logic.ops.FilePermissions
 import com.movtery.zalithlauncher.filemanager.os.FmLog
 import kotlinx.coroutines.CancellationException
@@ -35,6 +36,7 @@ import org.apache.commons.compress.archivers.sevenz.SevenZMethodConfiguration
 import org.apache.commons.compress.archivers.sevenz.SevenZOutputFile
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
+import java.io.IOException
 import java.io.BufferedOutputStream
 import java.io.ByteArrayInputStream
 import java.nio.file.FileVisitResult
@@ -175,6 +177,10 @@ object Compressor {
         output: Path,
         ctx: Context
     ) {
+        if (NativeFiles.isAvailable()) {
+            nativeSevenZ(sources, output, ctx)
+            return
+        }
         if (ctx.options.password != null) {
             // 带密码走自定义 solid 写入器，使读取端只需一次密钥派生
             SolidSevenZWriter.write(
@@ -209,6 +215,62 @@ object Compressor {
                 )
             }
             out.finish()
+        }
+    }
+
+    private suspend fun nativeSevenZ(
+        sources: List<Path>,
+        output: Path,
+        ctx: Context
+    ) = withContext(Dispatchers.IO) {
+        val items = mutableListOf<String>()
+        for (source in sources) {
+            listSevenZ(source, source.fileName?.toString() ?: "entry", items, ctx)
+        }
+        val listener = object : NativeFiles.Listener {
+            override fun onEntry(name: String): Boolean = runCatching {
+                ctx.check()
+                ctx.tick(name)
+            }.isSuccess
+
+            override fun onBytes(count: Int): Boolean = runCatching {
+                ctx.check()
+                ctx.bytes(count)
+            }.isSuccess
+        }
+        val error = NativeFiles.compress7z(
+            output.toString(),
+            items.toTypedArray(),
+            ctx.options.password,
+            ctx.options.method == CompressMethod.BZIP2,
+            ctx.options.level ?: 5,
+            listener
+        )
+        ctx.check()
+        if (error != null) throw IOException("Failed to create the 7z archive: $error")
+    }
+
+    private suspend fun listSevenZ(
+        source: Path,
+        entryRoot: String,
+        items: MutableList<String>,
+        ctx: Context
+    ) {
+        ctx.check()
+        val attrs = Files.readAttributes(source, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+        when {
+            attrs.isSymbolicLink -> FmLog.info(TAG, "Skip symlink during compress: $source")
+            attrs.isDirectory -> {
+                items.add("")
+                items.add("$entryRoot/")
+                for (child in sortedChildren(source)) {
+                    listSevenZ(child, "$entryRoot/${child.fileName}", items, ctx)
+                }
+            }
+            else -> {
+                items.add(source.toString())
+                items.add(entryRoot)
+            }
         }
     }
 

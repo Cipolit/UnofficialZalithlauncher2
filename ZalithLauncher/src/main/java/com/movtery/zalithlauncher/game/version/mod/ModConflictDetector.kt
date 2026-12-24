@@ -55,7 +55,7 @@ object ModConflictDetector {
 
     //ids that the game or loader itself provides
     private val BUILTIN = setOf(
-        "minecraft", "java", "fabricloader", "fabric-loader", "fabric_loader", "quilt_loader", "quilt_base",
+        "minecraft", "java", "fabricloader", "fabric-loader", "fabric_loader", "quilt_loader", "quilt_base", "mixinextras",
         "forge", "neoforge", "fml", "javafml", "lowcodefml", "mclanguage", "fmlcore"
     )
 

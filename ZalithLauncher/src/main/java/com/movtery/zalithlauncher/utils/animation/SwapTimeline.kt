@@ -21,7 +21,7 @@ package com.movtery.zalithlauncher.utils.animation
 import com.movtery.zalithlauncher.setting.LauncherSettings
 
 /**
- * 页面切换的串行时间轴
+ * 页面切换的时间轴，新页与旧页退场同时进行
  */
 object SwapTimeline {
     /** 旧页单项退场时长 */
@@ -34,24 +34,22 @@ object SwapTimeline {
     const val EXIT_STAGGER_CAP = 40
     /** 旧页独占退场的总窗口 */
     const val EXIT_WINDOW = EXIT_ITEM + EXIT_STAGGER_CAP
-    /** 旧页退场结束到新页进场的间隔 */
-    const val GAP = 30
 
 
 
     /** 新页单项位移时长 */
-    const val ENTER_ITEM = 350
+    const val ENTER_ITEM = 220
     /** 新页单项淡入时长 */
-    const val ENTER_ALPHA = 200
+    const val ENTER_ALPHA = 130
     /** 新页进场相邻项错峰间隔 */
-    const val ENTER_STAGGER = 25
+    const val ENTER_STAGGER = 15
     /** 新页进场错峰封顶 */
-    const val ENTER_STAGGER_CAP = 250
+    const val ENTER_STAGGER_CAP = 120
 
 
 
     /** 通用内容动画的基准时长 */
-    const val CONTENT_BASE = 350
+    const val CONTENT_BASE = 250
     /** 退场位移距离相对进场位移距离的比例 */
     const val EXIT_DISTANCE_SCALE = 6f / 16f
 
@@ -130,14 +128,15 @@ object SwapClock {
         if (initial != target) {
             // 场景真正发生变更才算一次切换
             // 否则只是段落回稳（如首次组合、切换动画播放完毕）
-            val continuing = now < enterAtMillis &&
+            val continuing = now < exitEndAtMillis &&
                     (initial == swapInitial || initial == swapTarget ||
                             target == swapInitial || target == swapTarget)
             if (!continuing) {
                 swapInitial = initial
                 swapTarget = target
                 exitEndAtMillis = now + SwapTimeline.swapTime(SwapTimeline.EXIT_WINDOW)
-                enterAtMillis = exitEndAtMillis + SwapTimeline.swapTime(SwapTimeline.GAP)
+                //the new page does not wait for the old one to leave
+                enterAtMillis = now
             }
         }
         return SwapWindow(

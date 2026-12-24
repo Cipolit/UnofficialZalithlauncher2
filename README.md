@@ -1,6 +1,8 @@
 # Unofficial Zalith Launcher 2
 
 > **Unofficial** 修改版，与 ZalithLauncher 官方无关。
+>
+> 基于 [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2)，原作者 MovTery 及其贡献者。Based on ZalithLauncher2 by MovTery and contributors (GPL-3.0).
 
 ![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
 [![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)

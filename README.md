@@ -69,7 +69,7 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 本软件使用以下开源库:
 
 <details open>
-<summary><b>开源库列表（44）</b></summary>
+<summary><b>开源库列表（45）</b></summary>
 
 | Library | Copyright | License |
 |---|---|---|
@@ -106,6 +106,7 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 | [OkHttp](https://github.com/square/okhttp) | Copyright © 2019 Square, Inc. | Apache 2.0 |
 | [Okio](https://square.github.io/okio/) | Copyright © 2013 Square, Inc. | Apache 2.0 |
 | [OpenNBT](https://github.com/GeyserMC/OpenNBT) | Copyright © 2013-2021 Steveice10. | MIT License |
+| [Phosphor Icons](https://github.com/phosphor-icons/core) | Copyright © 2020-2024 Phosphor Icons | MIT License |
 | [Process Phoenix](https://github.com/JakeWharton/ProcessPhoenix) | Copyright © 2015 Jake Wharton | Apache 2.0 |
 | [proxy-client-android](https://github.com/TouchController/TouchController) | - | LGPL-3.0 License |
 | [Reorderable](https://github.com/Calvin-LL/Reorderable) | Copyright © 2023 Calvin Liang | Apache 2.0 |

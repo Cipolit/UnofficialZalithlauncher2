@@ -1,6 +1,6 @@
 <!--
-  ~ Icon from the Solar icon set by 480 Design, CC BY 4.0.
-  ~ https://icon-sets.iconify.design/solar/
+  ~ Icon from the Material Symbols (rounded) by Google, Apache License 2.0.
+  ~ https://icon-sets.iconify.design/material-symbols/
   -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
@@ -8,18 +8,6 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:pathData="M20 7L4 7" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:pathData="M20 12L4 12" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:pathData="M20 17L4 17" />
+        android:fillColor="#FF000000"
+        android:pathData="M4 18q-.425 0-.712-.288T3 17t.288-.712T4 16h16q.425 0 .713.288T21 17t-.288.713T20 18zm0-5q-.425 0-.712-.288T3 12t.288-.712T4 11h16q.425 0 .713.288T21 12t-.288.713T20 13zm0-5q-.425 0-.712-.288T3 7t.288-.712T4 6h16q.425 0 .713.288T21 7t-.288.713T20 8z" />
 </vector>

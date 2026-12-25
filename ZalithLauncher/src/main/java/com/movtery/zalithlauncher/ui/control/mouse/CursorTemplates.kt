@@ -11,32 +11,27 @@ import androidx.compose.ui.graphics.asImageBitmap
 import java.io.File
 
 /**
- * 内置鼠标指针模板。图片来自 capitaine-cursors (LGPL-3.0)、phinger-cursors (CC BY-SA 4.0)、Bibata (GPL-3.0)
- * 热点百分比由原作者的 spec / hotspot 矩形换算而来
+ * 内置鼠标指针模板：与默认指针相同的 Material Symbols (Apache-2.0) 图形，仅配色不同
  */
 enum class CursorTemplate(
     val dir: String,
     @get:StringRes val nameRes: Int,
-    private val arrow: CursorHotspot,
-    private val link: CursorHotspot,
-    private val center: CursorHotspot
+    private val arrow: CursorHotspot = CursorHotspot(25, 13),
+    private val link: CursorHotspot = CursorHotspot(38, 14),
+    private val center: CursorHotspot = CENTER_HOTSPOT
 ) {
-    CAPITAINE_LIGHT("capitaine_light", R.string.settings_control_cursor_template_capitaine_light,
-        CursorHotspot(17, 8), CursorHotspot(50, 25), CENTER_HOTSPOT),
-    CAPITAINE_DARK("capitaine_dark", R.string.settings_control_cursor_template_capitaine_dark,
-        CursorHotspot(17, 8), CursorHotspot(50, 25), CENTER_HOTSPOT),
-    PHINGER_LIGHT("phinger_light", R.string.settings_control_cursor_template_phinger_light,
-        LEFT_TOP_HOTSPOT, CursorHotspot(38, 12), CursorHotspot(47, 47)),
-    PHINGER_DARK("phinger_dark", R.string.settings_control_cursor_template_phinger_dark,
-        LEFT_TOP_HOTSPOT, CursorHotspot(41, 19), CursorHotspot(47, 47)),
-    BIBATA_MODERN_CLASSIC("bibata_modern_classic", R.string.settings_control_cursor_template_bibata_modern_classic,
-        CursorHotspot(21, 7), CursorHotspot(45, 7), CENTER_HOTSPOT),
-    BIBATA_MODERN_ICE("bibata_modern_ice", R.string.settings_control_cursor_template_bibata_modern_ice,
-        CursorHotspot(21, 7), CursorHotspot(45, 7), CENTER_HOTSPOT),
-    BIBATA_MODERN_AMBER("bibata_modern_amber", R.string.settings_control_cursor_template_bibata_modern_amber,
-        CursorHotspot(21, 7), CursorHotspot(45, 7), CENTER_HOTSPOT),
-    BIBATA_ORIGINAL_CLASSIC("bibata_original_classic", R.string.settings_control_cursor_template_bibata_original_classic,
-        CursorHotspot(21, 7), CursorHotspot(45, 7), CENTER_HOTSPOT);
+    WHITE("white", R.string.settings_control_cursor_template_white),
+    BLACK("black", R.string.settings_control_cursor_template_black),
+    SKY("sky", R.string.settings_control_cursor_template_sky),
+    AMBER("amber", R.string.settings_control_cursor_template_amber),
+    MINT("mint", R.string.settings_control_cursor_template_mint),
+    PINK("pink", R.string.settings_control_cursor_template_pink),
+    PURPLE("purple", R.string.settings_control_cursor_template_purple),
+    RED("red", R.string.settings_control_cursor_template_red),
+    ORANGE("orange", R.string.settings_control_cursor_template_orange),
+    CYAN("cyan", R.string.settings_control_cursor_template_cyan),
+    BLUE("blue", R.string.settings_control_cursor_template_blue),
+    LIME("lime", R.string.settings_control_cursor_template_lime);
 
     /** 预览图：模板的默认箭头 */
     fun preview(context: Context): ImageBitmap? = runCatching {

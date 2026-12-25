@@ -1,6 +1,6 @@
 <!--
-  ~ Icon from the Solar icon set by 480 Design, CC BY 4.0.
-  ~ https://icon-sets.iconify.design/solar/
+  ~ Icon from the Material Symbols (rounded) by Google, Apache License 2.0.
+  ~ https://icon-sets.iconify.design/material-symbols/
   -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
@@ -8,71 +8,6 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:pathData="M17.0002 20.66C12.2173 23.4214 6.10137 21.7826 3.33995 16.9997C0.578527 12.2168 2.21728 6.10089 7.00021 3.33946C8.94981 2.21386 11.1209 1.81935 13.196 2.07088C16.2117 2.43642 19.0246 4.1664 20.6605 6.99972C22.2963 9.83304 22.388 13.1341 21.1967 15.9286C20.377 17.8514 18.9498 19.5344 17.0002 20.66Z" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1"
-        android:strokeLineCap="round"
-        android:pathData="M15.5 14.25C15.5 14.9404 14.9404 15.5 14.25 15.5C13.5596 15.5 13 14.9404 13 14.25C13 13.5596 13.5596 13 14.25 13C14.9404 13 15.5 13.5596 15.5 14.25Z" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1"
-        android:strokeLineCap="round"
-        android:pathData="M15.5 9.75C15.5 10.4404 14.9404 11 14.25 11C13.5596 11 13 10.4404 13 9.75C13 9.05964 13.5596 8.5 14.25 8.5C14.9404 8.5 15.5 9.05964 15.5 9.75Z" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1"
-        android:strokeLineCap="round"
-        android:pathData="M11 14.25C11 14.9404 10.4404 15.5 9.75 15.5C9.05964 15.5 8.5 14.9404 8.5 14.25C8.5 13.5596 9.05964 13 9.75 13C10.4404 13 11 13.5596 11 14.25ZM11 9.75C11 10.4404 10.4404 11 9.75 11C9.05964 11 8.5 10.4404 8.5 9.75C8.5 9.05964 9.05964 8.5 9.75 8.5C10.4404 8.5 11 9.05964 11 9.75Z" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M9.75 5.75H9.7501" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M5.75 9.75H5.7501" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M5.75 14.25H5.7501" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M9.75 18.25H9.7501" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M14.25 18.25H14.2501" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M18.25 14.25H18.2501" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M18.25 9.75H18.2501" />
-    <path
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M14.25 5.75H14.2501" />
+        android:fillColor="#FF000000"
+        android:pathData="M10.713 10.713Q11 10.425 11 10t-.288-.712T10 9t-.712.288T9 10t.288.713T10 11t.713-.288m0 4Q11 14.426 11 14t-.288-.712T10 13t-.712.288T9 14t.288.713T10 15t.713-.288M7.35 10.35q.15-.15.15-.35t-.15-.35T7 9.5t-.35.15t-.15.35t.15.35t.35.15t.35-.15M10 17.5q.2 0 .35-.15t.15-.35t-.15-.35t-.35-.15t-.35.15t-.15.35t.15.35t.35.15m-2.65-3.15q.15-.15.15-.35t-.15-.35T7 13.5t-.35.15t-.15.35t.15.35t.35.15t.35-.15m3-7q.15-.15.15-.35t-.15-.35T10 6.5t-.35.15T9.5 7t.15.35t.35.15t.35-.15m4.363 3.363Q15 10.425 15 10t-.288-.712T14 9t-.712.288T13 10t.288.713T14 11t.713-.288M14.35 7.35q.15-.15.15-.35t-.15-.35T14 6.5t-.35.15t-.15.35t.15.35t.35.15t.35-.15m3 7q.15-.15.15-.35t-.15-.35t-.35-.15t-.35.15t-.15.35t.15.35t.35.15t.35-.15m0-4q.15-.15.15-.35t-.15-.35T17 9.5t-.35.15t-.15.35t.15.35t.35.15t.35-.15M8.1 21.213q-1.825-.788-3.175-2.138T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22t-3.9-.788M12 20q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m2.35-2.65q.15-.15.15-.35t-.15-.35t-.35-.15t-.35.15t-.15.35t.15.35t.35.15t.35-.15m.363-2.637Q15 14.425 15 14t-.288-.712T14 13t-.712.288T13 14t.288.713T14 15t.713-.288M12 12" />
 </vector>

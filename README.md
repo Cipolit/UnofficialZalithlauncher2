@@ -69,7 +69,7 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 本软件使用以下开源库:
 
 <details open>
-<summary><b>开源库列表（45）</b></summary>
+<summary><b>开源库列表（44）</b></summary>
 
 | Library | Copyright | License |
 |---|---|---|
@@ -100,20 +100,19 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 | [Media3](https://developer.android.com/jetpack/androidx/releases/media3) | Copyright © The Android Open Source Project | Apache 2.0 |
 | [Mesa](https://mesa3d.org/) | Copyright © The Mesa Authors | MIT License |
 | [MobileGlues](https://github.com/MobileGL-Dev/MobileGlues) | Copyright © 2025-2026 MobileGL-Dev | LGPL-2.1 License |
+| [Material Symbols](https://github.com/google/material-design-icons) | Copyright © Google LLC | Apache License 2.0 |
 | [MMKV](https://github.com/Tencent/MMKV) | Copyright © 2018 THL A29 Limited, a Tencent company. | BSD 3-Clause License |
 | [Navigation 3](https://developer.android.com/jetpack/androidx/releases/navigation3) | Copyright © The Android Open Source Project | Apache 2.0 |
 | [NG-GL4ES](https://github.com/BZLZHH/NG-GL4ES) | Copyright © 2016-2018 Sebastien Chevalier; Copyright © 2013-2016 Ryan Hileman; Copyright (c) 2025-2026 BZLZHH | MIT License |
 | [OkHttp](https://github.com/square/okhttp) | Copyright © 2019 Square, Inc. | Apache 2.0 |
 | [Okio](https://square.github.io/okio/) | Copyright © 2013 Square, Inc. | Apache 2.0 |
 | [OpenNBT](https://github.com/GeyserMC/OpenNBT) | Copyright © 2013-2021 Steveice10. | MIT License |
-| [Phosphor Icons](https://github.com/phosphor-icons/core) | Copyright © 2020-2024 Phosphor Icons | MIT License |
 | [Process Phoenix](https://github.com/JakeWharton/ProcessPhoenix) | Copyright © 2015 Jake Wharton | Apache 2.0 |
 | [proxy-client-android](https://github.com/TouchController/TouchController) | - | LGPL-3.0 License |
 | [Reorderable](https://github.com/Calvin-LL/Reorderable) | Copyright © 2023 Calvin Liang | Apache 2.0 |
 | [sdl2-compat](https://github.com/libsdl-org/sdl2-compat) | Copyright (C) 2026 Sam Lantinga <slouken@libsdl.org> | Zlib License |
 | [SDL3](https://github.com/libsdl-org/SDL) | Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org> | Zlib License |
 | [SimpleFPEWrapper](https://github.com/MobileGL-Dev/SimpleFPEWrapper) | Copyright © 2026 MobileGL-Dev | LGPL-3.0 License |
-| [Solar Icons](https://icon-sets.iconify.design/solar/) | Copyright © 480 Design | CC BY 4.0 |
 | [sora-editor](https://github.com/Rosemoe/sora-editor) | Copyright (C) 2020-2026  Rosemoe | LGPL-2.1 License |
 | [StringFog](https://github.com/MegatronKing/StringFog) | Copyright © 2016-2023, Megatron King | Apache 2.0 |
 | [tm4e (TextMate for Eclipse)](https://github.com/eclipse-tm4e/tm4e) | Copyright © Eclipse Foundation | EPL-2.0 License |

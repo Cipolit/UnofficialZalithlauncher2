@@ -1,13 +1,13 @@
 <!--
-  ~ Icon from the Phosphor icon set, MIT License.
-  ~ https://icon-sets.iconify.design/ph/
+  ~ Icon from the Material Symbols (rounded) by Google, Apache License 2.0.
+  ~ https://icon-sets.iconify.design/material-symbols/
   -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="256"
-    android:viewportHeight="256">
+    android:viewportWidth="24"
+    android:viewportHeight="24">
     <path
         android:fillColor="#FF000000"
-        android:pathData="M87.24 52.59a8 8 0 0 0-14.48 0l-64 136a8 8 0 1 0 14.48 6.81L39.9 160h80.2l16.66 35.4a8 8 0 1 0 14.48-6.81ZM47.43 144L80 74.79L112.57 144ZM200 96c-12.76 0-22.73 3.47-29.63 10.32a8 8 0 0 0 11.26 11.36c3.8-3.77 10-5.68 18.37-5.68c13.23 0 24 9 24 20v3.22a42.76 42.76 0 0 0-24-7.22c-22.06 0-40 16.15-40 36s17.94 36 40 36a42.73 42.73 0 0 0 24-7.25a8 8 0 0 0 16-.75v-60c0-19.85-17.94-36-40-36m0 88c-13.23 0-24-9-24-20s10.77-20 24-20s24 9 24 20s-10.77 20-24 20" />
+        android:pathData="m6.175 14.9l-.8 2.225q-.1.275-.325.425t-.5.15q-.475 0-.737-.387t-.088-.813l3.45-9.2q.1-.275.338-.438t.512-.162h.7q.275 0 .525.163t.35.437l3.45 9.225q.175.425-.1.8t-.725.375q-.275 0-.5-.162T11.4 17.1l-.775-2.2zm.575-1.6h3.275l-1.6-4.55h-.1zm9.875 4.65q-1.275 0-2.025-.687t-.75-1.813q0-1.1.863-1.812t2.212-.713q.575 0 1.125.1t.95.275V13q0-.725-.513-1.175t-1.362-.45q-.375 0-.737.113t-.663.337q-.325.25-.612.175t-.463-.275t-.175-.475t.275-.475q.5-.4 1.125-.587T17.15 10q1.725 0 2.575.813t.85 2.437v3.675q0 .325-.238.55t-.562.225t-.55-.237T19 16.9v-.125h-.1q-.35.575-.95.875t-1.325.3m.3-1.35q.875 0 1.487-.6t.613-1.4q-.35-.2-.837-.312t-.963-.113q-.8 0-1.25.35t-.45.925q0 .5.4.825t1 .325" />
 </vector>

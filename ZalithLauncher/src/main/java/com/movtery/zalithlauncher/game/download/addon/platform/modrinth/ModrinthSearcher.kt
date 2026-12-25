@@ -105,6 +105,16 @@ class ModrinthSearcher(
         )
     }
 
+    /** Several versions in one request */
+    suspend fun getVersionsByIds(ids: List<String>): List<ModrinthVersion> {
+        return httpGetJson(
+            url = "$api/versions",
+            parameters = Parameters.build {
+                append("ids", JsonArray(ids.map(::JsonPrimitive)).toString())
+            }
+        )
+    }
+
     /** 只取更新日志：ModrinthVersion 不反序列化该字段（个别作者的日志极大），所以单独解析 */
     suspend fun getChangelog(versionID: String): String? {
         return httpGetJson<ModrinthChangelog>(url = "$api/version/$versionID").changelog

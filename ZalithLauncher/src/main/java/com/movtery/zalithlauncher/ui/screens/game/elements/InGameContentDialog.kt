@@ -218,7 +218,7 @@ fun InGameContentDialog(
                                 R.string.sidebar_group_content to downloadTabs,
                                 R.string.in_game_content_group_installed to installedTabs
                             ).forEach { (title, group) ->
-                                SideBarSection(title) {
+                                SideBarSection(title, handle = title == R.string.sidebar_group_content) {
                                     group.forEach { t ->
                                         val i = tabs.indexOf(t)
                                         SideBarRow(

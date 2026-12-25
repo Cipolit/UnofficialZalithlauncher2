@@ -140,7 +140,7 @@ fun FmNavRail(
 ) {
     SideBarColumn(modifier = modifier.fillMaxHeight(), width = 152.dp, collapsible = true) {
         if (multiSelect) {
-            SideBarSection(title = R.string.sidebar_group_selection) {
+            SideBarSection(title = R.string.sidebar_group_selection, handle = true) {
                 RailItem(
                     icon = painterResource(R.drawable.ic_select_all),
                     labelRes = R.string.fm_select_all,
@@ -158,7 +158,7 @@ fun FmNavRail(
                 )
             }
         } else {
-            SideBarSection(title = R.string.sidebar_group_navigate) {
+            SideBarSection(title = R.string.sidebar_group_navigate, handle = true) {
                 RailItem(
                     icon = painterResource(R.drawable.ic_keyboard_arrow_up),
                     labelRes = R.string.fm_nav_back,

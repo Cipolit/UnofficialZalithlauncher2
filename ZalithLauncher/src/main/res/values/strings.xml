@@ -1027,7 +1027,7 @@
     <!-- Label of the password fields in the login and relogin dialogs -->
     <string name="account_label_password">Password</string>
     <!-- Item in the wardrobe dialog that opens the skin file picker -->
-    <string name="account_change_skin">Change Skin</string>
+    <string name="account_change_skin">Import your skin</string>
     <!-- Menu item on the account card that opens the skin and cape wardrobe -->
     <string name="account_wardrobe">Wardrobe</string>
     <!-- Heading above the arm style options in the wardrobe dialog -->
@@ -3337,7 +3337,7 @@
     <string name="download_category_news">News</string>
     <string name="download_news_tab_news">News</string>
     <string name="download_news_tab_changelog">Changelog</string>
-    <string name="download_skin_search_hint">Player name</string>
+    <string name="download_skin_search_hint">Search player skin</string>
     <string name="download_skin_not_found">Skin not found</string>
     <string name="download_skin_apply">Use this skin</string>
     <string name="download_addon_changelog">Changelog</string>
@@ -3371,4 +3371,6 @@
     <string name="festivals_winter">Winter is here!</string>
     <string name="festivals_summer">Happy Summer!</string>
     <string name="versions_manage_open_game_folder">Open game folder</string>
+    <string name="account_label_skin" translatable="false">Skin</string>
+    <string name="account_label_uuid" translatable="false">UUID</string>
 </resources>

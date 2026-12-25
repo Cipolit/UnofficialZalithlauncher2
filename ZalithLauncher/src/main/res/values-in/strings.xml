@@ -329,7 +329,7 @@
     <string name="account_label_username">Nama Pengguna</string>
     <string name="account_label_email">Email atau Nama Pengguna</string>
     <string name="account_label_password">Kata Sandi</string>
-    <string name="account_change_skin">Ganti Skin</string>
+    <string name="account_change_skin">Impor skin kamu</string>
     <string name="account_supporting_username_invalid_title">Nama Pengguna Tidak Valid</string>
     <string name="account_supporting_username_invalid_local_message_hint1">Nama pengguna yang valid hanya mendukung huruf (besar/kecil), angka, dan garis bawah, dengan panjang antara 3 dan 16 karakter.</string>
     <string name="account_supporting_username_invalid_local_message_hint2">Jika tidak, gamenya mungkin tidak berjalan dengan benar.</string>
@@ -1706,7 +1706,7 @@
     <string name="download_category_news">Berita</string>
     <string name="download_news_tab_news">Berita</string>
     <string name="download_news_tab_changelog">Catatan perubahan</string>
-    <string name="download_skin_search_hint">Nama pemain</string>
+    <string name="download_skin_search_hint">Cari skin pemain</string>
     <string name="download_skin_not_found">Skin tidak ditemukan</string>
     <string name="download_skin_apply">Pakai skin ini</string>
     <string name="download_addon_changelog">Catatan perubahan</string>

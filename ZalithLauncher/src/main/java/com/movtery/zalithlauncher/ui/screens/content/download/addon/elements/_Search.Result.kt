@@ -18,6 +18,13 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.getPrimary
+import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.ModrinthSearchResult
+import com.movtery.zalithlauncher.game.download.addon.platform.mirroredModrinthSource
+import com.movtery.zalithlauncher.game.download.addon.platform.mirroredPlatformSearcher
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.runtime.produceState
 import com.movtery.zalithlauncher.ui.components.rememberModHue
 import com.movtery.zalithlauncher.ui.components.ProjectStats
 import com.movtery.zalithlauncher.ui.components.PillKind
@@ -392,6 +399,18 @@ private fun ResultList(
 ) {
     val context = LocalContext.current
     val cardQuickDownload = LocalCardQuickDownload.current
+    // Modrinth search results carry no file size, so ask for all latest versions of the page at once
+    val modrinthSizes by produceState(emptyMap<String, Long>(), data) {
+        val ids = data.mapNotNull { (it.first as? ModrinthSearchResult.ModrinthProject)?.latestVersion }
+        if (ids.isEmpty()) return@produceState
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                mirroredPlatformSearcher(mirroredModrinthSource(), printLog = false) { it.getVersionsByIds(ids) }
+                    .mapNotNull { version -> version.files.getPrimary()?.let { version.id to it.size } }
+                    .toMap()
+            }.getOrDefault(emptyMap())
+        }
+    }
     LazyColumn(
         modifier = modifier,
         state = state,
@@ -421,6 +440,8 @@ private fun ResultList(
                 iconUrl = iconUrl,
                 authors = authors,
                 downloads = downloads,
+                fileSize = item.platformLatestFileSize()
+                    ?: (item as? ModrinthSearchResult.ModrinthProject)?.latestVersion?.let { modrinthSizes[it] },
                 modloaders = modloaders,
                 categories = categories?.sortedWith { o1, o2 -> o1.index() - o2.index() },
                 followsCount = followsCount,
@@ -451,6 +472,7 @@ fun ResultProjectLayout(
     iconUrl: String? = null,
     authors: List<String>? = null,
     downloads: Long = 0L,
+    fileSize: Long? = null,
     modloaders: List<PlatformDisplayLabel>? = null,
     categories: List<PlatformFilterCode>? = null,
     followsCount: Long? = null,
@@ -519,6 +541,7 @@ fun ResultProjectLayout(
                             hue = modHue,
                             authors = authors,
                             downloads = downloads,
+                            size = fileSize,
                             follows = followsCount,
                             modifier = Modifier.fillMaxWidth()
                         )

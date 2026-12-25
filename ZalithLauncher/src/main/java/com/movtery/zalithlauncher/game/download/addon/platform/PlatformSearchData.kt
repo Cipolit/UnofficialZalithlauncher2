@@ -57,6 +57,9 @@ interface PlatformSearchData {
      */
     fun platformDownloadCount(): Long
 
+    /** Size in bytes of the latest file, null when the search result does not carry it */
+    fun platformLatestFileSize(): Long? = null
+
     /**
      * 在平台上的收藏数量（Modrinth）
      */

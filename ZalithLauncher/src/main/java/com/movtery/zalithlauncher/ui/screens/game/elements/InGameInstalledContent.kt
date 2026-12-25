@@ -88,6 +88,7 @@ private class InstalledItem(
     val enabled: Boolean,
     val loader: String? = null,
     val authors: List<String> = emptyList(),
+    val size: Long? = null,
 )
 
 private const val DISABLED = DISABLED_MOD_SUFFIX
@@ -167,7 +168,7 @@ fun InstalledContent(
                                         val modHue = rememberModHue(item.icon, item.title)
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             item.loader?.let { MetaPill(it, modHue, PillKind.LOADER) }
-                                            ProjectStats(modHue, item.authors, downloads = null, follows = null)
+                                            ProjectStats(modHue, item.authors, downloads = null, follows = null, size = item.size)
                                         }
                                     }
                                     item.description?.takeIf { it.isNotBlank() }?.let {
@@ -212,10 +213,8 @@ private suspend fun loadInstalled(version: Version, kind: InstalledKind): List<I
                 //shortcut: no mod icons inside the game, hundreds of icon byte arrays share RAM with the JVM; peak while reading remains
                 icon = if (isGameProcess()) null else m.icon,
                 title = m.name.ifBlank { m.file.name },
-                subtitle = listOfNotNull(
-                    m.version,
-                    formatFileSize(m.fileSize)
-                ).joinToString(" · "),
+                subtitle = m.version.orEmpty(),
+                size = m.fileSize,
                 loader = m.loader.displayName,
                 authors = m.authors,
                 description = m.description,

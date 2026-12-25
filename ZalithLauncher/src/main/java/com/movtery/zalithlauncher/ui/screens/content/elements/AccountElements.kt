@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.elements
 
+import com.movtery.zalithlauncher.ui.screens.content.versions.elements.LabeledIconButton
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.game.account.wardrobe.hasVisibleHat
 import com.movtery.zalithlauncher.ui.components.pressScale
@@ -366,45 +367,34 @@ fun AccountItem(
                 )
             }
             Row {
-                //刷新
-                IconButton(
-                    onClick = onRefreshClick,
-                    enabled = account.accountType != AccountType.LOCAL.tag
-                ) {
-                    Icon(
-                        modifier = Modifier.size(24.dp),
-                        painter = painterResource(R.drawable.ic_refresh),
-                        contentDescription = stringResource(R.string.generic_refresh)
+                //刷新：offline accounts have no server to refresh from
+                if (account.accountType != AccountType.LOCAL.tag) {
+                    LabeledIconButton(
+                        icon = R.drawable.ic_refresh,
+                        label = stringResource(R.string.generic_refresh),
+                        onClick = onRefreshClick
                     )
                 }
 
                 //衣柜
-                IconButton(
+                LabeledIconButton(
+                    icon = R.drawable.ic_checkroom,
+                    label = stringResource(R.string.account_label_skin),
                     onClick = openChangeSkinDialog,
                     enabled = account.isSkinChangeAllowed()
-                ) {
-                    Icon(
-                        modifier = Modifier.size(24.dp),
-                        painter = painterResource(R.drawable.ic_checkroom),
-                        contentDescription = stringResource(R.string.account_wardrobe)
-                    )
-                }
+                )
                 //复制UUID
-                IconButton(onClick = onCopyUUID) {
-                    Icon(
-                        modifier = Modifier.size(24.dp),
-                        painter = painterResource(R.drawable.ic_copy_all_outlined),
-                        contentDescription = stringResource(R.string.account_local_uuid_copy)
-                    )
-                }
+                LabeledIconButton(
+                    icon = R.drawable.ic_copy_all_outlined,
+                    label = stringResource(R.string.account_label_uuid),
+                    onClick = onCopyUUID
+                )
                 //删除
-                IconButton(onClick = onDeleteClick) {
-                    Icon(
-                        modifier = Modifier.size(24.dp),
-                        painter = painterResource(R.drawable.ic_delete_outlined),
-                        contentDescription = stringResource(R.string.generic_delete)
-                    )
-                }
+                LabeledIconButton(
+                    icon = R.drawable.ic_delete_outlined,
+                    label = stringResource(R.string.generic_delete),
+                    onClick = onDeleteClick
+                )
             }
         }
     }

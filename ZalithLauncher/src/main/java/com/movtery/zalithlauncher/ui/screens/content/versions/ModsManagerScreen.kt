@@ -1337,7 +1337,7 @@ private fun ModItemLayout(
                                 }
                             }
 
-                            ProjectStats(modHue, localMod.authors, downloads = null, follows = null)
+                            ProjectStats(modHue, localMod.authors, downloads = null, follows = null, size = localMod.fileSize)
 
                             MarqueeText(
                                 modifier = Modifier.alpha(0.7f),

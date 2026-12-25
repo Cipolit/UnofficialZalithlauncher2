@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import com.movtery.zalithlauncher.utils.file.formatFileSize
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformReleaseType
 import androidx.compose.ui.graphics.Brush
@@ -444,6 +445,21 @@ private fun AddonVersionListItem(
                 modifier = Modifier.alpha(0.7f),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                //文件大小
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        modifier = Modifier.size(16.dp),
+                        painter = painterResource(R.drawable.ic_save_filled),
+                        contentDescription = null
+                    )
+                    Text(
+                        text = formatFileSize(version.platformFileSize()),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                }
                 //下载量
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.utils.file.formatFileSize
 import android.util.LruCache
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -51,7 +52,7 @@ import com.movtery.zalithlauncher.utils.formatNumberByLocale
 
 /** Each kind of info sits at its own offset from the mod's color, so neighbouring pills differ */
 enum class PillKind(val hueShift: Float) {
-    AUTHOR(0f), DOWNLOADS(72f), STARS(144f), LOADER(216f), TAG(288f)
+    AUTHOR(0f), DOWNLOADS(60f), STARS(120f), LOADER(180f), TAG(240f), SIZE(300f)
 }
 
 private val hueCache = LruCache<Any, Float>(256)
@@ -148,7 +149,8 @@ fun ProjectStats(
     authors: List<String>?,
     downloads: Long?,
     follows: Long?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    size: Long? = null
 ) {
     val context = LocalContext.current
     Row(
@@ -157,6 +159,9 @@ fun ProjectStats(
     ) {
         authors?.takeIf { it.isNotEmpty() }?.let {
             MetaPill(it.joinToString(", "), hue, PillKind.AUTHOR, icon = R.drawable.ic_person_filled)
+        }
+        size?.let {
+            MetaPill(formatFileSize(it), hue, PillKind.SIZE, icon = R.drawable.ic_save_filled)
         }
         downloads?.let {
             MetaPill(formatNumberByLocale(context, it), hue, PillKind.DOWNLOADS, icon = R.drawable.ic_download_2_filled)

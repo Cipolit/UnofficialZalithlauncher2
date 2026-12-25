@@ -18,7 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.elements
 
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.clickable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.gestures.Orientation
@@ -188,8 +188,8 @@ fun CategorySideBar(
     }
 
     SideBarColumn(modifier = modifier, width = width, collapsible = true) {
-        sections.forEach { section ->
-            SideBarSection(title = section.first().groupTitleRes) {
+        sections.forEachIndexed { index, section ->
+            SideBarSection(title = section.first().groupTitleRes, handle = index == 0) {
                 section.forEach { item ->
                     SideBarRow(
                         selected = isSelected(item),
@@ -247,7 +247,6 @@ fun SideBarColumn(
                 .padding(vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            if (collapsible) SideBarHandle(compact)
             content()
         }
     }
@@ -256,24 +255,23 @@ fun SideBarColumn(
 /** Visible hint that the sidebar can be dragged wider or narrower; tapping it does the same */
 @Composable
 private fun SideBarHandle(compact: Boolean) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        onClick = { SideBarState.collapsed = !compact }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(32.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(role = Role.Button) { SideBarState.collapsed = !compact },
+        contentAlignment = Alignment.Center
     ) {
-        Box(modifier = Modifier.height(24.dp), contentAlignment = Alignment.Center) {
-            Icon(
-                modifier = Modifier.size(20.dp),
-                painter = painterResource(
-                    if (compact) R.drawable.ic_keyboard_arrow_right else R.drawable.ic_keyboard_arrow_left
-                ),
-                contentDescription = stringResource(
-                    if (compact) R.string.generic_expand else R.string.generic_collapse
-                )
+        Icon(
+            modifier = Modifier.size(20.dp),
+            painter = painterResource(
+                if (compact) R.drawable.ic_keyboard_arrow_right else R.drawable.ic_keyboard_arrow_left
+            ),
+            contentDescription = stringResource(
+                if (compact) R.string.generic_expand else R.string.generic_collapse
             )
-        }
+        )
     }
 }
 
@@ -281,6 +279,8 @@ private fun SideBarHandle(compact: Boolean) {
 @Composable
 fun SideBarSection(
     @StringRes title: Int?,
+    /** draws the collapse/expand arrow at the top of this card; set on the first card only */
+    handle: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -300,9 +300,11 @@ fun SideBarSection(
         ) {
             Column(
                 modifier = Modifier.padding(4.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-                content = content
-            )
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                if (handle) SideBarHandle(LocalSideBarCompact.current)
+                content()
+            }
         }
     }
 }

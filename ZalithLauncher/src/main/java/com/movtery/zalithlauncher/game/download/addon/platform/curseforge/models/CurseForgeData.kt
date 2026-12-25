@@ -339,6 +339,8 @@ class CurseForgeData(
 
     override fun platformDownloadCount(): Long = downloadCount
 
+    override fun platformLatestFileSize(): Long? = latestFiles.maxByOrNull { it.id }?.fileLength
+
     override fun platformFollows(): Long? = null
 
     override fun platformModLoaders(): List<PlatformDisplayLabel>? {

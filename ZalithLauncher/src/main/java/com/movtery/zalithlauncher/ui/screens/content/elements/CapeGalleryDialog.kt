@@ -74,7 +74,8 @@ private const val OFFICIAL_CAPES_URL = "https://api.minecraftcapes.net/api/galle
 private data class GalleryCape(
     val name: String = "",
     val alias: String = "",
-    val texture: String? = null
+    val texture: String? = null,
+    val added: String = ""
 )
 
 @Serializable
@@ -153,6 +154,8 @@ fun OnlineCapeCells(onSelected: (File, name: String) -> Unit) {
             }
             val seen = HashSet<Int>()
             list.filterIndexed { i, _ -> hashes[i]?.let { seen.add(it) } ?: false }
+                //ISO timestamps: newest capes on top
+                .sortedByDescending { it.added }
         }
     }
     val scope = rememberCoroutineScope()

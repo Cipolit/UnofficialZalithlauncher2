@@ -11,27 +11,39 @@ import androidx.compose.ui.graphics.asImageBitmap
 import java.io.File
 
 /**
- * 内置鼠标指针模板：与默认指针相同的 Material Symbols (Apache-2.0) 图形，仅配色不同
+ * 内置鼠标指针模板：每个模板图形各不相同。授权见 res/raw/cursor_icons_license.txt
  */
 enum class CursorTemplate(
     val dir: String,
     @get:StringRes val nameRes: Int,
-    private val arrow: CursorHotspot = CursorHotspot(25, 13),
-    private val link: CursorHotspot = CursorHotspot(38, 14),
+    private val arrow: CursorHotspot,
+    private val link: CursorHotspot,
     private val center: CursorHotspot = CENTER_HOTSPOT
 ) {
-    WHITE("white", R.string.settings_control_cursor_template_white),
-    BLACK("black", R.string.settings_control_cursor_template_black),
-    SKY("sky", R.string.settings_control_cursor_template_sky),
-    AMBER("amber", R.string.settings_control_cursor_template_amber),
-    MINT("mint", R.string.settings_control_cursor_template_mint),
-    PINK("pink", R.string.settings_control_cursor_template_pink),
-    PURPLE("purple", R.string.settings_control_cursor_template_purple),
-    RED("red", R.string.settings_control_cursor_template_red),
-    ORANGE("orange", R.string.settings_control_cursor_template_orange),
-    CYAN("cyan", R.string.settings_control_cursor_template_cyan),
-    BLUE("blue", R.string.settings_control_cursor_template_blue),
-    LIME("lime", R.string.settings_control_cursor_template_lime);
+    CLASSIC("classic", R.string.settings_control_cursor_template_classic,
+        CursorHotspot(25, 12), CursorHotspot(48, 12)),
+    CLAW("claw", R.string.settings_control_cursor_template_claw,
+        CursorHotspot(19, 13), CursorHotspot(42, 12)),
+    BOLD("bold", R.string.settings_control_cursor_template_bold,
+        CursorHotspot(15, 12), CursorHotspot(44, 12)),
+    LINE("line", R.string.settings_control_cursor_template_line,
+        CursorHotspot(15, 13), CursorHotspot(37, 12)),
+    PIXEL("pixel", R.string.settings_control_cursor_template_pixel,
+        CursorHotspot(21, 12), CursorHotspot(37, 12)),
+    CHEVRON("chevron", R.string.settings_control_cursor_template_chevron,
+        CursorHotspot(15, 12), CursorHotspot(41, 12)),
+    NEEDLE("needle", R.string.settings_control_cursor_template_needle,
+        CursorHotspot(14, 14), CursorHotspot(39, 12)),
+    SLIM("slim", R.string.settings_control_cursor_template_slim,
+        CursorHotspot(31, 12), CursorHotspot(40, 12)),
+    WEDGE("wedge", R.string.settings_control_cursor_template_wedge,
+        CursorHotspot(21, 12), CursorHotspot(49, 12)),
+    OUTLINE("outline", R.string.settings_control_cursor_template_outline,
+        CursorHotspot(13, 12), CursorHotspot(44, 12)),
+    DROP("drop", R.string.settings_control_cursor_template_drop,
+        CursorHotspot(15, 12), CursorHotspot(45, 12)),
+    SQUARE("square", R.string.settings_control_cursor_template_square,
+        CursorHotspot(12, 12), CursorHotspot(42, 12));
 
     /** 预览图：模板的默认箭头 */
     fun preview(context: Context): ImageBitmap? = runCatching {

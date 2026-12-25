@@ -74,6 +74,7 @@ val libraryData = listOf(
     LibraryInfo("Mesa", "Copyright © The Mesa Authors", License(LICENSE_MIT, R.raw.mesa_license), "https://mesa3d.org/"),
     LibraryInfo("MobileGlues", "Copyright © 2025-2026 MobileGL-Dev", License("LGPL-2.1 License", R.raw.lgpl_2_1_license), "https://github.com/MobileGL-Dev/MobileGlues"),
     LibraryInfo("MobileGlues TOWO Fork", "Copyright © 2025-2026 MobileGL-Dev and fork contributors", License("LGPL-2.1 License", R.raw.lgpl_2_1_license), "https://github.com/DNAMobileApplications/MobileGlues-plugin-towo"),
+    LibraryInfo("Cursor template icon sets", "Copyright © their respective authors", License("MIT / Apache 2.0 / ISC / CC BY 4.0", R.raw.cursor_icons_license), "https://icones.js.org"),
     LibraryInfo("Material Symbols", "Copyright © Google LLC", LICENSE_APACHE_2, "https://github.com/google/material-design-icons"),
     LibraryInfo("MMKV", "Copyright © 2018 THL A29 Limited, a Tencent company.", License(LICENSE_BSD_3_CLAUSE, R.raw.mmkv_license), "https://github.com/Tencent/MMKV"),
     LibraryInfo("Navigation 3", COPYRIGHT_AOSP, LICENSE_APACHE_2, "https://developer.android.com/jetpack/androidx/releases/navigation3"),

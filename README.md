@@ -69,7 +69,7 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 本软件使用以下开源库:
 
 <details open>
-<summary><b>开源库列表（44）</b></summary>
+<summary><b>开源库列表（45）</b></summary>
 
 | Library | Copyright | License |
 |---|---|---|
@@ -100,6 +100,7 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 | [Media3](https://developer.android.com/jetpack/androidx/releases/media3) | Copyright © The Android Open Source Project | Apache 2.0 |
 | [Mesa](https://mesa3d.org/) | Copyright © The Mesa Authors | MIT License |
 | [MobileGlues](https://github.com/MobileGL-Dev/MobileGlues) | Copyright © 2025-2026 MobileGL-Dev | LGPL-2.1 License |
+| [Cursor template icon sets](https://icones.js.org) | Copyright © their respective authors | MIT / Apache 2.0 / ISC / CC BY 4.0 |
 | [Material Symbols](https://github.com/google/material-design-icons) | Copyright © Google LLC | Apache License 2.0 |
 | [MMKV](https://github.com/Tencent/MMKV) | Copyright © 2018 THL A29 Limited, a Tencent company. | BSD 3-Clause License |
 | [Navigation 3](https://developer.android.com/jetpack/androidx/releases/navigation3) | Copyright © The Android Open Source Project | Apache 2.0 |

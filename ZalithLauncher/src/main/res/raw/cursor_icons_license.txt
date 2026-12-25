@@ -1,0 +1,31 @@
+Cursor templates are drawn from these icon sets (recolored and outlined):
+
+Basil - Craftwork - CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+Bootstrap Icons - The Bootstrap Authors - MIT - https://github.com/twbs/icons/blob/main/LICENSE.md
+Carbon - IBM - Apache 2.0 - 
+Font Awesome 6 Solid - Dave Gandy - CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+Fluent UI System Icons - Microsoft Corporation - MIT - https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE
+Huge Icons - Hugeicons - MIT - 
+Iconoir - Luca Burgio - MIT - https://github.com/iconoir-icons/iconoir/blob/main/LICENSE
+Lucide - Lucide Contributors - ISC - https://github.com/lucide-icons/lucide/blob/main/LICENSE
+Material Symbols - Google - Apache 2.0 - https://github.com/google/material-design-icons/blob/master/LICENSE
+Material Design Icons - Pictogrammers - Apache 2.0 - https://github.com/Templarian/MaterialDesign/blob/master/LICENSE
+MingCute Icon - MingCute Design - Apache 2.0 - https://github.com/Richard9394/MingCute/blob/main/LICENSE
+Myna UI Icons - Praveen Juge - MIT - https://github.com/praveenjuge/mynaui-icons/blob/main/LICENSE
+Phosphor - Phosphor Icons - MIT - https://github.com/phosphor-icons/core/blob/main/LICENSE
+Pixelarticons - Gerrit Halfmann - MIT - https://github.com/halfmage/pixelarticons/blob/master/LICENSE
+Remix Icon - Remix Design - Apache 2.0 - https://github.com/cyberalien/RemixIcon/blob/master/License
+Solar - 480 Design - CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+Tabler Icons - Paweł Kuna - MIT - https://github.com/tabler/tabler-icons/blob/master/LICENSE
+TDesign Icons - TDesign - MIT - https://github.com/Tencent/tdesign-icons/blob/main/LICENSE
+
+Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
+ISC: https://opensource.org/license/isc-license-txt
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

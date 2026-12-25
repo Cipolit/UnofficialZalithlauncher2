@@ -491,11 +491,11 @@ private fun Versions(
                             value = viewModel.searchMCVersion,
                             onValueChange = { viewModel.filterWith(searchMCVersion = it) },
                             singleLine = true,
-                            textStyle = TextStyle(color = onCardColor()).copy(fontSize = 12.sp),
+                            textStyle = MaterialTheme.typography.bodySmall.copy(color = onCardColor()),
                             hint = {
                                 Text(
                                     text = stringResource(R.string.download_addon_search_mc_versions),
-                                    style = TextStyle(color = onCardColor()).copy(fontSize = 12.sp)
+                                    style = MaterialTheme.typography.bodySmall.copy(color = onCardColor())
                                 )
                             }
                         )

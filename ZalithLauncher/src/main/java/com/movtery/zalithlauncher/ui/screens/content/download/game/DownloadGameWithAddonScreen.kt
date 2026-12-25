@@ -560,7 +560,7 @@ private fun ScreenHeader(
                     hint = {
                         Text(
                             text = stringResource(R.string.download_game_version_name),
-                            style = TextStyle(color = itemContentColor).copy(fontSize = 12.sp)
+                            style = MaterialTheme.typography.bodySmall.copy(color = itemContentColor)
                         )
                     }
                 )

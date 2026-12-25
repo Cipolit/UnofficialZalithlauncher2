@@ -419,7 +419,7 @@ private fun VersionHeader(
                         hint = {
                             Text(
                                 text = stringResource(R.string.generic_search),
-                                style = TextStyle(color = itemContentColor).copy(fontSize = 12.sp)
+                                style = MaterialTheme.typography.bodySmall.copy(color = itemContentColor)
                             )
                         }
                     )

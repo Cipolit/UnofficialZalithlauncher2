@@ -937,7 +937,7 @@ private fun ModsActionsHeader(
                     hint = {
                         Text(
                             text = stringResource(R.string.generic_search),
-                            style = TextStyle(color = LocalContentColor.current).copy(fontSize = 12.sp)
+                            style = MaterialTheme.typography.bodySmall.copy(color = LocalContentColor.current)
                         )
                     },
                     color = inputFieldColor,

@@ -69,7 +69,7 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 本软件使用以下开源库:
 
 <details open>
-<summary><b>开源库列表（43）</b></summary>
+<summary><b>开源库列表（44）</b></summary>
 
 | Library | Copyright | License |
 |---|---|---|
@@ -112,6 +112,7 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 | [sdl2-compat](https://github.com/libsdl-org/sdl2-compat) | Copyright (C) 2026 Sam Lantinga <slouken@libsdl.org> | Zlib License |
 | [SDL3](https://github.com/libsdl-org/SDL) | Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org> | Zlib License |
 | [SimpleFPEWrapper](https://github.com/MobileGL-Dev/SimpleFPEWrapper) | Copyright © 2026 MobileGL-Dev | LGPL-3.0 License |
+| [Solar Icons](https://icon-sets.iconify.design/solar/) | Copyright © 480 Design | CC BY 4.0 |
 | [sora-editor](https://github.com/Rosemoe/sora-editor) | Copyright (C) 2020-2026  Rosemoe | LGPL-2.1 License |
 | [StringFog](https://github.com/MegatronKing/StringFog) | Copyright © 2016-2023, Megatron King | Apache 2.0 |
 | [tm4e (TextMate for Eclipse)](https://github.com/eclipse-tm4e/tm4e) | Copyright © Eclipse Foundation | EPL-2.0 License |

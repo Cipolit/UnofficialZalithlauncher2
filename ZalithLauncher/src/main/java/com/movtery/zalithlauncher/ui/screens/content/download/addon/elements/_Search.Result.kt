@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import com.movtery.zalithlauncher.ui.components.LoaderPill
+import com.movtery.zalithlauncher.ui.components.CategoryPill
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.getPrimary
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.ModrinthSearchResult
 import com.movtery.zalithlauncher.game.download.addon.platform.mirroredModrinthSource
@@ -27,8 +29,6 @@ import kotlinx.coroutines.Dispatchers
 import androidx.compose.runtime.produceState
 import com.movtery.zalithlauncher.ui.components.rememberModHue
 import com.movtery.zalithlauncher.ui.components.ProjectStats
-import com.movtery.zalithlauncher.ui.components.PillKind
-import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
 import com.movtery.zalithlauncher.ui.components.SkeletonList
 import com.movtery.zalithlauncher.ui.components.LenisFling
@@ -570,12 +570,12 @@ fun ResultProjectLayout(
                             ) {
                                 modloaders?.let {
                                     it.forEach { modloader ->
-                                        MetaPill(modloader.getDisplayName(), modHue, PillKind.LOADER)
+                                        LoaderPill(modloader.getDisplayName())
                                     }
                                 }
                                 categories?.let {
                                     it.forEach { category ->
-                                        MetaPill(stringResource(category.getDisplayName()), modHue, PillKind.TAG)
+                                        CategoryPill(stringResource(category.getDisplayName()))
                                     }
                                 }
                             }

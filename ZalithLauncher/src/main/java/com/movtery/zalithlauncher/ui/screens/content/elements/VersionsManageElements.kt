@@ -1004,7 +1004,7 @@ fun ModLoaderIcon(
     )
 }
 
-private fun getLoaderIconRes(
+internal fun getLoaderIconRes(
     loader: ModLoader?,
     @DrawableRes
     defaultIcon: Int = R.drawable.img_minecraft,

@@ -18,10 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.components.LoaderPill
 import com.movtery.zalithlauncher.ui.components.rememberModHue
 import com.movtery.zalithlauncher.ui.components.ProjectStats
-import com.movtery.zalithlauncher.ui.components.PillKind
-import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.screens.content.versions.elements.UpdateFoundPopup
 import com.movtery.zalithlauncher.ui.components.RevealHeaderColumn
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
@@ -1272,7 +1271,7 @@ private fun ModItemLayout(
                             )
 
                             if (localMod.loader != ModLoader.UNKNOWN) {
-                                MetaPill(localMod.loader.displayName, modHue, PillKind.LOADER)
+                                LoaderPill(localMod.loader.displayName)
                             }
                         }
                         else -> {
@@ -1329,10 +1328,10 @@ private fun ModItemLayout(
                                     val remoteLoaders = mod.remoteFile?.loaders
                                     if (!remoteLoaders.isNullOrEmpty()) {
                                         remoteLoaders.forEach { loader ->
-                                            MetaPill(loader.getDisplayName(), modHue, PillKind.LOADER)
+                                            LoaderPill(loader.getDisplayName())
                                         }
                                     } else if (localMod.loader != ModLoader.UNKNOWN) {
-                                        MetaPill(localMod.loader.displayName, modHue, PillKind.LOADER)
+                                        LoaderPill(localMod.loader.displayName)
                                     }
                                 }
                             }

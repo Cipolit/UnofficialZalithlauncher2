@@ -1,9 +1,8 @@
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.components.LoaderPill
 import com.movtery.zalithlauncher.ui.components.rememberModHue
 import com.movtery.zalithlauncher.ui.components.ProjectStats
-import com.movtery.zalithlauncher.ui.components.PillKind
-import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.ui.components.LenisFling
 import androidx.compose.foundation.layout.Arrangement
@@ -167,7 +166,7 @@ fun InstalledContent(
                                     if (item.loader != null || item.authors.isNotEmpty()) {
                                         val modHue = rememberModHue(item.icon, item.title)
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                            item.loader?.let { MetaPill(it, modHue, PillKind.LOADER) }
+                                            item.loader?.let { LoaderPill(it) }
                                             ProjectStats(modHue, item.authors, downloads = null, follows = null, size = item.size)
                                         }
                                     }

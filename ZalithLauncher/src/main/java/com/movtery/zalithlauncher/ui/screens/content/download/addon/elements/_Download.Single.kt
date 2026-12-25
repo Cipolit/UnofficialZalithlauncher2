@@ -18,10 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import com.movtery.zalithlauncher.ui.components.LoaderPill
 import com.movtery.zalithlauncher.ui.components.rememberModHue
 import com.movtery.zalithlauncher.ui.components.ProjectStats
-import com.movtery.zalithlauncher.ui.components.PillKind
-import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
 import com.movtery.zalithlauncher.ui.components.LenisFling
 import androidx.annotation.StringRes
@@ -763,8 +762,7 @@ private fun AddonVersionDependencyItem(
                 ) {
                     AddonDependencyTags(
                         modifier = Modifier.weight(1f),
-                        modLoaders = modLoaders,
-                        modHue = rememberModHue(iconUrl, title)
+                        modLoaders = modLoaders
                     )
 
                     ClassesIdentifier(classes)
@@ -781,8 +779,7 @@ private fun AddonVersionDependencyItem(
 @Composable
 private fun AddonDependencyTags(
     modifier: Modifier = Modifier,
-    modLoaders: List<PlatformDisplayLabel>?,
-    modHue: Float
+    modLoaders: List<PlatformDisplayLabel>?
 ) {
     Row(
         modifier = modifier
@@ -790,7 +787,7 @@ private fun AddonDependencyTags(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         modLoaders?.forEach { modLoader ->
-            MetaPill(modLoader.getDisplayName(), modHue, PillKind.LOADER)
+            LoaderPill(modLoader.getDisplayName())
         }
     }
 }

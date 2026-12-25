@@ -1,12 +1,21 @@
 ## Unofficial Zalith Launcher 2 2.9.3
 
 ### New
+- Auto-Select Java now follows the game version every time you switch
+- Mod cards: colored pills for author, size, downloads, stars, loaders (with icons) and categories
+- File size for Modrinth and CurseForge mods
+- Open game folder button
+- 12 mouse cursor templates, each with its own shapes
 - Seasonal themes: Christmas, Ramadan, winter and summer, with their own background and effects
 - Distant Horizons can load its compression and database libraries on Android (no extra plugin needed)
 - Small popup when a check finds updates
 - Screen recording reworked: pause, resolution, FPS, show controls
 
 ### Changed
+- New toggle switches, icons, mouse cursors and controller art
+- Sidebar arrow to widen or narrow it
+- Labels on account buttons; newest capes first
+- Screen transitions: default, fade and slide
 - Running log fills the whole screen; errors are red, warnings are yellow
 - The top bar buttons have the same size on every screen
 - Crash explanations in more languages
@@ -15,3 +24,6 @@
 - GUI scale now applies to dialogs and menus, including skins and in-game downloads
 - Update checks no longer report the installed version as an update
 - The festival greeting no longer covers the launcher name
+
+### Removed
+- Pet dances and emotes, and other unused code

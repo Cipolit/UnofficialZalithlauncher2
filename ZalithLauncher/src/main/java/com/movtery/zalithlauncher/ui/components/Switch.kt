@@ -18,96 +18,43 @@
 
 package com.movtery.zalithlauncher.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.R
 
-/**
- * Pill switch: a round thumb slides inside a pill track.
- * Off: thumb left, "O" right. On: primary "I" left, thumb right. Colors follow the theme.
- * [colors] is kept for API compatibility and unused.
- */
+/** Material 3 switch with a check / cross in the thumb */
 @Composable
 fun DefaultSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    @Suppress("UNUSED_PARAMETER") colors: SwitchColors = SwitchDefaults.colors(),
+    colors: SwitchColors = SwitchDefaults.colors(),
     interactionSource: MutableInteractionSource? = null
 ) {
-    val source = interactionSource ?: remember { MutableInteractionSource() }
-    val scheme = MaterialTheme.colorScheme
-    val shape = CircleShape
-
-    val back by animateColorAsState(if (checked) scheme.primary else scheme.surfaceContainerHighest, label = "back")
-    val mark by animateColorAsState(if (checked) scheme.onPrimary else scheme.onSurfaceVariant, label = "mark")
-    val thumbX by animateDpAsState(if (checked) 24.dp else 0.dp, label = "thumbX")
-
-    Box(
-        modifier = modifier
-            .size(width = 52.dp, height = 28.dp)
-            .alpha(if (enabled) 1f else 0.4f)
-            .clip(shape)
-            .background(back)
-            .border(2.dp, scheme.outline, shape)
-            .padding(2.dp)
-            .toggleable(
-                value = checked,
-                enabled = enabled,
-                role = Role.Switch,
-                interactionSource = source,
-                indication = null,
-                onValueChange = {
-                    ClickSound.toggle()
-                    onCheckedChange(it)
-                }
+    Switch(
+        checked = checked,
+        onCheckedChange = {
+            ClickSound.toggle()
+            onCheckedChange(it)
+        },
+        modifier = modifier,
+        enabled = enabled,
+        colors = colors,
+        interactionSource = interactionSource,
+        thumbContent = {
+            Icon(
+                modifier = Modifier.size(SwitchDefaults.IconSize),
+                painter = painterResource(if (checked) R.drawable.ic_check else R.drawable.ic_close),
+                contentDescription = null
             )
-    ) {
-        //the mark sits on the half the thumb does not cover
-        Box(
-            modifier = Modifier.align(if (checked) Alignment.CenterStart else Alignment.CenterEnd).size(24.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            if (checked) Box(Modifier.size(width = 3.dp, height = 12.dp).background(mark))
-            else Box(Modifier.size(10.dp).border(2.dp, mark, CircleShape))
         }
-        Box(
-            modifier = Modifier
-                .offset(x = thumbX)
-                .size(width = 24.dp, height = 24.dp)
-                .background(scheme.onSurface, shape)
-                .border(1.dp, scheme.outline, shape)
-        )
-    }
+    )
 }

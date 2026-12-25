@@ -18,6 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.screens.content.elements.getLoaderIconRes
+import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
+import androidx.compose.foundation.Image
 import com.movtery.zalithlauncher.utils.file.formatFileSize
 import android.util.LruCache
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +55,7 @@ import com.movtery.zalithlauncher.utils.formatNumberByLocale
 
 /** Each kind of info sits at its own offset from the mod's color, so neighbouring pills differ */
 enum class PillKind(val hueShift: Float) {
-    AUTHOR(0f), DOWNLOADS(60f), STARS(120f), LOADER(180f), TAG(240f), SIZE(300f)
+    AUTHOR(0f), DOWNLOADS(90f), STARS(180f), SIZE(270f)
 }
 
 private val hueCache = LruCache<Any, Float>(256)
@@ -110,16 +113,15 @@ internal fun dominantHue(pixels: IntArray): Float? {
 
 /** Small tinted pill; the tint is translucent so the text keeps the card's own content color */
 @Composable
-fun MetaPill(
+private fun TintPill(
     text: String,
-    hue: Float,
-    kind: PillKind,
+    color: Color,
     modifier: Modifier = Modifier,
-    icon: Int? = null
+    leading: (@Composable () -> Unit)? = null
 ) {
     Surface(
         modifier = modifier,
-        color = Color.hsv((hue + kind.hueShift) % 360f, 0.7f, 0.85f, alpha = 0.32f),
+        color = color.copy(alpha = 0.32f),
         contentColor = LocalContentColor.current,
         shape = CircleShape
     ) {
@@ -128,9 +130,7 @@ fun MetaPill(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            icon?.let {
-                Icon(modifier = Modifier.size(12.dp), painter = painterResource(it), contentDescription = null)
-            }
+            leading?.invoke()
             Text(
                 modifier = Modifier.widthIn(max = 180.dp),
                 text = text,
@@ -140,6 +140,51 @@ fun MetaPill(
             )
         }
     }
+}
+
+/** Project info pill, colored from the mod's own hue */
+@Composable
+fun MetaPill(text: String, hue: Float, kind: PillKind, icon: Int) {
+    TintPill(text, Color.hsv((hue + kind.hueShift) % 360f, 0.7f, 0.85f)) {
+        Icon(modifier = Modifier.size(12.dp), painter = painterResource(icon), contentDescription = null)
+    }
+}
+
+/** The loader's brand color; unlisted loaders share a gray */
+private fun loaderColor(loader: ModLoader?): Color = when (loader) {
+    ModLoader.FABRIC, ModLoader.BABRIC -> Color(0xFFC9A57B)
+    ModLoader.LEGACY_FABRIC -> Color(0xFF6B7FD7)
+    ModLoader.FORGE -> Color(0xFF5B6FA8)
+    ModLoader.NEOFORGE -> Color(0xFFF08A3C)
+    ModLoader.QUILT -> Color(0xFFB06CF0)
+    ModLoader.OPTIFINE -> Color(0xFFD94A4A)
+    ModLoader.LITE_LOADER -> Color(0xFF4FA8E0)
+    else -> Color(0xFF8A8A8A)
+}
+
+/** Same color on every card for one loader, with the loader's icon when there is one */
+@Composable
+fun LoaderPill(name: String) {
+    val loader = ModLoader.entries.firstOrNull { it.displayName == name }
+    val icon = getLoaderIconRes(loader, 0)
+    TintPill(
+        text = name,
+        color = loaderColor(loader),
+        leading = if (icon == 0) null else {
+            {
+                //these are colored pictures, Icon() would tint them flat
+                Image(modifier = Modifier.size(12.dp), painter = painterResource(icon), contentDescription = null)
+            }
+        }
+    )
+}
+
+/** Same color on every card for one category */
+@Composable
+fun CategoryPill(name: String) {
+    //golden angle spreads similar hash values far apart on the color wheel
+    val hue = (name.hashCode().mod(1000) * 137.508f) % 360f
+    TintPill(name, Color.hsv(hue, 0.7f, 0.85f))
 }
 
 /** Author, download and star pills of a project */

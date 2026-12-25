@@ -380,7 +380,6 @@ class GameLauncher(
             return runtime
         }
 
-        val pickedRuntime = RuntimesManager.forceReload(runtime)
         if (GameSettings.autoPickJavaRuntime.getValue()) {
             val loaderInfo = version.getVersionInfo()?.primaryLoader
             //开启了自动选择，根据游戏需求的版本做选择
@@ -388,14 +387,14 @@ class GameLauncher(
                 ModLoader.BABRIC -> 17 //Babric 推荐使用 17
                 else -> gameManifest.javaVersion?.majorVersion ?: 8
             }
-            if (pickedRuntime.javaVersion == 0 || pickedRuntime.javaVersion < targetJavaVersion) {
-                val runtime0 = RuntimesManager.getNearestJreName(targetJavaVersion)
-                if (runtime0 != null) {
-                    return runtime0
-                } else {
-                    activity.runOnUiThread {
-                        Toast.makeText(activity, activity.getString(R.string.game_auto_pick_runtime_failed), Toast.LENGTH_SHORT).show()
-                    }
+            //follow the version both ways: the exact major first, so a newer default is not kept for an old game
+            val runtime0 = RuntimesManager.getCompatibleJreName(targetJavaVersion)
+                ?: RuntimesManager.getNearestJreName(targetJavaVersion)
+            if (runtime0 != null) {
+                return runtime0
+            } else {
+                activity.runOnUiThread {
+                    Toast.makeText(activity, activity.getString(R.string.game_auto_pick_runtime_failed), Toast.LENGTH_SHORT).show()
                 }
             }
         }

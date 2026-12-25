@@ -18,10 +18,10 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.favorites
 
+import com.movtery.zalithlauncher.ui.components.LoaderPill
+import com.movtery.zalithlauncher.ui.components.CategoryPill
 import com.movtery.zalithlauncher.ui.components.rememberModHue
 import com.movtery.zalithlauncher.ui.components.ProjectStats
-import com.movtery.zalithlauncher.ui.components.PillKind
-import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
 import androidx.compose.animation.core.Animatable
@@ -201,10 +201,10 @@ fun FavoriteProjectLayout(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 modloaders?.forEach { modloader ->
-                                    MetaPill(modloader.getDisplayName(), modHue, PillKind.LOADER)
+                                    LoaderPill(modloader.getDisplayName())
                                 }
                                 categories?.forEach { category ->
-                                    MetaPill(stringResource(category.getDisplayName()), modHue, PillKind.TAG)
+                                    CategoryPill(stringResource(category.getDisplayName()))
                                 }
                             }
 

@@ -18,6 +18,10 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.components.rememberModHue
+import com.movtery.zalithlauncher.ui.components.ProjectStats
+import com.movtery.zalithlauncher.ui.components.PillKind
+import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.screens.content.versions.elements.UpdateFoundPopup
 import com.movtery.zalithlauncher.ui.components.RevealHeaderColumn
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
@@ -125,7 +129,6 @@ import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
 import com.movtery.zalithlauncher.ui.components.EdgeDirection
 import com.movtery.zalithlauncher.ui.components.IconTextButton
-import com.movtery.zalithlauncher.ui.components.LittleTextLabel
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.PullToRefreshLayout
 import com.movtery.zalithlauncher.ui.components.ScalingLabel
@@ -1256,6 +1259,7 @@ private fun ModItemLayout(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     val localMod = mod.localMod
+                    val modHue = rememberModHue(projectInfo?.iconUrl ?: localMod.icon, localMod.name)
                     when {
                         isUnknown -> {
                             //非模组，只展示文件名称
@@ -1268,10 +1272,7 @@ private fun ModItemLayout(
                             )
 
                             if (localMod.loader != ModLoader.UNKNOWN) {
-                                LittleTextLabel(
-                                    text = localMod.loader.displayName,
-                                    shape = MaterialTheme.shapes.small
-                                )
+                                MetaPill(localMod.loader.displayName, modHue, PillKind.LOADER)
                             }
                         }
                         else -> {
@@ -1328,19 +1329,15 @@ private fun ModItemLayout(
                                     val remoteLoaders = mod.remoteFile?.loaders
                                     if (!remoteLoaders.isNullOrEmpty()) {
                                         remoteLoaders.forEach { loader ->
-                                            LittleTextLabel(
-                                                text = loader.getDisplayName(),
-                                                shape = MaterialTheme.shapes.small
-                                            )
+                                            MetaPill(loader.getDisplayName(), modHue, PillKind.LOADER)
                                         }
                                     } else if (localMod.loader != ModLoader.UNKNOWN) {
-                                        LittleTextLabel(
-                                            text = localMod.loader.displayName,
-                                            shape = MaterialTheme.shapes.small
-                                        )
+                                        MetaPill(localMod.loader.displayName, modHue, PillKind.LOADER)
                                     }
                                 }
                             }
+
+                            ProjectStats(modHue, localMod.authors, downloads = null, follows = null)
 
                             MarqueeText(
                                 modifier = Modifier.alpha(0.7f),

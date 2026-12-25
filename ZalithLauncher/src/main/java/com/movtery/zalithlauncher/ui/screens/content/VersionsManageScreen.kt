@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.layout.widthIn
 import com.movtery.zalithlauncher.ui.components.easedColorStops
 import com.movtery.zalithlauncher.ui.components.SkeletonKind
@@ -289,6 +290,9 @@ fun VersionsManageScreen(
                         viewModel.gamePathOperation = GamePathOperation.AddNewPath(path)
                     }
                 },
+                onOpenGameFolder = { path ->
+                    eventViewModel.sendEvent(EventViewModel.Event.OpenFileManager(rootPath = path))
+                },
                 onCleanupGameFiles = {
                     if (viewModel.cleanupOperation == CleanupOperation.None) {
                         viewModel.cleanupOperation = CleanupOperation.Tip
@@ -358,6 +362,7 @@ private fun LeftMenu(
     isVisible: Boolean,
     isRefreshing: Boolean,
     swapToFileSelector: (path: String) -> Unit,
+    onOpenGameFolder: (path: String) -> Unit,
     onCleanupGameFiles: () -> Unit,
     changePathOperation: (GamePathOperation) -> Unit,
     modifier: Modifier = Modifier
@@ -414,35 +419,44 @@ private fun LeftMenu(
             }
         }
 
-        ScalingActionButton(
-            modifier = Modifier
-                .padding(start = 12.dp)
-                .padding(top = 8.dp)
-                .fillMaxWidth(),
-            onClick = {
-                (context as? MainActivity)?.let { activity ->
-                    checkStoragePermissions(
-                        activity = activity,
-                        message = activity.getString(R.string.versions_manage_game_path_storage_permissions),
-                        messageSdk30 = activity.getString(R.string.versions_manage_game_path_storage_permissions_sdk30),
-                        hasPermission = {
-                            swapToFileSelector(Environment.getExternalStorageDirectory().absolutePath)
-                        }
-                    )
-                }
-            },
-            enabled = canHandlePermission
+        Column(
+            modifier = Modifier.padding(start = 12.dp, top = 8.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            MarqueeText(text = stringResource(R.string.versions_manage_game_path_add_new))
-        }
+            ScalingActionButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = { onOpenGameFolder(currentPath) }
+            ) {
+                MarqueeText(text = stringResource(R.string.versions_manage_open_game_folder))
+            }
 
-        ScalingActionButton(
-            modifier = Modifier
-                .padding(start = 12.dp, top = 8.dp, bottom = 12.dp)
-                .fillMaxWidth(),
-            onClick = onCleanupGameFiles
-        ) {
-            MarqueeText(text = stringResource(R.string.versions_manage_cleanup))
+            ScalingActionButton(
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.filledTonalButtonColors(),
+                onClick = {
+                    (context as? MainActivity)?.let { activity ->
+                        checkStoragePermissions(
+                            activity = activity,
+                            message = activity.getString(R.string.versions_manage_game_path_storage_permissions),
+                            messageSdk30 = activity.getString(R.string.versions_manage_game_path_storage_permissions_sdk30),
+                            hasPermission = {
+                                swapToFileSelector(Environment.getExternalStorageDirectory().absolutePath)
+                            }
+                        )
+                    }
+                },
+                enabled = canHandlePermission
+            ) {
+                MarqueeText(text = stringResource(R.string.versions_manage_game_path_add_new))
+            }
+
+            ScalingActionButton(
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.filledTonalButtonColors(),
+                onClick = onCleanupGameFiles
+            ) {
+                MarqueeText(text = stringResource(R.string.versions_manage_cleanup))
+            }
         }
     }
 }

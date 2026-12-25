@@ -75,8 +75,6 @@
     <string name="sort_by_file_name">เรียงตามชื่อไฟล์</string>
     <string name="sort_by_last_modified">เรียงตามวันที่แก้ไขครั้งล่าสุด</string>
     <string name="sort_by_last_played">เรียงตามการเล่นครั้ง/รอบที่แล้ว</string>
-    <string name="launcher_version_debug_warning">ขณะนี้คุณกำลังใช้รุ่น %s แบบทดลองที่กำลังพัฒนาอยู่ เหมาะสำหรับการทดสอบฟีเจอร์และการทดลองใช้ก่อนออกจริง คุณไม่ควรใช้ระยะยาว หากพบเจอปัญหา กรุณารายงานปัญหาที่ GitHub และจะแก้ไขให้เร็วที่สุด</string>
-    <string name="launcher_version_debug_warning_cant_close">คำเตือนนี้ไม่สามารถไม่สนใจได้</string>
     <string name="theme_color_dynamic">ไดนามิค (ต้องใช้แอนดรอยด์ 12 ขึ้นไป)</string>
     <string name="theme_color_picker_title">เลือกสีจากหน้าจอ</string>
     <string name="theme_color_picker_edit_hex">แก้ไข Hex</string>
@@ -435,7 +433,6 @@
     <string name="guide_joystick_events_lock_text4">แตะปุ่มเพื่อแก้ไขอีเวนต์ทริกเกอร์</string>
     <string name="guide_joystick_events_events_text1">อีเวนต์ที่ทริกเกอร์ได้จะเหมือนกับปุ่มปกติ ยืดหยุ่นสูงมาก</string>
     <string name="guide_joystick_events_events_text2">หากต้องการเพียงควบคุมเกม แค่แก้ไขการผูกปุ่มจริงในส่วน “ปุ่ม” ก็พอ</string>
-    <string name="about_acknowledgements_modrinth_text">%s พอร์ตพรีเซ็ตภาพเคลื่อนไหวโมเดลผู้เล่นจาก Modrinth</string>
     <string name="crash_cause_title">สาเหตุที่เป็นไปได้</string>
     <string name="crash_cause_unknown">ไม่พบสาเหตุที่รู้จัก ให้ดูบรรทัดสีแดงในบันทึกด้านล่าง</string>
     <string name="crash_cause_out_of_memory">หน่วยความจำไม่พอ เพิ่ม RAM อีกเล็กน้อย หรือลบมอดและรีซอร์สแพ็กที่หนัก</string>

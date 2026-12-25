@@ -71,8 +71,6 @@
     <string name="date_format">yyyy \'年\' MM \'月\' dd \'日\' HH:mm:ss</string>
     <string name="duration_format">%s 天 %s 小時 %s 分鐘</string>
     <!--  啟動器版本  -->
-    <string name="launcher_version_debug_warning">您正在使用 %s 的測試版本！此版本可能不穩定，主要用於功能測試與搶先體驗，不建議長期使用！如果您在測試過程中發現任何問題，請透過 GitHub 回報給我們，我們會儘快處理。</string>
-    <string name="launcher_version_debug_warning_cant_close">此警告無法關閉</string>
     <!--  主題  -->
     <string name="theme_color_dynamic">動態 (Android 12+)</string>
     <string name="theme_color_picker_title">顏色選擇器</string>
@@ -1073,34 +1071,13 @@
     <string name="settings_launcher_swap_anim_enabled_title">啟用頁面切換動畫</string>
     <string name="settings_launcher_swap_anim_enabled_summary">切換頁面時，是否播放過渡動畫</string>
     <!--  關於  -->
-    <string name="about_launcher_title">關於啟動器</string>
     <string name="about_launcher_version">啟動器版本：%s</string>
-    <string name="about_launcher_author_movtery_title">墨北Mov</string>
-    <string name="about_launcher_author_movtery_text">%s 的作者</string>
-    <string name="about_launcher_project_link">專案連結</string>
     <string name="about_sponsor">贊助支持</string>
-    <string name="about_sponsors_title">啟動器贊助者</string>
     <string name="about_sponsors_summary">感謝所有支持 %s 的贊助者們</string>
     <string name="sponsors_dialog_title">當月贊助者</string>
     <string name="sponsors_empty">暫無資料</string>
     <string name="sponsors_last_month_title">上個月的贊助者</string>
     <string name="sponsors_last_month_summary">以下為上個月贊助支持 %s 的贊助者，感謝大家的支持！</string>
-    <string name="about_acknowledgements_title">鳴謝</string>
-    <string name="about_acknowledgements_pojav_text">%s 使用了 PojavLauncher 的啟動後端</string>
-    <string name="about_acknowledgements_modrinth_text">%s 移植了 Modrinth 的玩家模型動畫預設</string>
-    <string name="about_acknowledgements_pcl_text">%s 參考了 PCL2 的部分程式碼實作</string>
-    <string name="about_acknowledgements_fcl_text">%s 引用了 FCL 的部分程式碼，並參考其部分實作</string>
-    <string name="about_acknowledgements_hmcl_text">%s 引用了 HMCL 的部分程式碼，並參考其部分實作</string>
-    <string name="about_acknowledgements_mcmod">MC 百科（mcmod.cn）</string>
-    <string name="about_acknowledgements_mcmod_text">%s 使用了來自 MC 百科 的模組與模組包翻譯</string>
-    <string name="about_acknowledgements_bangbang93_text">%s 使用了 BMCL API 鏡像來源</string>
-    <string name="about_acknowledgements_mcim_text">%s 使用了 MCIM 鏡像來源</string>
-    <string name="about_acknowledgements_github_community">GitHub 社群</string>
-    <string name="about_acknowledgements_github_community_text">GitHub 社群的所有議題提出者和貢獻者</string>
-    <string name="about_acknowledgements_weblate_community">Weblate 社群</string>
-    <string name="about_acknowledgements_weblate_community_text">所有參與社群語言在地化的翻譯者</string>
-    <string name="about_plugin_title">已載入的外掛程式</string>
-    <string name="about_library_title">額外引入的相依性項目</string>
     <string name="upgrade_title">檢查更新</string>
     <string name="upgrade_new">發現新版本</string>
     <string name="upgrade_more">查看</string>

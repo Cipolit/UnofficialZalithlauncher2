@@ -18,6 +18,10 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.favorites
 
+import com.movtery.zalithlauncher.ui.components.rememberModHue
+import com.movtery.zalithlauncher.ui.components.ProjectStats
+import com.movtery.zalithlauncher.ui.components.PillKind
+import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
 import androidx.compose.animation.core.Animatable
@@ -98,6 +102,7 @@ fun FavoriteProjectLayout(
     val authors = (remote?.platformAuthors() ?: project.authors)
     val iconUrl = remote?.platformIconUrl() ?: project.iconUrl
     val downloads = remote?.platformDownloadCount()
+    val modHue = rememberModHue(remote?.platformIconUrl() ?: project.iconUrl, project.title)
     val modloaders = remote?.platformModLoaders()
     val categories: List<PlatformFilterCode>? = remote?.platformCategories(classes)
     val followsCount = remote?.platformFollows()
@@ -165,67 +170,13 @@ fun FavoriteProjectLayout(
                                         .weight(1f)
                                 )
                             } else {
-                                Row(
-                                    modifier = Modifier
-                                        .alpha(0.7f)
-                                        .weight(1f),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    // 作者
-                                    authors?.let {
-                                        Row(
-                                            modifier = Modifier.weight(1f, fill = false),
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Icon(
-                                                modifier = Modifier.size(14.dp),
-                                                painter = painterResource(R.drawable.ic_person_filled),
-                                                contentDescription = null
-                                            )
-                                            MarqueeText(
-                                                text = it.joinToString(", "),
-                                                style = MaterialTheme.typography.labelSmall,
-                                            )
-                                        }
-                                    }
-
-                                    // 下载量
-                                    downloads?.let {
-                                        Row(
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Icon(
-                                                modifier = Modifier.size(14.dp),
-                                                painter = painterResource(R.drawable.ic_download_2_filled),
-                                                contentDescription = null
-                                            )
-                                            Text(
-                                                text = formatNumberByLocale(context, it),
-                                                style = MaterialTheme.typography.labelSmall
-                                            )
-                                        }
-                                    }
-
-                                    // 收藏数量（Modrinth）
-                                    followsCount?.let {
-                                        Row(
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Icon(
-                                                modifier = Modifier.size(14.dp),
-                                                painter = painterResource(R.drawable.ic_star_filled),
-                                                contentDescription = null
-                                            )
-                                            Text(
-                                                text = formatNumberByLocale(context, it),
-                                                style = MaterialTheme.typography.labelMedium
-                                            )
-                                        }
-                                    }
-                                }
+                                ProjectStats(
+                                    hue = modHue,
+                                    authors = authors,
+                                    downloads = downloads,
+                                    follows = followsCount,
+                                    modifier = Modifier.weight(1f)
+                                )
                             }
                         }
 
@@ -246,21 +197,14 @@ fun FavoriteProjectLayout(
                             Row(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .marquee()
-                                    .alpha(0.7f),
+                                    .marquee(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 modloaders?.forEach { modloader ->
-                                    Text(
-                                        text = modloader.getDisplayName(),
-                                        style = MaterialTheme.typography.labelSmall
-                                    )
+                                    MetaPill(modloader.getDisplayName(), modHue, PillKind.LOADER)
                                 }
                                 categories?.forEach { category ->
-                                    Text(
-                                        text = stringResource(category.getDisplayName()),
-                                        style = MaterialTheme.typography.labelSmall
-                                    )
+                                    MetaPill(stringResource(category.getDisplayName()), modHue, PillKind.TAG)
                                 }
                             }
 

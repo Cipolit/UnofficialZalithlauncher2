@@ -123,9 +123,7 @@
     <!-- Option in the sort menu of manager screens -->
     <string name="sort_by_last_played">Sort by Last Played</string>
     <!-- Warning card shown on the home screen in test builds; %s is the launcher name -->
-    <string name="launcher_version_debug_warning">You are using a test version of %s! This version may be unstable and is primarily intended for feature testing and early access. It is not recommended for long-term use! If you encounter any issues during testing, please report them to us via GitHub and we will address them as soon as possible.</string>
     <!-- Caption on the test build warning card explaining it cannot be dismissed -->
-    <string name="launcher_version_debug_warning_cant_close">This warning cannot be dismissed</string>
     <!-- Option of the theme color setting in launcher settings -->
     <string name="theme_color_dynamic">Dynamic (Android 12+)</string>
     <string name="theme_color_red">Red</string>
@@ -2684,19 +2682,14 @@
     <!-- Button in the unsaved-changes dialog to exit anyway; also a menu item to exit the editor directly -->
     <string name="control_editor_exit_confirm">Exit Directly</string>
     <!-- Section title on the About page describing the launcher itself -->
-    <string name="about_launcher_title">About Launcher</string>
     <!-- Line under the launcher name on the About page; %s is the version number -->
     <string name="about_launcher_version">Launcher Version: %s</string>
     <!-- Name of the launcher author shown as an item title on the About page -->
-    <string name="about_launcher_author_movtery_title">MovTery</string>
     <!-- Description under the author name on the About page; %s is the launcher name -->
-    <string name="about_launcher_author_movtery_text">Author of %s</string>
     <!-- Button on the About page opening the project website -->
-    <string name="about_launcher_project_link">Project Link</string>
     <!-- Button on the About page opening the sponsorship page; also the title of the sponsorship dialog -->
     <string name="about_sponsor">Sponsorship Support</string>
     <!-- Item title on the About page opening the monthly sponsors dialog -->
-    <string name="about_sponsors_title">Launcher Sponsors</string>
     <!-- Description of the sponsors item on the About page and the monthly sponsors dialog; %s is the hardcoded launcher name -->
     <string name="about_sponsors_summary">Thanks to all the sponsors who support %s</string>
     <!-- Title of the monthly sponsors dialog -->
@@ -2708,37 +2701,21 @@
     <!-- Summary of the last month sponsors settlement dialog; %s is the hardcoded launcher name -->
     <string name="sponsors_last_month_summary">Here are the sponsors who supported %s last month. Thanks for all your support!</string>
     <!-- Section title of the acknowledgements list on the About page -->
-    <string name="about_acknowledgements_title">Acknowledgements</string>
     <!-- Description of the PojavLauncher item in the acknowledgements; %s is the launcher name -->
-    <string name="about_acknowledgements_pojav_text">%s uses the launch backend from PojavLauncher</string>
     <!-- Description of the Modrinth item in the acknowledgements; %s is the launcher name -->
-    <string name="about_acknowledgements_modrinth_text">%s ports the player model animation presets from Modrinth</string>
     <!-- Description of the Plain Craft Launcher 2 item in the acknowledgements; %s is the launcher name -->
-    <string name="about_acknowledgements_pcl_text">%s references parts of the implementation from PCL2</string>
     <!-- Description of the Fold Craft Launcher item in the acknowledgements; %s is the launcher name -->
-    <string name="about_acknowledgements_fcl_text">%s incorporates code from FCL and references parts of its implementation</string>
     <!-- Description of the Hello Minecraft! Launcher item in the acknowledgements; %s is the launcher name -->
-    <string name="about_acknowledgements_hmcl_text">%s incorporates code from HMCL and references parts of its implementation</string>
     <!-- Title of the MCMod website item in the acknowledgements list -->
-    <string name="about_acknowledgements_mcmod">MCMod (mcmod.cn)</string>
     <!-- Description of the MCMod item in the acknowledgements; %s is the launcher name -->
-    <string name="about_acknowledgements_mcmod_text">%s uses Simplified Chinese translations of mods and modpacks from MCMod</string>
     <!-- Description of the bangbang93 item (BMCLAPI provider) in the acknowledgements; %s is the launcher name -->
-    <string name="about_acknowledgements_bangbang93_text">%s uses the BMCL API mirror source</string>
     <!-- Description of the mcmod-info-mirror item in the acknowledgements; %s is the launcher name -->
-    <string name="about_acknowledgements_mcim_text">%s uses the MCIM mirror source</string>
     <!-- Title of the GitHub community item in the acknowledgements list -->
-    <string name="about_acknowledgements_github_community">GitHub Community</string>
     <!-- Description of the GitHub community item in the acknowledgements -->
-    <string name="about_acknowledgements_github_community_text">All issue reporters and contributors from the GitHub community</string>
     <!-- Title of the Weblate community item in the acknowledgements list -->
-    <string name="about_acknowledgements_weblate_community">Weblate Community</string>
     <!-- Description of the Weblate community item, crediting all translators -->
-    <string name="about_acknowledgements_weblate_community_text">All translators who participated in community language localization</string>
     <!-- Section title on the About page listing loaded plugins -->
-    <string name="about_plugin_title">Loaded Plugins</string>
     <!-- Section title on the About page listing third-party libraries -->
-    <string name="about_library_title">Third-Party Libraries</string>
     <!-- Button on the About page that starts checking for launcher updates -->
     <string name="upgrade_title">Check for Updates</string>
     <!-- Heading of the dialog shown when a newer launcher version is available -->
@@ -3272,32 +3249,12 @@
     <!-- Parameter slider in the NoteWeaver reverb effect -->
     <string name="note_weaver_damping">Damping</string>
     <string name="account_cape_gallery">Cape gallery</string>
-    <string name="account_cape_import">Import cape (PNG)</string>
     <string name="account_cape_import_invalid">Not a valid cape PNG (64x32 or 22x17, up to 2 MB)</string>
     <string name="download_game_queued">Added to install queue: %1$s</string>
     <string name="download_game_install_running">Installing game (%1$d queued) · tap to open</string>
     <string name="task_minimized">%1$s is running · tap to open</string>
-    <string name="account_change_cape_from_file">From File</string>
     <string name="account_cape_equipped">Cape equipped</string>
     <string name="account_cape_custom">Custom cape</string>
-    <string name="pet_anim_0">Idle 1</string>
-    <string name="pet_anim_1">Idle 2</string>
-    <string name="pet_anim_2">Idle 3</string>
-    <string name="pet_anim_3">Look around</string>
-    <string name="pet_anim_4">Stretch</string>
-    <string name="pet_anim_5">Hop dance</string>
-    <string name="pet_anim_6">Disco</string>
-    <string name="pet_anim_7">Hip twist</string>
-    <string name="pet_anim_8">Robot</string>
-    <string name="pet_anim_9">Floss</string>
-    <string name="pet_anim_10">Wave</string>
-    <string name="pet_anim_11">Clap</string>
-    <string name="pet_anim_12">Cheer</string>
-    <string name="pet_anim_13">Bow</string>
-    <string name="pet_anim_14">Shrug</string>
-    <string name="pet_anim_group_0">Idle</string>
-    <string name="pet_anim_group_1">Dance</string>
-    <string name="pet_anim_group_2">Emote</string>
     <string name="crash_cause_title">Likely cause</string>
     <string name="crash_cause_unknown">No known cause was recognised. Check the red lines in the log below.</string>
     <string name="crash_log_title">Last %d log lines</string>
@@ -3338,16 +3295,8 @@
     <string name="in_game_content_title">Download Content</string>
     <string name="in_game_content_title_download">Download - %1$s</string>
     <string name="in_game_content_title_installed">Installed - %1$s</string>
-    <string name="in_game_content_mod">Mod</string>
-    <string name="in_game_content_resource_pack">Resource Pack</string>
-    <string name="in_game_content_saves">Saves</string>
-    <string name="in_game_content_shader">Shader Pack</string>
-    <string name="in_game_content_search">Search</string>
     <string name="in_game_content_installed_mods">Installed mods</string>
-    <string name="in_game_content_downloading">Downloading %1$s…</string>
-    <string name="in_game_content_done">Installed %1$s</string>
     <string name="in_game_content_failed">Download or search failed</string>
-    <string name="in_game_content_no_version">No compatible version found</string>
     <string name="in_game_content_restart_needed">Restart the game to apply</string>
     <string name="in_game_content_pack_note">Active resource packs follow the game\'s pack screen (options.txt). Pick them there, then press Done.</string>
     <string name="in_game_content_restart_note">Mods cannot be loaded or unloaded while the game runs: new mods and on/off changes apply after a restart.</string>
@@ -3363,12 +3312,6 @@
     <string name="in_game_content_reload">Reload resource packs</string>
     <string name="in_game_content_reloaded">Reloading resource packs…</string>
     <string name="launcher_brand_title">Unofficial ZalithLauncher2</string>
-    <string name="home_notepad_title">Notepad</string>
-    <string name="home_notepad_hint">Write a note…</string>
-    <string name="home_playtime_title">Playtime</string>
-    <string name="home_playtime_value">%1$dh %2$dm</string>
-    <string name="home_playtime_sessions">%1$d sessions</string>
-    <string name="home_changelog_title">Changelog</string>
     <string name="stats_game_stats">Game Statistics</string>
     <string name="stats_play_time_graph">Play Time (Last 7 Days)</string>
     <string name="stats_last_log">Latest Game Log</string>
@@ -3427,4 +3370,5 @@
     <string name="festivals_ramadan">Happy Ramadan!</string>
     <string name="festivals_winter">Winter is here!</string>
     <string name="festivals_summer">Happy Summer!</string>
+    <string name="versions_manage_open_game_folder">Open game folder</string>
 </resources>

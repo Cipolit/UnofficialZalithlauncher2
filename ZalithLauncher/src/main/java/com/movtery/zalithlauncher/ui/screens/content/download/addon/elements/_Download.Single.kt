@@ -18,6 +18,10 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import com.movtery.zalithlauncher.ui.components.rememberModHue
+import com.movtery.zalithlauncher.ui.components.ProjectStats
+import com.movtery.zalithlauncher.ui.components.PillKind
+import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
 import com.movtery.zalithlauncher.ui.components.LenisFling
 import androidx.annotation.StringRes
@@ -677,6 +681,7 @@ private fun AddonVersionDependencyItem(
     val summary = remember { project.platformSummary() }
     val iconUrl = remember { project.platformIconUrl() }
     val authors = remember { project.platformAuthors() }
+    val modHue = rememberModHue(project.platformIconUrl(), project.platformTitle())
     val downloads = remember { project.platformDownloadCount() }
     val followsCount = remember { project.platformFollows() }
     val modLoaders = remember { project.platformModLoaders() }
@@ -729,65 +734,13 @@ private fun AddonVersionDependencyItem(
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .alpha(0.7f)
-                            .fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        // 作者
-                        authors?.let {
-                            Row(
-                                modifier = Modifier.weight(1f, fill = false),
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    modifier = Modifier.size(14.dp),
-                                    painter = painterResource(R.drawable.ic_person_filled),
-                                    contentDescription = null
-                                )
-                                MarqueeText(
-                                    text = it.joinToString(", "),
-                                    style = MaterialTheme.typography.labelSmall,
-                                )
-                            }
-                        }
-
-                        // 下载量
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                modifier = Modifier.size(14.dp),
-                                painter = painterResource(R.drawable.ic_download_2_filled),
-                                contentDescription = null
-                            )
-                            Text(
-                                text = formatNumberByLocale(context, downloads),
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        }
-
-                        // 收藏数量（Modrinth）
-                        followsCount?.let {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    modifier = Modifier.size(14.dp),
-                                    painter = painterResource(R.drawable.ic_star_filled),
-                                    contentDescription = null
-                                )
-                                Text(
-                                    text = formatNumberByLocale(context, it),
-                                    style = MaterialTheme.typography.labelMedium
-                                )
-                            }
-                        }
-                    }
+                    ProjectStats(
+                        hue = modHue,
+                        authors = authors,
+                        downloads = downloads,
+                        follows = followsCount,
+                        modifier = Modifier.fillMaxWidth()
+                    )
 
                     //描述
                     if (!LocalHideResultDescription.current) {
@@ -810,7 +763,8 @@ private fun AddonVersionDependencyItem(
                 ) {
                     AddonDependencyTags(
                         modifier = Modifier.weight(1f),
-                        modLoaders = modLoaders
+                        modLoaders = modLoaders,
+                        modHue = rememberModHue(iconUrl, title)
                     )
 
                     ClassesIdentifier(classes)
@@ -827,19 +781,16 @@ private fun AddonVersionDependencyItem(
 @Composable
 private fun AddonDependencyTags(
     modifier: Modifier = Modifier,
-    modLoaders: List<PlatformDisplayLabel>?
+    modLoaders: List<PlatformDisplayLabel>?,
+    modHue: Float
 ) {
     Row(
         modifier = modifier
-            .alpha(0.7f)
             .marquee(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         modLoaders?.forEach { modLoader ->
-            Text(
-                text = modLoader.getDisplayName(),
-                style = MaterialTheme.typography.labelSmall
-            )
+            MetaPill(modLoader.getDisplayName(), modHue, PillKind.LOADER)
         }
     }
 }

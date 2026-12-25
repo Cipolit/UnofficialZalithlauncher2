@@ -67,8 +67,6 @@
     <string name="sort_by_file_name">Pagbukud-bukurin ayon sa pangalan ng file</string>
     <string name="sort_by_last_modified">Pagbukud-bukurin ayon sa huling binago</string>
     <string name="sort_by_last_played">Pagbukud-bukurin ayon sa huling nilaro</string>
-    <string name="launcher_version_debug_warning">Gumagamit ka ng pansubok na bersyon ng %s! Maaaring hindi matatag ang bersyon na ito at pangunahing inilaan para sa pagsubok ng tampok at maagang pag-access. Hindi ito inirerekomenda para sa pangmatagalang paggamit! Kung maka-engkwentro ka ng anumang mga isyu sa panahon ng pagsubok, mangyaring iulat ang mga ito sa amin sa pamamagitan ng GitHub at tutugunan namin ang mga ito sa lalong madaling panahon.</string>
-    <string name="launcher_version_debug_warning_cant_close">Hindi maaaring balewalain ang babalang ito</string>
     <string name="theme_color_dynamic">Dynamic (Android 12+)</string>
     <string name="theme_color_picker_title">Tagapili ng Kulay</string>
     <string name="theme_color_picker_edit_hex">Baguhin ang Hex</string>
@@ -309,7 +307,6 @@
     <string name="guide_joystick_events_lock_text4">I-tap ang button para i-edit ang mga trigger event nito</string>
     <string name="guide_joystick_events_events_text1">Ang mga event na maaaring i-trigger ay pareho lang ng sa mga ordinaryong button, napakalaya nito</string>
     <string name="guide_joystick_events_events_text2">Kung gusto mo lang kontrolin ang laro, i-edit lang ang mga aktwal na key binding sa section na “Key”</string>
-    <string name="about_acknowledgements_modrinth_text">%s nag-port ng mga preset ng animation ng player model mula sa Modrinth</string>
     <string name="crash_cause_title">Posibleng sanhi</string>
     <string name="crash_cause_unknown">Walang nakilalang sanhi. Tingnan ang mga pulang linya sa log sa ibaba.</string>
     <string name="crash_cause_out_of_memory">Kulang ang memory. Dagdagan nang kaunti ang RAM o alisin ang mabibigat na mod at resource pack.</string>

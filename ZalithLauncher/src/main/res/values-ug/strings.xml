@@ -75,8 +75,6 @@
     <string name="sort_by_file_name">ھۆججەت نامى بويىچە رەتكە تىزىش</string>
     <string name="sort_by_last_modified">ئۆزگەرتىش ۋاقتى بويىچە رەتكە تىزىلدى</string>
     <string name="sort_by_last_played">ئالدىنقى قېتىملىق ساياھەت ۋاقتى بويىچە رەتكە تىزىلدى</string>
-    <string name="launcher_version_debug_warning">سىز سىناق نۇسخىسىدىكى%s نى ئىشلىتىۋاتىسىز ! بۇ نۇسخا مۇقىم بولماسلىقى مۇمكىن، ئاساسلىقى ئىقتىدار سىنىقى، يېڭىلىقنى سىناش ئۈچۈن ئىشلىتىلىدۇ، بۇ نۇسخىنى ئۇزاق مۇددەت ئىشلىتىش تەۋسىيە قىلىنمايدۇ! ئەگەر سىز سىناق جەريانىدا ھەرقانداق مەسىلىنى بايقىسىڭىز، ئەگەر Github بىزگە ئىنكاس قىلىڭ، بىز تېزدىن بىر تەرەپ قىلىمىز.</string>
-    <string name="launcher_version_debug_warning_cant_close">بۇ ئاگاھلاندۇرۇشنى تاقالغىلى بولمايدۇ</string>
     <string name="theme_color_dynamic">ھەرىكەتچان (Android 12+)</string>
     <string name="theme_color_picker_title">رەڭ تاللىغۇچ</string>
 
@@ -143,7 +141,6 @@
     <string name="guide_joystick_events_lock_text4">ھادىسىنى تەھرىرلەش ئۈچۈن توپچىنى بېسىڭ</string>
     <string name="guide_joystick_events_events_text1">قوزغىتىلىدىغان ھادىسىلەر ئادەتتىكى توپچىلار بىلەن ئوخشاش، ئەركىنلىكى يۇقىرى</string>
     <string name="guide_joystick_events_events_text2">پەقەت ئويۇننى كونترول قىلماقچى بولسىڭىز، «كۇنۇپكا» بۆلىكىدىكى ئەمەلىي كۇنۇپكا باغلىنىشىنى تەھرىرلىسىڭىزلا بولىدۇ</string>
-    <string name="about_acknowledgements_modrinth_text">%s Modrinthدىن ئويۇنچى مودېلى ھەرىكەت ئۈلگىلىرىنى كۆچۈرۈپ ئىشلەتكەن</string>
     <string name="splash_arch_mismatch_title">خاتا نەشرىنى قاچىلىغاندەك قىلىسىز!</string>
     <string name="splash_arch_mismatch_package_arch">قاچىلانغان قوزغاتقۇچنىڭ بىنا قىلىش ئارخىتېكتورىسى: %s</string>
     <string name="splash_arch_mismatch_device_arch">ئۈسكۈنىڭىزنىڭ ئارخىتېكتورىسى: %s</string>

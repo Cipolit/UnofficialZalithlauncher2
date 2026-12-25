@@ -104,17 +104,12 @@ fn walking(t: f32) -> AnimFrame {
     }
 }
 
-/// 程序化随机动作数量：待机 2（另有模型自带 3 个，共 5）、舞蹈 5、表情 5
-pub(crate) const PROC_COUNT: usize = 12;
+/// 程序化待机动作数量（另有模型自带 3 个，共 5）
+pub(crate) const PROC_COUNT: usize = 2;
 
 /// 程序化动作时长（秒）
 pub(crate) fn proc_duration(kind: usize) -> f32 {
-    match kind {
-        0 => 4.,
-        1 => 3.5,
-        2..=6 => 4.,
-        _ => 3.,
-    }
+    if kind == 0 { 4. } else { 3.5 }
 }
 
 fn lerp3(a: Vec3, b: Vec3, k: f32) -> Vec3 {
@@ -140,7 +135,7 @@ impl AnimFrame {
 /// 欧拉为原始 GLTF 基：手臂前举为负 x，左臂外展为负 z、右臂外展为正 z，
 /// 躯干前倾为正 x（见 walking）。
 pub(crate) fn evaluate_procedural(kind: usize, t: f32) -> AnimFrame {
-    use std::f32::consts::{PI, TAU};
+    use std::f32::consts::TAU;
     let d = proc_duration(kind);
     let edge = (t / 0.4).min((d - t) / 0.4).clamp(0., 1.);
     let env = edge * edge * (3. - 2. * edge);
@@ -154,90 +149,10 @@ pub(crate) fn evaluate_procedural(kind: usize, t: f32) -> AnimFrame {
             f.body_rot.y = w(0.5) * 0.15;
         }
         // 伸懒腰：双臂举过头顶，身体后仰
-        1 => {
+        _ => {
             f.arms = [Vec3::new(-2.9, 0., -0.25), Vec3::new(-2.9, 0., 0.25)];
             f.body_rot.x = -0.1 + w(1.) * 0.03;
             f.head_rot.x = -0.25;
-        }
-        // 蹦跳舞：双臂交替上举、整体弹跳
-        2 => {
-            let s = w(1.5);
-            f.body_pos.y = (t * TAU * 1.5).sin().abs() * 2.5;
-            f.arms = [Vec3::new(-1.9 - s * 0.9, 0., -0.3), Vec3::new(-1.9 + s * 0.9, 0., 0.3)];
-            f.legs = [Vec3::new(-0.35 * s, 0., 0.), Vec3::new(0.35 * s, 0., 0.)];
-            f.head_rot.z = s * 0.15;
-        }
-        // 迪斯科指天：左右交替
-        3 => {
-            let s = w(1.);
-            let r = s.max(0.);
-            let l = (-s).max(0.);
-            f.arms = [Vec3::new(-0.3 - l * 2.4, 0., -0.15 - l * 0.5), Vec3::new(-0.3 - r * 2.4, 0., 0.15 + r * 0.5)];
-            f.body_rot.z = s * 0.15;
-            f.body_rot.y = s * 0.2;
-            f.legs = [Vec3::new(0., 0., -0.12 + s * 0.12), Vec3::new(0., 0., 0.12 + s * 0.12)];
-        }
-        // 扭腰：双臂平举随身体摆动
-        4 => {
-            let s = w(1.25);
-            f.body_rot.y = s * 0.6;
-            f.head_rot.y = -s * 0.5;
-            f.arms = [Vec3::new(-0.2, 0., -1.2 - s * 0.3), Vec3::new(-0.2, 0., 1.2 - s * 0.3)];
-            f.legs = [Vec3::new(0., 0., -0.1), Vec3::new(0., 0., 0.1)];
-            f.body_pos.y = (t * TAU * 2.5).sin().abs() * 1.0;
-        }
-        // 机械舞：0.25 秒一拍的直角动作
-        5 => {
-            let beat = (t * 4.).floor() as i32;
-            let a = if beat % 2 == 0 { 1. } else { 0. };
-            let b = 1. - a;
-            let turn = match beat % 4 { 0 => -0.5, 1 => 0., 2 => 0.5, _ => 0. };
-            f.arms = [Vec3::new(-PI / 2. * a, 0., -PI / 2. * b), Vec3::new(-PI / 2. * b, 0., PI / 2. * a)];
-            f.head_rot.y = turn;
-            f.body_rot.y = turn * 0.4;
-        }
-        // 甩手舞：双臂同向大幅甩动，胯部反向
-        6 => {
-            let s = w(1.5);
-            f.arms = [Vec3::new(-0.3, 0., -0.9 * s - 0.3), Vec3::new(-0.3, 0., -0.9 * s + 0.3)];
-            f.body_rot.z = -s * 0.3;
-            f.legs = [Vec3::new(0., 0., 0.), Vec3::new(0., 0., 0.)];
-            f.body_pos.y = (t * TAU * 3.).sin().abs() * 0.8;
-        }
-        // 挥手
-        7 => {
-            f.arms[1] = Vec3::new(-2.6, 0., 0.5 + w(2.5) * 0.45);
-            f.head_rot.z = 0.1;
-            f.head_rot.y = -0.2;
-        }
-        // 拍手
-        8 => {
-            let k = 0.5 + 0.5 * w(3.);
-            f.arms = [Vec3::new(-1.35, 0., 0.45 * (1. - k)), Vec3::new(-1.35, 0., -0.45 * (1. - k))];
-            f.head_rot.x = 0.1;
-        }
-        // 欢呼跳跃
-        9 => {
-            let hop = (t * TAU * 1.5).sin().abs();
-            f.body_pos.y = hop * 4.;
-            f.arms = [Vec3::new(-2.9, 0., -0.4), Vec3::new(-2.9, 0., 0.4)];
-            f.legs = [Vec3::new(0., 0., -0.2), Vec3::new(0., 0., 0.2)];
-            f.cape_x += hop * 0.3;
-        }
-        // 鞠躬：停一拍再起身
-        10 => {
-            let k = ((t / d) * PI).sin().max(0.).sqrt();
-            f.body_rot.x = 0.9 * k;
-            f.head_rot.x = 0.2 * k;
-            f.arms = [Vec3::new(0.4 * k, 0., -0.1), Vec3::new(0.4 * k, 0., 0.1)];
-            f.cape_x += 0.5 * k;
-        }
-        // 耸肩摇头
-        _ => {
-            let s = w(2.);
-            f.head_rot.y = s * 0.5;
-            f.arms = [Vec3::new(-0.5, 0., -0.6), Vec3::new(-0.5, 0., 0.6)];
-            f.body_pos.y = 0.6 * (0.5 + 0.5 * w(1.));
         }
     }
     rest.lerp(&f, env)

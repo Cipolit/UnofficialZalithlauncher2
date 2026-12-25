@@ -41,8 +41,6 @@
     <string name="generic_file_name">Имя файла: %s</string>
     <string name="generic_file_size">Размер файла: %s</string>
     <!-- Launcher Version -->
-    <string name="launcher_version_debug_warning">Вы используете тестовую версию %s! Эта версия может быть нестабильной и предназначена в первую очередь для тестирования функций и раннего доступа. Не рекомендуется для основного использования! Если вы столкнулись с проблемами во время тестирования, пожалуйста, сообщите о них через GitHub, и мы устраним их как можно скорее.</string>
-    <string name="launcher_version_debug_warning_cant_close">Это предупреждение нельзя закрыть</string>
     <!-- Themes -->
     <string name="theme_color_dynamic">Динамическая (Android 12+)</string>
     <string name="theme_color_picker_title">Выбор цвета</string>
@@ -407,8 +405,6 @@
     <string name="settings_launcher_animate_speed_title">Скорость анимации</string>
     <string name="settings_launcher_animate_speed_summary">Настройте множитель скорости анимации</string>
     <!-- About -->
-    <string name="about_plugin_title">Загруженные плагины</string>
-    <string name="about_library_title">Сторонние библиотеки</string>
     <!-- Url -->
     <string name="url_wiki_minecraft_game_release">https://minecraft.wiki/w/Java_Edition_%s</string>
     <string name="url_wiki_minecraft_game_snapshot">https://minecraft.wiki/w/Java_Edition_%s</string>
@@ -799,21 +795,8 @@
     <string name="control_editor_edit_style_config_widget_radius_right_bottom">Правый нижний угол</string>
     <string name="control_editor_exit_message">Вы уверены, что хотите выйти без сохранения? Все внесённые изменения будут потеряны. Чтобы сохранить, воспользуйтесь меню редактора.</string>
     <string name="control_editor_exit_confirm">Выйти без сохранения</string>
-    <string name="about_launcher_title">О лаунчере</string>
     <string name="about_launcher_version">Версия лаунчера: %s</string>
-    <string name="about_launcher_author_movtery_title">MovTery</string>
-    <string name="about_launcher_author_movtery_text">Автор %s</string>
-    <string name="about_launcher_project_link">Ссылка на проект</string>
     <string name="about_sponsor">Спонсорская поддержка</string>
-    <string name="about_acknowledgements_title">Благодарности</string>
-    <string name="about_acknowledgements_pojav_text">%s использует бэкенд запуска из PojavLauncher</string>
-    <string name="about_acknowledgements_modrinth_text">%s портирует предустановки анимации модели игрока из Modrinth</string>
-    <string name="about_acknowledgements_pcl_text">%s использует отдельные реализации из PCL2</string>
-    <string name="about_acknowledgements_fcl_text">%s включает код из FCL и использует отдельные его реализации</string>
-    <string name="about_acknowledgements_hmcl_text">%s включает код из HMCL и использует отдельные его реализации</string>
-    <string name="about_acknowledgements_mcmod">MCMod (mcmod.cn)</string>
-    <string name="about_acknowledgements_mcmod_text">%s использует упрощённые китайские переводы модов и сборок из MCMod</string>
-    <string name="about_acknowledgements_bangbang93_text">%s использует зеркало BMCL API</string>
     <string name="settings_control_gyroscope_title">Управление гироскопом</string>
     <string name="settings_control_gyroscope_unsupported">Гироскоп устройства недоступен</string>
     <string name="settings_control_gyroscope_summary">Управляйте камерой, поворачивая устройство во время игры</string>
@@ -833,10 +816,6 @@
     <string name="error_import_file">При импорте файла произошла ошибка</string>
     <string name="saves_manage_import_unpacking">Распаковка мира: %s</string>
     <string name="saves_manage_import_failed">При импорте мира произошла ошибка</string>
-    <string name="about_acknowledgements_github_community">Сообщество GitHub</string>
-    <string name="about_acknowledgements_github_community_text">Все, кто сообщал о проблемах и вносил свой вклад в развитие проекта на GitHub.</string>
-    <string name="about_acknowledgements_weblate_community">Сообщество Weblate</string>
-    <string name="about_acknowledgements_weblate_community_text">Все переводчики, принявшие участие в локализации проекта</string>
     <string name="file_invalid_leading_or_trailing_space">Не может начинаться или заканчиваться пробелом!</string>
     <string name="mods_update">Обновить моды</string>
     <string name="mods_update_warning_1">Перед проверкой модов на обновления учтите: обновление большого количества модов может вызвать совместимости и привести к проблемам на ранее стабильной сборке.</string>
@@ -1022,7 +1001,6 @@
     <string name="crash_link_share_failed_link_not_found">Ссылка не найдена. Пожалуйста, попробуйте позже</string>
     <string name="download_game_addon_warning_api">%s не выбран. Без его установки большинство модов не будет работать!</string>
     <string name="settings_launcher_language">Язык</string>
-    <string name="about_acknowledgements_mcim_text">%s использует зеркальный источник MCIM</string>
     <string name="servers_list_add_server_name">Имя сервера</string>
     <string name="servers_list_add_server_default_name">Майнкрафт сервер</string>
     <string name="servers_list_add_server_ip">Адрес сервера</string>

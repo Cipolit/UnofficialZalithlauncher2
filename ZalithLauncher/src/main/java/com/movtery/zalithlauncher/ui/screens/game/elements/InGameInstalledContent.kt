@@ -1,5 +1,9 @@
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.components.rememberModHue
+import com.movtery.zalithlauncher.ui.components.ProjectStats
+import com.movtery.zalithlauncher.ui.components.PillKind
+import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.ui.components.LenisFling
 import androidx.compose.foundation.layout.Arrangement
@@ -82,6 +86,8 @@ private class InstalledItem(
     val file: File,
     /** 是否已启用：资源包以 options.txt 的 resourcePacks 为准，其余以文件名是否带 .disabled 为准 */
     val enabled: Boolean,
+    val loader: String? = null,
+    val authors: List<String> = emptyList(),
 )
 
 private const val DISABLED = DISABLED_MOD_SUFFIX
@@ -157,6 +163,13 @@ fun InstalledContent(
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     Text(item.subtitle, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    if (item.loader != null || item.authors.isNotEmpty()) {
+                                        val modHue = rememberModHue(item.icon, item.title)
+                                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            item.loader?.let { MetaPill(it, modHue, PillKind.LOADER) }
+                                            ProjectStats(modHue, item.authors, downloads = null, follows = null)
+                                        }
+                                    }
                                     item.description?.takeIf { it.isNotBlank() }?.let {
                                         Text(it, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     }
@@ -201,10 +214,10 @@ private suspend fun loadInstalled(version: Version, kind: InstalledKind): List<I
                 title = m.name.ifBlank { m.file.name },
                 subtitle = listOfNotNull(
                     m.version,
-                    m.loader.displayName,
-                    formatFileSize(m.fileSize),
-                    m.authors.takeIf { it.isNotEmpty() }?.joinToString(", ")
+                    formatFileSize(m.fileSize)
                 ).joinToString(" · "),
+                loader = m.loader.displayName,
+                authors = m.authors,
                 description = m.description,
                 file = m.file,
                 enabled = !m.file.name.endsWith(DISABLED)

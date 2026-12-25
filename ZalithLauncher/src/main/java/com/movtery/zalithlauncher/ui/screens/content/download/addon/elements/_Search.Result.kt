@@ -18,6 +18,10 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import com.movtery.zalithlauncher.ui.components.rememberModHue
+import com.movtery.zalithlauncher.ui.components.ProjectStats
+import com.movtery.zalithlauncher.ui.components.PillKind
+import com.movtery.zalithlauncher.ui.components.MetaPill
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
 import com.movtery.zalithlauncher.ui.components.SkeletonList
 import com.movtery.zalithlauncher.ui.components.LenisFling
@@ -462,6 +466,7 @@ fun ResultProjectLayout(
     onClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val modHue = rememberModHue(iconUrl, title)
 
     Surface(
         modifier = modifier.zoomFadeIn(0.95f),
@@ -510,65 +515,13 @@ fun ResultProjectLayout(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .alpha(0.7f)
-                                .fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            // 作者
-                            authors?.let {
-                                Row(
-                                    modifier = Modifier.weight(1f, fill = false),
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        modifier = Modifier.size(14.dp),
-                                        painter = painterResource(R.drawable.ic_person_filled),
-                                        contentDescription = null
-                                    )
-                                    MarqueeText(
-                                        text = it.joinToString(", "),
-                                        style = MaterialTheme.typography.labelSmall,
-                                    )
-                                }
-                            }
-
-                            // 下载量
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    modifier = Modifier.size(14.dp),
-                                    painter = painterResource(R.drawable.ic_download_2_filled),
-                                    contentDescription = null
-                                )
-                                Text(
-                                    text = formatNumberByLocale(context, downloads),
-                                    style = MaterialTheme.typography.labelSmall
-                                )
-                            }
-
-                            // 收藏数量（Modrinth）
-                            followsCount?.let {
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        modifier = Modifier.size(14.dp),
-                                        painter = painterResource(R.drawable.ic_star_filled),
-                                        contentDescription = null
-                                    )
-                                    Text(
-                                        text = formatNumberByLocale(context, it),
-                                        style = MaterialTheme.typography.labelMedium
-                                    )
-                                }
-                            }
-                        }
+                        ProjectStats(
+                            hue = modHue,
+                            authors = authors,
+                            downloads = downloads,
+                            follows = followsCount,
+                            modifier = Modifier.fillMaxWidth()
+                        )
 
                         //描述
                         if (!LocalHideResultDescription.current) {
@@ -589,24 +542,17 @@ fun ResultProjectLayout(
                             Row(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .marquee()
-                                    .alpha(0.7f),
+                                    .marquee(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 modloaders?.let {
                                     it.forEach { modloader ->
-                                        Text(
-                                            text = modloader.getDisplayName(),
-                                            style = MaterialTheme.typography.labelSmall
-                                        )
+                                        MetaPill(modloader.getDisplayName(), modHue, PillKind.LOADER)
                                     }
                                 }
                                 categories?.let {
                                     it.forEach { category ->
-                                        Text(
-                                            text = stringResource(category.getDisplayName()),
-                                            style = MaterialTheme.typography.labelSmall
-                                        )
+                                        MetaPill(stringResource(category.getDisplayName()), modHue, PillKind.TAG)
                                     }
                                 }
                             }

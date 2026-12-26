@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="ZalithLauncher/src/main/ic_launcher-playstore.png" width="96" alt="icon">
+
 # Unofficial Zalith Launcher 2
 
 **Unofficial modified version** · A Minecraft: Java Edition launcher for Android

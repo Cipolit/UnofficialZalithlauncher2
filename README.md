@@ -4,50 +4,44 @@
 
 # Unofficial Zalith Launcher 2
 
-**Unofficial** 修改版，与 ZalithLauncher 官方无关。
+**非官方修改版** · 运行于 Android 的 Minecraft: Java Edition 启动器
 
-![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
-[![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)
+[![Release](https://img.shields.io/github/v/release/Cipolit/UnofficialZalithlauncher2)](https://github.com/Cipolit/UnofficialZalithlauncher2/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Cipolit/UnofficialZalithlauncher2/total)](https://github.com/Cipolit/UnofficialZalithlauncher2/releases)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+
+**[⬇️ 下载最新版本](https://github.com/Cipolit/UnofficialZalithlauncher2/releases/latest)** · [问题反馈](https://github.com/Cipolit/UnofficialZalithlauncher2/issues)
 
 [English](README_EN_US.md) · [繁體中文](README_ZH_TW.md)
 
 </div>
 
-> 基于 [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2)，原作者 MovTery 及其贡献者。Based on ZalithLauncher2 by MovTery and contributors (GPL-3.0).
-
-**Zalith Launcher 2** 是一个全新设计、面向 **Android 设备** 的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器。项目使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心，采用 **Jetpack Compose** 与 **Material Design 3** 构建现代化 UI 体验。
-
 > [!IMPORTANT]
-> 该项目与 [ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher) 属于两个完全不同的项目
+> 本项目基于 [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2)（原作者 MovTery 及其贡献者，GPL-3.0），与官方无关。请勿向原作者反馈本修改版的问题。
+> Unofficial fork of ZalithLauncher2 by MovTery and contributors. Not affiliated with the original project.
 
-> [!WARNING]
-> 我们目前正在搭建自己的官方网站 [zalithlauncher.cn](https://zalithlauncher.cn)<br>
-> 此外，我们已注意到有第三方使用“Zalith Launcher”名称搭建了一个看似官方的网站。请注意：**该网站并非我们创建**，其通过冒用名义并植入广告牟利。我们对此类行为**不参与、不认可、不信任**。<br>
-> 请务必提高警惕，**谨防个人隐私信息泄露**！
+## ✨ 本修改版的改动
 
-## 🌐 语言与翻译支持
+- 控制布局导出
+- 独立样式的光标模板
+- 彩色模组标签
 
-我们正在使用 Weblate 平台翻译 Zalith Launcher 2，欢迎您前往我们的 [Weblate 项目](https://hosted.weblate.org/projects/zalithlauncher2) 参与翻译！  
-感谢每一位语言贡献者的支持，让 Zalith Launcher 2 更加多语、更加全球化！
+## 🚀 简介
 
-## 📦 构建方式（开发者）
+使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心，界面基于 **Jetpack Compose** 与 **Material Design 3**。支持 Android 8.0 (API 26) 及以上。
 
-> 以下内容适用于希望参与开发或自行构建应用的用户。
+## 📦 从源码构建
 
-**环境要求**
-
-* Android Studio Bumblebee 以上
-* Android SDK：
-    * **最低 API**：26
-    * **目标 API**：35
-* JDK 11
-
-**构建步骤**
+环境要求：Android Studio、Android SDK（最低 API 26，目标 API 35）、JDK 11
 
 ```bash
-git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
-# 使用 Android Studio 打开项目并进行构建
+git clone https://github.com/Cipolit/UnofficialZalithlauncher2.git
+# 使用 Android Studio 打开项目并构建
 ```
+
+## 🙏 致谢
+
+感谢 MovTery 及所有上游贡献者。如需支持原作者，可前往其[赞助页面](https://afdian.com/a/MovTery)。翻译贡献请前往上游的 [Weblate 项目](https://hosted.weblate.org/projects/zalithlauncher2)。
 
 ## 📜 License
 
@@ -66,9 +60,9 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 
 ## 引用开源项目
 
-本软件使用以下开源库:
+本软件使用以下开源库：
 
-<details open>
+<details>
 <summary><b>开源库列表（45）</b></summary>
 
 | Library | Copyright | License |
@@ -81,7 +75,7 @@ git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
 | [Apache Commons Compress](https://commons.apache.org/proper/commons-compress) | - | Apache 2.0 |
 | [Apache Commons IO](https://commons.apache.org/proper/commons-io) | - | Apache 2.0 |
 | [ByteHook](https://github.com/bytedance/bhook) | Copyright © 2020-2024 ByteDance, Inc. | MIT License |
-| [BuildKeys](https://github.com/MovTery/BuildKeys) | Copyright © 2026 MovTery | Aoache 2.0 |
+| [BuildKeys](https://github.com/MovTery/BuildKeys) | Copyright © 2026 MovTery | Apache 2.0 |
 | [Coil Compose](https://github.com/coil-kt/coil) | Copyright © 2025 Coil Contributors | Apache 2.0 |
 | [Coil Gifs](https://github.com/coil-kt/coil) | Copyright © 2025 Coil Contributors | Apache 2.0 |
 | [Coil SVG](https://github.com/coil-kt/coil) | Copyright © 2025 Coil Contributors | Apache 2.0 |

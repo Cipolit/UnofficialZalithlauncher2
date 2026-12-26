@@ -17,12 +17,6 @@
 > [!IMPORTANT]
 > This project is based on [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2) by MovTery and contributors (GPL-3.0). It is not affiliated with the official project. Please do not report issues with this modified version to the original author.
 
-## Changes in this version
-
-- Control layout export
-- A separate style for each cursor template
-- Colored mod pills
-
 ## About
 
 Uses [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) as its launch core, with a UI built on **Jetpack Compose** and **Material Design 3**. Supports Android 8.0 (API 26) and above.

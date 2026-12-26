@@ -24,7 +24,6 @@ import com.movtery.zalithlauncher.ui.components.SkeletonList
 import com.movtery.zalithlauncher.ui.components.LenisFling
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -108,7 +107,6 @@ import com.movtery.zalithlauncher.ui.components.AnimatedRow
 import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
-import com.movtery.zalithlauncher.ui.components.EdgeDirection
 import com.movtery.zalithlauncher.ui.components.IconTextButton
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.OwnOutlinedTextField
@@ -524,36 +522,28 @@ private fun ControlListHeader(
     eventViewModel: EventViewModel,
 ) {
     CardTitleLayout {
-        val scrollState = rememberScrollState()
-
+        //the three actions share the whole width
         Row(
-            modifier = Modifier
-                .fadeEdge(
-                    state = scrollState,
-                    length = 32.dp,
-                    direction = EdgeDirection.Horizontal
-                )
-                .then(
-                    modifier
-                        .horizontalScroll(state = scrollState, flingBehavior = LenisFling)
-                        .padding(all = 8.dp)
-                ),
+            modifier = modifier.padding(all = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconTextButton(
+                modifier = Modifier.weight(1f),
                 onClick = onRefresh,
                 painter = painterResource(R.drawable.ic_refresh),
                 contentDescription = stringResource(R.string.generic_refresh),
                 text = stringResource(R.string.generic_refresh),
             )
             ImportMultipleFileButton(
+                modifier = Modifier.weight(1f),
                 extension = "json",
                 progressUris = { uris ->
                     eventViewModel.sendEvent(EventViewModel.Event.ImportControls(uris))
                 }
             )
             IconTextButton(
+                modifier = Modifier.weight(1f),
                 onClick = onCreate,
                 painter = painterResource(R.drawable.ic_add_box_outlined),
                 contentDescription = stringResource(R.string.control_manage_create_new),
@@ -708,6 +698,13 @@ private fun ControlLayoutInfo(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 contentPadding = PaddingValues(all = 12.dp), flingBehavior = LenisFling
             ) {
+                item {
+                    ControlLayoutPreview(
+                        modifier = Modifier.fillMaxWidth(),
+                        layout = data.controlLayout
+                    )
+                }
+
                 item {
                     ControlInfoItem(
                         modifier = Modifier.fillMaxWidth(),

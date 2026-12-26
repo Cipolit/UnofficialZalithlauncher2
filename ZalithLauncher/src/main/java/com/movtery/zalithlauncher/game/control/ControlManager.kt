@@ -209,6 +209,7 @@ object ControlManager {
      */
     suspend fun importControl(
         inputStream: InputStream,
+        screen: ImportScreen,
         onSerializationError: (Exception) -> Unit,
         catchedError: (Exception) -> Unit,
         onFinished: () -> Unit = {},
@@ -217,7 +218,8 @@ object ControlManager {
         try {
             inputStream.use { stream ->
                 val jsonString = stream.readString()
-                val layout = loadLayoutFromString(jsonString)
+                //其他启动器的布局会先转换为本启动器的格式
+                val layout = convertForeignLayout(jsonString, screen) ?: loadLayoutFromString(jsonString)
                 layout.saveToFile(file)
             }
             onFinished()

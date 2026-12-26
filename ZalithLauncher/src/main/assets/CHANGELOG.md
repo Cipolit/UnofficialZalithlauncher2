@@ -1,6 +1,8 @@
 ## Unofficial Zalith Launcher 2 2.9.3
 
 ### New
+- Import control layouts from Pojav, Zalith Launcher 1, MojoLauncher and DroidBridge
+- Preview of the control layout in use
 - Auto-Select Java now follows the game version every time you switch
 - Mod cards: colored pills for author, size, downloads, stars, loaders (with icons) and categories
 - File size for Modrinth and CurseForge mods
@@ -12,6 +14,7 @@
 - Screen recording reworked: pause, resolution, FPS, show controls
 
 ### Changed
+- Refresh, Import and Create fill the whole bar
 - New toggle switches, icons, mouse cursors and controller art
 - Sidebar arrow to widen or narrow it
 - Labels on account buttons; newest capes first

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.activities
 
+import com.movtery.zalithlauncher.game.control.ImportScreen
 import com.movtery.zalithlauncher.setting.RendererSettings
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -710,6 +711,20 @@ class MainActivity : BaseAppCompatActivity() {
                 )
             )
         }
+        //imported layouts from other launchers are placed on this screen, in landscape
+        val view = window.decorView
+        val screen = ImportScreen(
+            width = maxOf(view.width, view.height).toFloat(),
+            height = minOf(view.width, view.height).toFloat(),
+            density = resources.displayMetrics.density
+        ).takeIf { it.height > 0f } ?: resources.displayMetrics.let { metrics ->
+            //opened from another app, the window is not laid out yet
+            ImportScreen(
+                width = maxOf(metrics.widthPixels, metrics.heightPixels).toFloat(),
+                height = minOf(metrics.widthPixels, metrics.heightPixels).toFloat(),
+                density = metrics.density
+            )
+        }
         TaskSystem.submitTask(
             Task.runTask(
                 dispatcher = Dispatchers.IO,
@@ -722,6 +737,7 @@ class MainActivity : BaseAppCompatActivity() {
                         }
                         ControlManager.importControl(
                             inputStream = inputStream,
+                            screen = screen,
                             onSerializationError = {
                                 showError(
                                     message = buildAppendedText {

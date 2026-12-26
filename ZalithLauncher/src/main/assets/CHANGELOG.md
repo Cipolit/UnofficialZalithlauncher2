@@ -2,6 +2,8 @@
 
 - Installs beside the official Zalith Launcher 2 instead of replacing it
 - The install queue button is no longer hidden behind the list
+- Removed the sponsor popups
+- First launch guide text is readable over the screen behind it
 
 ## Unofficial Zalith Launcher 2 2.9.3
 

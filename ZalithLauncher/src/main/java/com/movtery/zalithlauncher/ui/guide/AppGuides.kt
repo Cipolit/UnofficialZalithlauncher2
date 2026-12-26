@@ -35,7 +35,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -268,8 +267,7 @@ fun NextTipLabel(tip: NextTip) {
         modifier = Modifier
             .widthIn(max = 360.dp)
             .clip(MaterialTheme.shapes.large)
-            .background(Color.Black.copy(alpha = 0.4f))
-            .alpha(0.8f)
+            .background(Color.Black.copy(alpha = 0.92f))
     ) {
         Text(
             modifier = Modifier.padding(all = 8.dp),
@@ -293,7 +291,7 @@ private fun GuideCard(
     Box(
         modifier = modifier
             .widthIn(max = 360.dp)
-            .background(Color.Black.copy(alpha = 0.4f))
+            .background(Color.Black.copy(alpha = 0.92f))
     ) {
         Column(
             modifier = Modifier.padding(all = 18.dp),

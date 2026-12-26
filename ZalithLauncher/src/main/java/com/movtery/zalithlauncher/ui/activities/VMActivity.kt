@@ -122,7 +122,6 @@ import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.note_weaver.ui.NoteWeaverPanel
 import com.movtery.zalithlauncher.setting.ControlSettings
 import com.movtery.zalithlauncher.setting.GameUiSettings
-import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.setting.RendererSettings
 import com.movtery.zalithlauncher.setting.enums.ResolutionRule
 import com.movtery.zalithlauncher.terracotta.TerracottaVPNService
@@ -271,12 +270,6 @@ class VMViewModel : ViewModel() {
                     activity = activity,
                     config = config,
                     onExit = { code, isSignal ->
-                        if (code == 0) {
-                            val finishedCount = MiscSettings.finishedGame.getValue()
-                            if (finishedCount < Int.MAX_VALUE)  {
-                                MiscSettings.finishedGame.save(finishedCount + 1)
-                            }
-                        }
                         exitListener(code, isSignal)
                     },
                     openPath = { folder ->

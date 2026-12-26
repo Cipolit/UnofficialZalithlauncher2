@@ -18,6 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import java.io.File
 import com.movtery.zalithlauncher.ui.screens.content.elements.getLoaderIconRes
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import androidx.compose.foundation.Image
@@ -185,6 +188,19 @@ fun CategoryPill(name: String) {
     //golden angle spreads similar hash values far apart on the color wheel
     val hue = (name.hashCode().mod(1000) * 137.508f) % 360f
     TintPill(name, Color.hsv(hue, 0.7f, 0.85f))
+}
+
+/** Size pill of local content. A null [size] (a folder) is measured off the main thread */
+@Composable
+fun FileSizePill(file: File, hue: Float, size: Long? = null) {
+    val bytes by produceState(size, file, size) {
+        value = size ?: withContext(Dispatchers.IO) {
+            file.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+        }
+    }
+    bytes?.let {
+        MetaPill(formatFileSize(it), hue, PillKind.SIZE, icon = R.drawable.ic_save_filled)
+    }
 }
 
 /** Author, download and star pills of a project */

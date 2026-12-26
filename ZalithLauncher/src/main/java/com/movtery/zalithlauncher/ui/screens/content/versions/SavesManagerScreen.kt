@@ -18,6 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.components.rememberModHue
+import com.movtery.zalithlauncher.ui.components.FileSizePill
+import com.movtery.zalithlauncher.ui.components.CategoryPill
 import com.movtery.zalithlauncher.ui.components.RevealHeaderColumn
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.ui.components.SkeletonKind
@@ -701,7 +704,8 @@ private fun SaveItemLayout(
             ) {
                 val levelName = saveData.levelName
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically
                 ) {
                     MinecraftColorTextNormal(
                         modifier = Modifier.marquee(),
@@ -713,9 +717,7 @@ private fun SaveItemLayout(
                     if (saveData.isValid) {
                         saveData.levelMCVersion?.takeIf { it.isNotEmpty() }?.let { levelMCVer ->
                             if (isCompatible) {
-                                LittleTextLabel(
-                                    text = levelMCVer
-                                )
+                                CategoryPill(levelMCVer)
                             } else {
                                 LittleTextLabel(
                                     text = levelMCVer,
@@ -728,13 +730,18 @@ private fun SaveItemLayout(
                         //虽然极限模式与 gameMode 是分离开的
                         //不过它可以算作是一种游戏模式，毕竟创建世界时，极限模式就是在游戏模式里面选择的
                         if (saveData.hardcoreMode == true) {
-                            LittleTextLabel(text = stringResource(R.string.saves_manage_hardcore))
+                            CategoryPill(stringResource(R.string.saves_manage_hardcore))
                         } else {
                             saveData.gameMode?.let { gameMode ->
-                                LittleTextLabel(text = stringResource(gameMode.nameRes))
+                                CategoryPill(stringResource(gameMode.nameRes))
                             }
                         }
                     }
+
+                    FileSizePill(
+                        file = saveData.saveFile,
+                        hue = rememberModHue(null, saveData.saveFile.name)
+                    )
                 }
 
                 if (saveData.isValid) {

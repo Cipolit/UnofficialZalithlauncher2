@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.components.rememberModHue
+import com.movtery.zalithlauncher.ui.components.FileSizePill
 import com.movtery.zalithlauncher.ui.components.RevealHeaderColumn
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.ui.components.SkeletonKind
@@ -119,7 +121,6 @@ import com.movtery.zalithlauncher.ui.screens.content.versions.manager.ContentMan
 import com.movtery.zalithlauncher.ui.theme.itemColor
 import com.movtery.zalithlauncher.ui.theme.onItemColor
 import com.movtery.zalithlauncher.utils.animation.getAnimateTween
-import com.movtery.zalithlauncher.utils.file.formatFileSize
 import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -645,13 +646,10 @@ private fun ShaderPackItem(
                     if (hasUpdate) UpdateAvailableIcon()
                 }
                 //文件大小
-                Text(
-                    modifier = Modifier.alpha(0.7f),
-                    text = stringResource(
-                        R.string.generic_file_size,
-                        formatFileSize(shaderPackInfo.fileSize)
-                    ),
-                    style = MaterialTheme.typography.bodySmall
+                FileSizePill(
+                    file = shaderPackInfo.file,
+                    hue = rememberModHue(null, shaderPackInfo.file.name),
+                    size = shaderPackInfo.fileSize
                 )
             }
 

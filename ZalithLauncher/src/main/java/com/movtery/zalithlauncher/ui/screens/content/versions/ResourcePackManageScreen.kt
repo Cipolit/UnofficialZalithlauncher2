@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.components.rememberModHue
+import com.movtery.zalithlauncher.ui.components.FileSizePill
 import com.movtery.zalithlauncher.ui.components.RevealHeaderColumn
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.showAddonIcons
 import com.movtery.zalithlauncher.ui.components.zoomFadeIn
@@ -695,6 +697,11 @@ private fun ResourcePackItemLayout(
                         maxLines = 2
                     )
                 }
+                FileSizePill(
+                    file = resourcePackInfo.file,
+                    hue = rememberModHue(resourcePackInfo.icon, resourcePackInfo.rawName),
+                    size = resourcePackInfo.fileSize
+                )
             }
 
             Row(

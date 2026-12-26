@@ -6,9 +6,9 @@
 
 **Unofficial modified version** · A Minecraft: Java Edition launcher for Android
 
-[![Release](https://img.shields.io/github/v/release/Cipolit/UnofficialZalithlauncher2)](https://github.com/Cipolit/UnofficialZalithlauncher2/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Cipolit/UnofficialZalithlauncher2/total)](https://github.com/Cipolit/UnofficialZalithlauncher2/releases)
-[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Cipolit/UnofficialZalithlauncher2?color=brightgreen)](https://github.com/Cipolit/UnofficialZalithlauncher2/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Cipolit/UnofficialZalithlauncher2/total?color=orange)](https://github.com/Cipolit/UnofficialZalithlauncher2/releases)
+[![License](https://img.shields.io/badge/license-GPL--3.0-red)](LICENSE)
 
 **[Download the latest release](https://github.com/Cipolit/UnofficialZalithlauncher2/releases/latest)** · [Report an issue](https://github.com/Cipolit/UnofficialZalithlauncher2/issues)
 

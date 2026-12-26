@@ -1,69 +1,66 @@
 <div align="center">
 
-<img src="ZalithLauncher/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="96" alt="icon">
-
 # Unofficial Zalith Launcher 2
 
-**非官方修改版** · 运行于 Android 的 Minecraft: Java Edition 启动器
+**Unofficial modified version** · A Minecraft: Java Edition launcher for Android
 
 [![Release](https://img.shields.io/github/v/release/Cipolit/UnofficialZalithlauncher2)](https://github.com/Cipolit/UnofficialZalithlauncher2/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Cipolit/UnofficialZalithlauncher2/total)](https://github.com/Cipolit/UnofficialZalithlauncher2/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-**[⬇️ 下载最新版本](https://github.com/Cipolit/UnofficialZalithlauncher2/releases/latest)** · [问题反馈](https://github.com/Cipolit/UnofficialZalithlauncher2/issues)
+**[Download the latest release](https://github.com/Cipolit/UnofficialZalithlauncher2/releases/latest)** · [Report an issue](https://github.com/Cipolit/UnofficialZalithlauncher2/issues)
 
-[English](README_EN_US.md) · [繁體中文](README_ZH_TW.md)
+[繁體中文](README_ZH_TW.md)
 
 </div>
 
 > [!IMPORTANT]
-> 本项目基于 [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2)（原作者 MovTery 及其贡献者，GPL-3.0），与官方无关。请勿向原作者反馈本修改版的问题。
-> Unofficial fork of ZalithLauncher2 by MovTery and contributors. Not affiliated with the original project.
+> This project is based on [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2) by MovTery and contributors (GPL-3.0). It is not affiliated with the official project. Please do not report issues with this modified version to the original author.
 
-## ✨ 本修改版的改动
+## Changes in this version
 
-- 控制布局导出
-- 独立样式的光标模板
-- 彩色模组标签
+- Control layout export
+- A separate style for each cursor template
+- Colored mod pills
 
-## 🚀 简介
+## About
 
-使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心，界面基于 **Jetpack Compose** 与 **Material Design 3**。支持 Android 8.0 (API 26) 及以上。
+Uses [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) as its launch core, with a UI built on **Jetpack Compose** and **Material Design 3**. Supports Android 8.0 (API 26) and above.
 
-## 📦 从源码构建
+## Building from source
 
-环境要求：Android Studio、Android SDK（最低 API 26，目标 API 35）、JDK 11
+Requirements: Android Studio, Android SDK (minimum API 26, target API 35), JDK 11
 
 ```bash
 git clone https://github.com/Cipolit/UnofficialZalithlauncher2.git
-# 使用 Android Studio 打开项目并构建
+# Open the project in Android Studio and build
 ```
 
-## 🙏 致谢
+## Credits
 
-感谢 MovTery 及所有上游贡献者。如需支持原作者，可前往其[赞助页面](https://afdian.com/a/MovTery)。翻译贡献请前往上游的 [Weblate 项目](https://hosted.weblate.org/projects/zalithlauncher2)。
+Thanks to MovTery and all upstream contributors. To support the original author, visit their [sponsor page](https://afdian.com/a/MovTery). To help with translations, see the upstream [Weblate project](https://hosted.weblate.org/projects/zalithlauncher2).
 
-## 📜 License
+## License
 
-本项目代码遵循 **[GPL-3.0 license](LICENSE)** 开源协议。
+The code in this project is licensed under **[GPL-3.0](LICENSE)**.
 
-### 附加条款 (依据 GPLv3 开源协议第七条)
+### Additional terms (under Section 7 of GPLv3)
 
-1. 当你分发该程序的修改版本时，你必须以合理方式修改该程序的名称或版本号，以示其与原始版本不同。(依据 [GPLv3, 7(c)](https://github.com/ZalithLauncher/ZalithLauncher2/blob/969827b/LICENSE#L372-L374))
-   - 修改版本 **不得在名称中包含原程序名称 “ZalithLauncher” 或其缩写 “ZL”，也不得使用与官方名称相近、可能导致混淆的名称**。
-   - 所有修改版本 **必须在程序启动页面或主界面中以明显方式标注其为“非官方修改版”**。
-   - 该程序的应用名称可在 [gradle.properties](./ZalithLauncher/gradle.properties) 中修改。
+*Translated from the Chinese text of the [upstream README](https://github.com/ZalithLauncher/ZalithLauncher2).*
 
-2. 你不得移除该程序所显示的版权声明。(依据 [GPLv3, 7(b)](https://github.com/ZalithLauncher/ZalithLauncher2/blob/969827b/LICENSE#L368-L370))
+1. When you distribute a modified version of this program, you must change its name or version number in a reasonable way to distinguish it from the original. ([GPLv3, 7(c)](https://github.com/ZalithLauncher/ZalithLauncher2/blob/969827b/LICENSE#L372-L374))
+   - A modified version **must not include the original program name "ZalithLauncher" or its abbreviation "ZL" in its name, nor use a name similar enough to the official one to cause confusion**.
+   - All modified versions **must be clearly labeled as an "unofficial modified version" on the startup screen or main interface**.
+   - The application name can be changed in [gradle.properties](./ZalithLauncher/gradle.properties).
+2. You must not remove the copyright notices displayed by the program. ([GPLv3, 7(b)](https://github.com/ZalithLauncher/ZalithLauncher2/blob/969827b/LICENSE#L368-L370))
+3. The User Agreement and Privacy Policy are proprietary legal documents of the original project and are **not covered by GPL-3.0**. They are distributed only with official builds. Modified versions must not bundle, copy or imitate them. Builds without these files skip the agreement screen at startup.
 
-3. 《用户协议》与《隐私政策》为本项目专有法律文件，**不属于 GPL-3.0 授权范围**：它们仅随官方构建分发，修改版本不得捆绑、复制或仿冒这些文件；未包含这些文件的构建将在启动时跳过协议同意页面。
+## Open-source libraries
 
-## 引用开源项目
-
-本软件使用以下开源库：
+This software uses the following open-source libraries:
 
 <details>
-<summary><b>开源库列表（45）</b></summary>
+<summary><b>Open-source libraries (45)</b></summary>
 
 | Library | Copyright | License |
 |---|---|---|
@@ -114,3 +111,4 @@ git clone https://github.com/Cipolit/UnofficialZalithlauncher2.git
 | [XZ for Java](https://tukaani.org/xz/java.html) | Copyright © The XZ for Java authors and contributors | 0BSD License |
 
 </details>
+

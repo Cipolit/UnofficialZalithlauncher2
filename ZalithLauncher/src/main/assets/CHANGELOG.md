@@ -3,6 +3,7 @@
 ### New
 - Import control layouts from Pojav, Zalith Launcher 1, MojoLauncher and DroidBridge
 - Preview of the control layout in use
+- Export a control layout to a file
 - Auto-Select Java now follows the game version every time you switch
 - Mod cards: colored pills for author, size, downloads, stars, loaders (with icons) and categories
 - File size for Modrinth and CurseForge mods
@@ -14,6 +15,7 @@
 - Screen recording reworked: pause, resolution, FPS, show controls
 
 ### Changed
+- Key picker shows the whole keyboard on one screen
 - Refresh, Import and Create fill the whole bar
 - New toggle switches, icons, mouse cursors and controller art
 - Sidebar arrow to widen or narrow it

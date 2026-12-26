@@ -32,6 +32,7 @@
     <string name="generic_ignore">Abaikan</string>
     <string name="generic_save">Simpan</string>
     <string name="generic_share">Bagikan</string>
+    <string name="generic_export">Ekspor</string>
     <string name="unit_day">Hari</string>
     <string name="date_format">dd, MMM, yyyy, HH:mm:ss</string>
     <string name="just_now">Baru saja</string>
@@ -646,6 +647,7 @@
     <string name="control_manage_delete_message">Anda yakin ingin menghapus layout kontrol %s?</string>
     <string name="control_manage_saving">Menyimpan layout kontrol</string>
     <string name="control_manage_failed_to_save">Gagal menyimpan layout kontrol</string>
+    <string name="control_manage_failed_to_export">Gagal mengekspor tata letak kontrol</string>
     <string name="control_manage_list_empty">Tidak ada layout kontrol</string>
     <string name="control_editor_layers_title">Lapisan Kontrol</string>
     <string name="control_editor_layers_create">Buat Baru</string>

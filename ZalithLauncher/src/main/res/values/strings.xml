@@ -73,6 +73,7 @@
     <string name="generic_saved">Saved</string>
     <string name="generic_saving">Saving…</string>
     <string name="generic_share">Share</string>
+    <string name="generic_export">Export</string>
     <string name="generic_copied">Copied</string>
     <string name="generic_no_matching_items">No matching items</string>
     <string name="generic_follow_system">Follow System</string>
@@ -2363,6 +2364,7 @@
     <string name="control_manage_saving">Saving control layout</string>
     <!-- Title of the error dialog shown when saving a control layout fails -->
     <string name="control_manage_failed_to_save">Failed to save control layout</string>
+    <string name="control_manage_failed_to_export">Failed to export control layout</string>
     <!-- Placeholder in the control layout list when there are no layouts; also in an in-game layout picker dialog -->
     <string name="control_manage_list_empty">No control layouts</string>
     <!-- Placeholder in the control layout details panel when no layout is selected -->

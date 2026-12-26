@@ -22,6 +22,10 @@ import com.movtery.zalithlauncher.ui.components.zoomFadeIn
 import com.movtery.zalithlauncher.ui.components.SkeletonKind
 import com.movtery.zalithlauncher.ui.components.SkeletonList
 import com.movtery.zalithlauncher.ui.components.LenisFling
+import android.content.Context
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
@@ -62,6 +66,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -141,6 +146,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.apache.commons.io.FileUtils
 import java.io.File
+import java.io.IOException
 import java.util.Locale
 
 private sealed interface ControlOperation {
@@ -187,6 +193,25 @@ private class ControlViewModel : ViewModel() {
         }
     }
 
+    fun export(
+        context: Context,
+        file: File,
+        uri: Uri,
+        submitError: (Exception) -> Unit
+    ) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                try {
+                    val output = context.contentResolver.openOutputStream(uri, "wt")
+                        ?: throw IOException("Cannot open $uri")
+                    output.use { FileUtils.copyFile(file, it) }
+                } catch (e: Exception) {
+                    submitError(e)
+                }
+            }
+        }
+    }
+
     private suspend fun saveToNew(
         layout: ControlLayout,
         submitError: (Exception) -> Unit
@@ -229,6 +254,23 @@ fun ControlManageScreen(
 
     val configuration = LocalConfiguration.current
     val locale = configuration.locales[0]
+
+    var exportPath by rememberSaveable { mutableStateOf<String?>(null) }
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        val path = exportPath
+        if (uri != null && path != null) {
+            viewModel.export(context.applicationContext, File(path), uri) { e ->
+                submitError(
+                    ErrorViewModel.ThrowableMessage(
+                        title = androidText(R.string.control_manage_failed_to_export),
+                        message = androidText(e.getMessageOrToString())
+                    )
+                )
+            }
+        }
+    }
 
     ControlOperation(
         operation = viewModel.operation,
@@ -315,6 +357,10 @@ fun ControlManageScreen(
                     isLoading = isRefreshing,
                     data = selectedLayout,
                     locale = locale,
+                    onExportLayout = { data ->
+                        exportPath = data.file.absolutePath
+                        exportLauncher.launch(data.file.name)
+                    },
                     onShareLayout = { data ->
                         shareFile(context, data.file)
                     },
@@ -660,6 +706,7 @@ private fun ControlLayoutInfo(
     isLoading: Boolean,
     data: ControlData? = null,
     locale: Locale,
+    onExportLayout: (ControlData) -> Unit,
     onShareLayout: (ControlData) -> Unit,
     onEditLayout: (ControlData) -> Unit,
     onEditText: (ControlData, ObservableTranslatableString, type: EditTextType) -> Unit,
@@ -782,14 +829,22 @@ private fun ControlLayoutInfo(
 
             Row(
                 modifier = Modifier
-                    .align(Alignment.End)
+                    .fillMaxWidth()
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 ScalingActionButton(
-                    modifier = Modifier
-                        .weight(1f, fill = false),
+                    modifier = Modifier.weight(1f),
+                    onClick = { onExportLayout(data) }
+                ) {
+                    MarqueeText(
+                        text = stringResource(R.string.generic_export)
+                    )
+                }
+
+                ScalingActionButton(
+                    modifier = Modifier.weight(1f),
                     onClick = { onShareLayout(data) }
                 ) {
                     MarqueeText(
@@ -798,8 +853,7 @@ private fun ControlLayoutInfo(
                 }
 
                 ScalingActionButton(
-                    modifier = Modifier
-                        .weight(1f, fill = false),
+                    modifier = Modifier.weight(1f),
                     onClick = { onEditLayout(data) }
                 ) {
                     MarqueeText(

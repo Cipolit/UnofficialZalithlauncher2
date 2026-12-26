@@ -26,11 +26,11 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -78,29 +78,29 @@ import com.movtery.zalithlauncher.ui.theme.onItemColor
 
 private data class TabItem(val title: String)
 
-private data class KeySpec(
+internal data class KeySpec(
     val label: String,
     val code: String = "",
-    val weight: Float = 1f,
-    val aspect: Float = 1f,
-    val isSpacer: Boolean = false
+    val weight: Float = 1f
 )
 
-private val MAIN_LAYOUT: List<List<KeySpec>> = listOf(
+internal fun gap(weight: Float = 1f) = KeySpec(label = "", weight = weight)
+
+internal val MAIN_LAYOUT: List<List<KeySpec>> = listOf(
     //1
     listOf(
         KeySpec(label = "Esc", code = ControlEventKeycode.GLFW_KEY_ESCAPE),
-        KeySpec(label = "", code = "", weight = 0.6f, isSpacer = true),
+        gap(0.7f),
         KeySpec(label = "F1", code = ControlEventKeycode.GLFW_KEY_F1),
         KeySpec(label = "F2", code = ControlEventKeycode.GLFW_KEY_F2),
         KeySpec(label = "F3", code = ControlEventKeycode.GLFW_KEY_F3),
         KeySpec(label = "F4", code = ControlEventKeycode.GLFW_KEY_F4),
-        KeySpec(label = "", code = "", weight = 0.1f, isSpacer = true),
+        gap(0.4f),
         KeySpec(label = "F5", code = ControlEventKeycode.GLFW_KEY_F5),
         KeySpec(label = "F6", code = ControlEventKeycode.GLFW_KEY_F6),
         KeySpec(label = "F7", code = ControlEventKeycode.GLFW_KEY_F7),
         KeySpec(label = "F8", code = ControlEventKeycode.GLFW_KEY_F8),
-        KeySpec(label = "", code = "", weight = 0.1f, isSpacer = true),
+        gap(0.4f),
         KeySpec(label = "F9", code = ControlEventKeycode.GLFW_KEY_F9),
         KeySpec(label = "F10", code = ControlEventKeycode.GLFW_KEY_F10),
         KeySpec(label = "F11", code = ControlEventKeycode.GLFW_KEY_F11),
@@ -121,11 +121,11 @@ private val MAIN_LAYOUT: List<List<KeySpec>> = listOf(
         KeySpec(label = "0", code = ControlEventKeycode.GLFW_KEY_0),
         KeySpec(label = "-", code = ControlEventKeycode.GLFW_KEY_MINUS),
         KeySpec(label = "+", code = ControlEventKeycode.GLFW_KEY_EQUAL),
-        KeySpec(label = "Backspace", code = ControlEventKeycode.GLFW_KEY_BACKSPACE, weight = 1.5f, aspect = 1.5f)
+        KeySpec(label = "Backspace", code = ControlEventKeycode.GLFW_KEY_BACKSPACE, weight = 1.5f)
     ),
     //3
     listOf(
-        KeySpec(label = "Tab", code = ControlEventKeycode.GLFW_KEY_TAB, weight = 1.3f, aspect = 1.3f),
+        KeySpec(label = "Tab", code = ControlEventKeycode.GLFW_KEY_TAB, weight = 1.3f),
         KeySpec(label = "Q", code = ControlEventKeycode.GLFW_KEY_Q),
         KeySpec(label = "W", code = ControlEventKeycode.GLFW_KEY_W),
         KeySpec(label = "E", code = ControlEventKeycode.GLFW_KEY_E),
@@ -138,11 +138,11 @@ private val MAIN_LAYOUT: List<List<KeySpec>> = listOf(
         KeySpec(label = "P", code = ControlEventKeycode.GLFW_KEY_P),
         KeySpec(label = "[", code = ControlEventKeycode.GLFW_KEY_LEFT_BRACKET),
         KeySpec(label = "]", code = ControlEventKeycode.GLFW_KEY_RIGHT_BRACKET),
-        KeySpec(label = "\\", code = ControlEventKeycode.GLFW_KEY_BACKSLASH, weight = 1.2f, aspect = 1.2f)
+        KeySpec(label = "\\", code = ControlEventKeycode.GLFW_KEY_BACKSLASH, weight = 1.2f)
     ),
     //4
     listOf(
-        KeySpec(label = "Capslock", code = ControlEventKeycode.GLFW_KEY_CAPS_LOCK, weight = 1.4f, aspect = 1.4f),
+        KeySpec(label = "Capslock", code = ControlEventKeycode.GLFW_KEY_CAPS_LOCK, weight = 1.4f),
         KeySpec(label = "A", code = ControlEventKeycode.GLFW_KEY_A),
         KeySpec(label = "S", code = ControlEventKeycode.GLFW_KEY_S),
         KeySpec(label = "D", code = ControlEventKeycode.GLFW_KEY_D),
@@ -154,11 +154,11 @@ private val MAIN_LAYOUT: List<List<KeySpec>> = listOf(
         KeySpec(label = "L", code = ControlEventKeycode.GLFW_KEY_L),
         KeySpec(label = ";", code = ControlEventKeycode.GLFW_KEY_SEMICOLON),
         KeySpec(label = "'", code = ControlEventKeycode.GLFW_KEY_APOSTROPHE),
-        KeySpec(label = "Enter", code = ControlEventKeycode.GLFW_KEY_ENTER, weight = 2.1f, aspect = 2.1f)
+        KeySpec(label = "Enter", code = ControlEventKeycode.GLFW_KEY_ENTER, weight = 2.1f)
     ),
     //5
     listOf(
-        KeySpec(label = "Shift", code = ControlEventKeycode.GLFW_KEY_LEFT_SHIFT, weight = 2f, aspect = 2f),
+        KeySpec(label = "Shift", code = ControlEventKeycode.GLFW_KEY_LEFT_SHIFT, weight = 2.2f),
         KeySpec(label = "Z", code = ControlEventKeycode.GLFW_KEY_Z),
         KeySpec(label = "X", code = ControlEventKeycode.GLFW_KEY_X),
         KeySpec(label = "C", code = ControlEventKeycode.GLFW_KEY_C),
@@ -169,71 +169,83 @@ private val MAIN_LAYOUT: List<List<KeySpec>> = listOf(
         KeySpec(label = ",", code = ControlEventKeycode.GLFW_KEY_COMMA),
         KeySpec(label = ".", code = ControlEventKeycode.GLFW_KEY_PERIOD),
         KeySpec(label = "/", code = ControlEventKeycode.GLFW_KEY_SLASH),
-        KeySpec(label = "Shift", code = ControlEventKeycode.GLFW_KEY_RIGHT_SHIFT, weight = 2.2f, aspect = 2.2f)
+        KeySpec(label = "Shift", code = ControlEventKeycode.GLFW_KEY_RIGHT_SHIFT, weight = 2.3f)
     ),
     //6
     listOf(
         KeySpec(label = "Ctrl", code = ControlEventKeycode.GLFW_KEY_LEFT_CONTROL),
-        KeySpec(label = "", code = "", isSpacer = true),
+        gap(),
         KeySpec(label = "Alt", code = ControlEventKeycode.GLFW_KEY_LEFT_ALT),
-        KeySpec(label = "Space", code = ControlEventKeycode.GLFW_KEY_SPACE, weight = 7f, aspect = 7f),
+        KeySpec(label = "Space", code = ControlEventKeycode.GLFW_KEY_SPACE, weight = 7f),
         KeySpec(label = "Alt", code = ControlEventKeycode.GLFW_KEY_RIGHT_ALT),
-        KeySpec(label = "", code = "", weight = 2f, aspect = 2f, isSpacer = true),
+        gap(2.5f),
         KeySpec(label = "Ctrl", code = ControlEventKeycode.GLFW_KEY_RIGHT_CONTROL)
     )
 )
 
-private val EDIT_LAYOUT: List<List<KeySpec>> = listOf(
+internal val NAV_LAYOUT: List<List<KeySpec>> = listOf(
     listOf(
         KeySpec(label = "Printf", code = ControlEventKeycode.GLFW_KEY_PRINT_SCREEN),
         KeySpec(label = "Scroll", code = ControlEventKeycode.GLFW_KEY_SCROLL_LOCK),
-        KeySpec(label = "Pause", code = ControlEventKeycode.GLFW_KEY_PAUSE),
-        KeySpec(label = "", code = "", weight = 12.2f, isSpacer = true)
+        KeySpec(label = "Pause", code = ControlEventKeycode.GLFW_KEY_PAUSE)
     ),
     listOf(
         KeySpec(label = "Insert", code = ControlEventKeycode.GLFW_KEY_INSERT),
         KeySpec(label = "Home", code = ControlEventKeycode.GLFW_KEY_HOME),
-        KeySpec(label = "PgUp", code = ControlEventKeycode.GLFW_KEY_PAGE_UP),
-        KeySpec(label = "", code = "", weight = 7.8f, isSpacer = true),
+        KeySpec(label = "PgUp", code = ControlEventKeycode.GLFW_KEY_PAGE_UP)
+    ),
+    listOf(
+        KeySpec(label = "Delete", code = ControlEventKeycode.GLFW_KEY_DELETE),
+        KeySpec(label = "End", code = ControlEventKeycode.GLFW_KEY_END),
+        KeySpec(label = "PgDn", code = ControlEventKeycode.GLFW_KEY_PAGE_DOWN)
+    ),
+    listOf(
+        gap(3f)
+    ),
+    listOf(
+        gap(),
+        KeySpec(label = "↑", code = ControlEventKeycode.GLFW_KEY_UP),
+        gap()
+    ),
+    listOf(
+        KeySpec(label = "←", code = ControlEventKeycode.GLFW_KEY_LEFT),
+        KeySpec(label = "↓", code = ControlEventKeycode.GLFW_KEY_DOWN),
+        KeySpec(label = "→", code = ControlEventKeycode.GLFW_KEY_RIGHT)
+    )
+)
+
+internal val NUMPAD_LAYOUT: List<List<KeySpec>> = listOf(
+    listOf(
+        gap(4f)
+    ),
+    listOf(
         KeySpec(label = "Num lk", code = ControlEventKeycode.GLFW_KEY_NUM_LOCK),
         KeySpec(label = "/", code = ControlEventKeycode.GLFW_KEY_KP_DIVIDE),
         KeySpec(label = "*", code = ControlEventKeycode.GLFW_KEY_KP_MULTIPLY),
         KeySpec(label = "-", code = ControlEventKeycode.GLFW_KEY_KP_SUBTRACT)
     ),
     listOf(
-        KeySpec(label = "Delete", code = ControlEventKeycode.GLFW_KEY_DELETE),
-        KeySpec(label = "End", code = ControlEventKeycode.GLFW_KEY_END),
-        KeySpec(label = "PgDn", code = ControlEventKeycode.GLFW_KEY_PAGE_DOWN),
-        KeySpec(label = "", code = "", weight = 7.8f, isSpacer = true),
         KeySpec(label = "7", code = ControlEventKeycode.GLFW_KEY_KP_7),
         KeySpec(label = "8", code = ControlEventKeycode.GLFW_KEY_KP_8),
         KeySpec(label = "9", code = ControlEventKeycode.GLFW_KEY_KP_9),
         KeySpec(label = "+", code = ControlEventKeycode.GLFW_KEY_KP_ADD)
     ),
     listOf(
-        KeySpec(label = "", code = "", weight = 11f, isSpacer = true),
         KeySpec(label = "4", code = ControlEventKeycode.GLFW_KEY_KP_4),
         KeySpec(label = "5", code = ControlEventKeycode.GLFW_KEY_KP_5),
         KeySpec(label = "6", code = ControlEventKeycode.GLFW_KEY_KP_6),
-        KeySpec(label = "", code = "", isSpacer = true)
+        gap()
     ),
     listOf(
-        KeySpec(label = "", code = "", isSpacer = true),
-        KeySpec(label = "↑", code = ControlEventKeycode.GLFW_KEY_UP),
-        KeySpec(label = "", code = "", 8.8f, isSpacer = true),
         KeySpec(label = "1", code = ControlEventKeycode.GLFW_KEY_KP_1),
         KeySpec(label = "2", code = ControlEventKeycode.GLFW_KEY_KP_2),
         KeySpec(label = "3", code = ControlEventKeycode.GLFW_KEY_KP_3),
         KeySpec(label = "Enter", code = ControlEventKeycode.GLFW_KEY_KP_ENTER)
     ),
     listOf(
-        KeySpec(label = "←", code = ControlEventKeycode.GLFW_KEY_LEFT),
-        KeySpec(label = "↓", code = ControlEventKeycode.GLFW_KEY_DOWN),
-        KeySpec(label = "→", code = ControlEventKeycode.GLFW_KEY_RIGHT),
-        KeySpec(label = "", code = "", weight = 8.8f, isSpacer = true),
-        KeySpec(label = "0", code = ControlEventKeycode.GLFW_KEY_KP_0),
+        KeySpec(label = "0", code = ControlEventKeycode.GLFW_KEY_KP_0, weight = 2f),
         KeySpec(label = ".", code = ControlEventKeycode.GLFW_KEY_KP_DECIMAL),
-        KeySpec(label = "", code = "", isSpacer = true)
+        gap()
     )
 )
 
@@ -249,35 +261,16 @@ fun Keyboard(
     onSwitch: (key: String, pressed: Boolean) -> Unit = { _, _ -> },
     onTap: (key: String) -> Unit = {}
 ) {
-    val tabs = remember {
-        listOf(
-            TabItem("①"),
-            TabItem("②")
-        )
-    }
-
     KeyboardNavDialog(
-        tabs = tabs,
+        tabs = listOf(TabItem("①")),
         onDismissRequest = onDismissRequest
-    ) { page ->
-        when (page) {
-            0 -> {
-                MainKeyboardArea(
-                    modifier = Modifier.padding(all = 12.dp),
-                    isTapMode = isTapMode,
-                    onTap = onTap,
-                    onSwitch = onSwitch
-                )
-            }
-            1 -> {
-                EditingKeyboardArea(
-                    modifier = Modifier.padding(all = 12.dp),
-                    isTapMode = isTapMode,
-                    onTap = onTap,
-                    onSwitch = onSwitch
-                )
-            }
-        }
+    ) {
+        FullKeyboardArea(
+            modifier = Modifier.padding(all = 12.dp),
+            isTapMode = isTapMode,
+            onTap = onTap,
+            onSwitch = onSwitch
+        )
     }
 }
 
@@ -297,8 +290,7 @@ fun GamepadBindingKeyboard(
     val tabs = remember {
         listOf(
             TabItem("①"),
-            TabItem("②"),
-            TabItem("③")
+            TabItem("②")
         )
     }
 
@@ -320,7 +312,7 @@ fun GamepadBindingKeyboard(
     ) { page ->
         when (page) {
             0 -> {
-                MainKeyboardArea(
+                FullKeyboardArea(
                     modifier = Modifier.padding(all = 12.dp),
                     isTapMode = true,
                     onTap = { key ->
@@ -334,20 +326,6 @@ fun GamepadBindingKeyboard(
                 )
             }
             1 -> {
-                EditingKeyboardArea(
-                    modifier = Modifier.padding(all = 12.dp),
-                    isTapMode = true,
-                    onTap = { key ->
-                        onKeyTap(key)
-                    },
-                    onSwitch = { _, _ -> },
-                    refreshed = refreshed,
-                    isSelected = { key ->
-                        currentSelectedKeys.contains(key)
-                    }
-                )
-            }
-            2 -> {
                 GamepadSpecialArea(
                     onTap = { key ->
                         onKeyTap(key)
@@ -474,28 +452,30 @@ private fun KeyboardNavDialog(
         )
     ) {
         Surface(
-            modifier = Modifier.fillMaxWidth(0.75f),
+            modifier = Modifier.fillMaxWidth(0.96f),
             shadowElevation = 3.dp,
             shape = MaterialTheme.shapes.extraLarge,
             color = cardColor(false),
             contentColor = onCardColor(),
         ) {
             Column {
-                //顶贴标签栏
-                SecondaryTabRow(
-                    selectedTabIndex = selectedTabIndex,
-                    containerColor = cardTitleColor()
-                ) {
-                    tabs.forEachIndexed { index, item ->
-                        Tab(
-                            selected = index == selectedTabIndex,
-                            onClick = {
-                                selectedTabIndex = index
-                            },
-                            text = {
-                                MarqueeText(text = item.title)
-                            }
-                        )
+                if (tabs.size > 1) {
+                    //顶贴标签栏
+                    SecondaryTabRow(
+                        selectedTabIndex = selectedTabIndex,
+                        containerColor = cardTitleColor()
+                    ) {
+                        tabs.forEachIndexed { index, item ->
+                            Tab(
+                                selected = index == selectedTabIndex,
+                                onClick = {
+                                    selectedTabIndex = index
+                                },
+                                text = {
+                                    MarqueeText(text = item.title)
+                                }
+                            )
+                        }
                     }
                 }
 
@@ -511,8 +491,11 @@ private fun KeyboardNavDialog(
     }
 }
 
+/**
+ * Main block, navigation cluster and numpad side by side, with their rows aligned
+ */
 @Composable
-private fun MainKeyboardArea(
+private fun FullKeyboardArea(
     modifier: Modifier = Modifier,
     isTapMode: Boolean,
     onTap: (String) -> Unit,
@@ -520,79 +503,39 @@ private fun MainKeyboardArea(
     refreshed: Any? = null,
     isSelected: (String) -> Boolean = { false }
 ) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        MAIN_LAYOUT.forEach { row ->
-            KeyboardRow(
-                row = row,
-                isTapMode = isTapMode,
-                onTap = onTap,
-                onSwitch = onSwitch,
-                refreshed = refreshed,
-                isSelected = isSelected
-            )
-        }
-    }
-}
-
-@Composable
-private fun EditingKeyboardArea(
-    modifier: Modifier = Modifier,
-    isTapMode: Boolean,
-    onTap: (String) -> Unit,
-    onSwitch: (String, Boolean) -> Unit,
-    refreshed: Any? = null,
-    isSelected: (String) -> Boolean = { false }
-) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        EDIT_LAYOUT.forEach { row ->
-            KeyboardRow(
-                row = row,
-                isTapMode = isTapMode,
-                onTap = onTap,
-                onSwitch = onSwitch,
-                refreshed = refreshed,
-                isSelected = isSelected
-            )
-        }
-    }
-}
-
-@Composable
-private fun KeyboardRow(
-    row: List<KeySpec>,
-    isTapMode: Boolean,
-    onTap: (String) -> Unit,
-    onSwitch: (String, Boolean) -> Unit,
-    refreshed: Any? = null,
-    isSelected: (String) -> Boolean
-) {
-    Row(
-        modifier = Modifier.height(IntrinsicSize.Min),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        row.forEach { key ->
-            if (key.isSpacer || key.label.isEmpty()) {
-                Spacer(
-                    modifier = Modifier.weight(key.weight)
-                )
-            } else {
-                KeyButton(
-                    modifier = Modifier.weight(key.weight),
-                    name = key.label,
-                    identifier = key.code,
-                    isTapMode = isTapMode,
-                    onTap = onTap,
-                    onSwitch = onSwitch,
-                    refreshed = refreshed,
-                    isSelected = isSelected,
-                    aspectRatio = key.aspect
-                )
+    val blocks = listOf(MAIN_LAYOUT to 14.5f, NAV_LAYOUT to 3f, NUMPAD_LAYOUT to 4f)
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val keyHeight = (maxWidth / 22f).coerceIn(24.dp, 44.dp)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            blocks.forEach { (rows, units) ->
+                Column(
+                    modifier = Modifier.weight(units),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    rows.forEach { row ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().height(keyHeight),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            row.forEach { key ->
+                                if (key.label.isEmpty()) {
+                                    Spacer(modifier = Modifier.weight(key.weight))
+                                } else {
+                                    KeyButton(
+                                        modifier = Modifier.weight(key.weight).fillMaxHeight(),
+                                        name = key.label,
+                                        identifier = key.code,
+                                        isTapMode = isTapMode,
+                                        onTap = onTap,
+                                        onSwitch = onSwitch,
+                                        refreshed = refreshed,
+                                        isSelected = isSelected
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -610,11 +553,10 @@ private fun KeyButton(
     isSelected: (String) -> Boolean,
     color: Color = itemColor(false),
     contentColor: Color = onItemColor(),
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = MaterialTheme.shapes.small,
     borderColor: Color = MaterialTheme.colorScheme.primary,
     style: TextStyle = MaterialTheme.typography.labelSmall,
-    maxFontSize: TextUnit = style.fontSize,
-    aspectRatio: Float = 1f
+    maxFontSize: TextUnit = style.fontSize
 ) {
     /**
      * 当前按钮是否为按下的状态
@@ -631,7 +573,6 @@ private fun KeyButton(
 
     Surface(
         modifier = modifier
-            .aspectRatio(aspectRatio)
             .pointerInput(Unit) {
                 detectTapGestures(
                     onTap = {
